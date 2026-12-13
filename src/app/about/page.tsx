@@ -6,236 +6,318 @@ import {
   Target,
   Eye,
   Heart,
-  ShieldCheck,
   Code2,
-  Users2,
+  Globe,
+  Smartphone,
+  Cpu,
+  Layers,
   ArrowRight,
-  CheckCircle2,
+  ArrowUpRight,
 } from "lucide-react";
-import Container from "@/components/ui/Container";
-import SectionHeader from "@/components/ui/SectionHeader";
-import Badge from "@/components/ui/Badge";
-import Button from "@/components/ui/Button";
-import Card from "@/components/ui/Card";
+import { Container, SectionHeader, Reveal } from "@/components/ui";
+import ContactCTA from "@/components/home/ContactCTA";
+import { services } from "@/data/services";
+import {
+  buildMetadata,
+  breadcrumbJsonLd,
+  aboutPageJsonLd,
+} from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "About Us - Engineering With Purpose",
+export const metadata: Metadata = buildMetadata({
+  title: "About Us — Story & Engineering Standards",
   description:
-    "Learn about Entelix Technologies, our engineering methodology, our core values, and our commitment to building reliable software systems for businesses.",
-  alternates: {
-    canonical: "https://entelix.co.ke/about",
-  },
+    "Founded in 2024, Entelix Technologies engineers custom software, web and mobile applications, AI integrations, Entelix POS, and Entelwork.",
+  path: "/about",
+});
+
+const serviceIcons: Record<string, React.ComponentType<{ className?: string }>> = {
+  "custom-software": Code2,
+  "web-applications": Globe,
+  "mobile-applications": Smartphone,
+  "ai-integrations": Cpu,
 };
+
+const storyPillars = [
+  {
+    title: "Built for Real Workflows",
+    detail: "Engineered around how teams actually operate.",
+  },
+  {
+    title: "Long-Term Accountability",
+    detail: "Full ownership from architecture through production support.",
+  },
+];
 
 const values = [
   {
     icon: Target,
     title: "Our Mission",
     description:
-      "To empower businesses and organizations through high-performance digital solutions that drive operational efficiency, measurable growth, and long-term impact.",
+      "To empower businesses and organizations through high-performance digital solutions that drive operational efficiency, clarity, and lasting value.",
   },
   {
     icon: Eye,
     title: "Our Vision",
     description:
-      "To be the premier digital engineering and software development partner for organizations across East Africa and globally, setting benchmarks in technical reliability.",
+      "To be a trusted software engineering partner for organizations across East Africa and globally, known for technical reliability.",
   },
   {
     icon: Heart,
     title: "Core Values",
     description:
-      "Engineering integrity, client transparency, technical excellence, and human-centered design define every line of code we write and system we deploy.",
+      "Engineering integrity, transparent communication, clean code, and human-centered design define every system we build and deploy.",
   },
-];
-
-const teamMembers = [
-  {
-    name: "Joseph S.",
-    role: "Frontend Engineer",
-    image: "/sejjo.jpeg",
-    bio: "Specializing in responsive, high-performance web interfaces and modern frontend architecture.",
-  },
-  {
-    name: "Onunga C.",
-    role: "Backend & Systems Engineer",
-    image: "/chris.jpeg",
-    bio: "Architecting secure APIs, database systems, and robust cloud backend infrastructure.",
-  },
-  {
-    name: "Bravin M.",
-    role: "UI/UX & Product Designer",
-    image: "/brav.jpeg",
-    bio: "Crafting intuitive digital experiences, design systems, and ergonomic user journeys.",
-  },
-];
-
-const capabilities = [
-  "End-to-end full-stack software development",
-  "Enterprise web application architecture",
-  "Scalable cloud deployment and DevOps pipelines",
-  "API design, database modeling, and third-party integrations",
-  "Comprehensive code review and security audits",
-  "Post-launch technical maintenance and SLA support",
 ];
 
 export default function AboutPage() {
+  const breadcrumb = breadcrumbJsonLd([
+    { name: "Home", path: "/" },
+    { name: "About", path: "/about" },
+  ]);
+  const aboutSchema = aboutPageJsonLd();
+
   return (
     <div className="bg-white">
-      {/* Page Header */}
-      <section className="pt-16 pb-20 md:pt-20 md:pb-28 bg-[#F5F7FA] border-b border-[#E5E7EB]">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(aboutSchema) }}
+      />
+
+      {/* Dark Futuristic Hero */}
+      <section className="pt-16 pb-20 md:pt-24 md:pb-28 bg-[#101926] text-white border-b border-white/10">
         <Container>
-          <div className="max-w-3xl mx-auto text-center space-y-5">
-            <Badge variant="primary" size="md" dot>
-              Who We Are
-            </Badge>
-            <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-[#101926] tracking-tight leading-tight">
-              Engineering Software With Purpose and Precision.
-            </h1>
-            <p className="text-base sm:text-lg text-[#64748B] leading-relaxed max-w-2xl mx-auto">
-              Entelix Technologies is a software development agency dedicated to transforming complex business requirements into elegant, reliable, and high-performance digital systems.
+          <Reveal className="max-w-4xl mx-auto text-center space-y-6">
+            <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-white/70">
+              About Us
             </p>
-          </div>
+
+            <h1 className="text-balance text-3xl sm:text-4xl md:text-5xl lg:text-[3.5rem] font-bold tracking-tight leading-[1.14] text-white">
+              Engineering Software Built to Last.
+            </h1>
+
+            <p className="text-base sm:text-lg md:text-xl text-slate-300 leading-relaxed max-w-2xl mx-auto">
+              We engineer custom software, digital platforms, and proprietary business products that simplify operations, accelerate growth, and deliver lasting reliability.
+            </p>
+
+            <div className="pt-2 flex justify-center">
+              <Link
+                href="/contact"
+                className="group/btn inline-flex items-center gap-3 pl-6 pr-2.5 py-2.5 rounded-full bg-white hover:bg-slate-100 text-[#101926] text-sm font-semibold transition-all"
+              >
+                <span>Start a Project</span>
+                <span className="w-7 h-7 rounded-full bg-[#101926] text-white flex items-center justify-center group-hover/btn:translate-x-0.5 transition-transform">
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </span>
+              </Link>
+            </div>
+          </Reveal>
         </Container>
       </section>
 
-      {/* Story & Agency Overview */}
-      <section className="py-20 md:py-28">
+      {/* Our Story */}
+      <section className="py-20 md:py-28 bg-white border-b border-[#E5E7EB]">
         <Container>
-          <div className="grid lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-            {/* Visual Frame */}
-            <div className="lg:col-span-6 relative">
-              <div className="relative rounded-2xl overflow-hidden border border-[#E5E7EB] shadow-[0_16px_40px_rgba(16,25,38,0.06)] bg-[#F5F7FA] h-[400px] sm:h-[480px]">
+          <div className="max-w-6xl mx-auto grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+            <Reveal>
+              <div className="relative rounded-[2rem] overflow-hidden border border-[#E5E7EB] bg-[#F5F7FA] h-[340px] sm:h-[390px] shadow-[0_20px_50px_-15px_rgba(16,25,38,0.12)]">
                 <Image
-                  src="/hero1.jpg"
-                  alt="Entelix software engineering workspace"
+                  src="/hero2.jpg"
+                  alt="Entelix Technologies engineering workspace"
                   fill
-                  sizes="(max-width: 1024px) 100vw, 50vw"
-                  className="object-cover"
+                  sizes="(max-width: 1024px) 100vw, 48vw"
+                  className="object-cover object-center"
                 />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#101926]/20 via-transparent to-transparent" />
               </div>
-            </div>
+            </Reveal>
 
-            {/* Narrative Content */}
-            <div className="lg:col-span-6 space-y-6">
-              <Badge variant="neutral" size="sm">
-                Our Foundation
-              </Badge>
-              <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-[#101926] tracking-tight">
-                Built to Deliver Measurable Digital Value
-              </h2>
-              <p className="text-sm sm:text-base text-[#64748B] leading-relaxed">
-                Founded on the principle that digital technology should solve genuine business challenges, Entelix Technologies collaborates with forward-thinking enterprises, fast-growing companies, and organizations.
-              </p>
-              <p className="text-sm sm:text-base text-[#64748B] leading-relaxed">
-                We believe great software requires more than visual polish — it demands rigorous technical foundations, scalable architecture, transparent delivery timelines, and an obsession with quality at every layer of the stack.
+            <Reveal delay={0.08} className="space-y-6">
+              <div className="space-y-3">
+                <p className="text-xs font-bold uppercase tracking-widest text-[#0A4FE0]">
+                  Our Story
+                </p>
+                <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-[#101926] tracking-tight leading-tight">
+                  Bridging Vision and Dependable Software.
+                </h2>
+              </div>
+
+              <p className="text-base text-[#64748B] leading-relaxed">
+                Started in 2024, we bridge the gap between ambitious business ideas and production-grade software—replacing rigid templates with clean, reliable systems built around real operations.
               </p>
 
-              <div className="pt-2 grid sm:grid-cols-2 gap-3">
-                {capabilities.map((cap) => (
-                  <div key={cap} className="flex items-start gap-2.5">
-                    <CheckCircle2 className="w-4 h-4 text-[#0B59ED] flex-shrink-0 mt-0.5" />
-                    <span className="text-xs sm:text-sm font-medium text-[#101926]">
-                      {cap}
-                    </span>
+              <div className="space-y-3 pt-2">
+                {storyPillars.map((item) => (
+                  <div
+                    key={item.title}
+                    className="rounded-2xl bg-[#F5F7FA] border border-[#E5E7EB] hover:border-[#0A4FE0]/40 px-5 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5 sm:gap-4 transition-colors"
+                  >
+                    <div className="flex items-center gap-3">
+                      <span className="w-2 h-2 rounded-full bg-[#0A4FE0] flex-shrink-0" />
+                      <h3 className="text-sm font-bold text-[#101926]">
+                        {item.title}
+                      </h3>
+                    </div>
+                    <p className="text-xs sm:text-sm text-[#64748B] sm:text-right">
+                      {item.detail}
+                    </p>
                   </div>
                 ))}
               </div>
-            </div>
+            </Reveal>
           </div>
         </Container>
       </section>
 
-      {/* Mission, Vision & Values */}
-      <section className="py-20 md:py-28 bg-[#F5F7FA] border-y border-[#E5E7EB]">
+      {/* Mission, Vision, Values */}
+      <section className="py-16 md:py-24 bg-[#F5F7FA] border-b border-[#E5E7EB]">
         <Container>
-          <SectionHeader
-            badge="Guiding Principles"
-            title="Mission, Vision & Core Values"
-            description="The principles that guide our technical decisions, client relationships, and team culture."
-            align="center"
-          />
+          <Reveal>
+            <SectionHeader
+              badge="Guiding Principles"
+              title="What Drives Our Engineering Standards"
+              description="Every engagement is built around clarity, technical discipline, and lasting value."
+              className="mb-10 md:mb-12"
+            />
+          </Reveal>
 
-          <div className="grid md:grid-cols-3 gap-8">
-            {values.map((v) => {
+          <div className="max-w-6xl mx-auto grid md:grid-cols-3 gap-6 lg:gap-8">
+            {values.map((v, idx) => {
               const Icon = v.icon;
               return (
-                <Card key={v.title} variant="white" hoverable padding="lg" className="flex flex-col h-full">
-                  <div className="w-12 h-12 rounded-xl bg-[#EBF2FE] text-[#0B59ED] flex items-center justify-center mb-6 flex-shrink-0">
-                    <Icon className="w-6 h-6" />
+                <Reveal key={v.title} delay={idx * 0.08} y={24} className="flex">
+                  <div className="bg-white rounded-[2rem] border border-[#E5E7EB] hover:border-[#0A4FE0]/50 shadow-[0_10px_30px_-8px_rgba(16,25,38,0.1)] hover:-translate-y-1.5 transition-all duration-300 p-8 w-full">
+                    <div className="w-11 h-11 rounded-2xl bg-[#EBF2FE] text-[#0A4FE0] flex items-center justify-center mb-5">
+                      <Icon className="w-5 h-5" />
+                    </div>
+                    <h3 className="text-xl font-bold text-[#101926] mb-2.5">
+                      {v.title}
+                    </h3>
+                    <p className="text-sm text-[#64748B] leading-relaxed">
+                      {v.description}
+                    </p>
                   </div>
-                  <h3 className="text-xl font-bold text-[#101926] mb-3">{v.title}</h3>
-                  <p className="text-sm text-[#64748B] leading-relaxed">{v.description}</p>
-                </Card>
+                </Reveal>
               );
             })}
           </div>
         </Container>
       </section>
 
-      {/* Team Section */}
-      <section className="py-20 md:py-28">
+      {/* What We Do & Proprietary Platforms */}
+      <section className="py-16 md:py-24 bg-white">
         <Container>
-          <SectionHeader
-            badge="Engineering Talent"
-            title="Meet Our Engineering Team"
-            description="A dedicated group of passionate software developers, architects, and designers focused on creating reliable digital products."
-            align="center"
-          />
+          <div className="max-w-6xl mx-auto grid lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+            <Reveal className="lg:col-span-7 space-y-6">
+              <div className="space-y-3">
+                <p className="text-xs font-bold uppercase tracking-widest text-[#0A4FE0]">
+                  What We Do
+                </p>
+                <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-[#101926] tracking-tight">
+                  Core Engineering Services
+                </h2>
+                <p className="text-sm sm:text-base text-[#64748B] leading-relaxed max-w-xl">
+                  From custom enterprise software to practical AI automation, we design and deliver reliable systems end to end.
+                </p>
+              </div>
 
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8 max-w-5xl mx-auto">
-            {teamMembers.map((member) => (
-              <Card
-                key={member.name}
-                variant="white"
-                hoverable
-                padding="none"
-                className="overflow-hidden flex flex-col"
-              >
-                <div className="relative h-64 sm:h-72 w-full bg-[#101926]/5">
-                  <Image
-                    src={member.image}
-                    alt={member.name}
-                    fill
-                    sizes="(max-width: 768px) 100vw, 33vw"
-                    className="object-cover object-top"
-                  />
-                </div>
-                <div className="p-6 flex flex-col flex-1">
-                  <h3 className="text-lg font-bold text-[#101926]">{member.name}</h3>
-                  <p className="text-xs font-semibold text-[#0B59ED] uppercase tracking-wider mb-3">
-                    {member.role}
+              <ul className="divide-y divide-[#E5E7EB] border-y border-[#E5E7EB]">
+                {services.map((service) => {
+                  const Icon = serviceIcons[service.slug] || Code2;
+                  return (
+                    <li
+                      key={service.slug}
+                      className="flex items-center gap-4 py-4"
+                    >
+                      <div className="w-9 h-9 rounded-xl bg-[#EBF2FE] text-[#0A4FE0] flex items-center justify-center flex-shrink-0">
+                        <Icon className="w-4 h-4" />
+                      </div>
+                      <span className="text-base font-semibold text-[#101926]">
+                        {service.title}
+                      </span>
+                    </li>
+                  );
+                })}
+              </ul>
+
+              <div className="pt-2">
+                <Link
+                  href="/services"
+                  className="group/btn inline-flex items-center gap-3 pl-6 pr-2.5 py-2.5 rounded-full bg-[#0A4FE0] hover:bg-[#0840B8] text-white text-sm font-semibold transition-all"
+                >
+                  <span>Learn More</span>
+                  <span className="w-7 h-7 rounded-full bg-white text-[#0A4FE0] flex items-center justify-center group-hover/btn:translate-x-0.5 transition-transform">
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </span>
+                </Link>
+              </div>
+            </Reveal>
+
+            <Reveal delay={0.08} className="lg:col-span-5 lg:sticky lg:top-24">
+              <div className="rounded-[2rem] bg-[#101926] text-white p-8 space-y-6 shadow-[0_14px_36px_-8px_rgba(16,25,38,0.22)]">
+                <div className="flex items-center justify-between">
+                  <p className="font-mono text-xs font-semibold uppercase tracking-widest text-white/60">
+                    Our Products
                   </p>
-                  <p className="text-sm text-[#64748B] leading-relaxed">{member.bio}</p>
+                  <div className="w-9 h-9 rounded-xl bg-white/[0.06] border border-white/10 text-[#0A4FE0] flex items-center justify-center">
+                    <Layers className="w-4 h-4" />
+                  </div>
                 </div>
-              </Card>
-            ))}
+
+                <div className="space-y-2">
+                  <h3 className="text-xl font-bold text-white tracking-tight">
+                    Proprietary Products Built for Operations
+                  </h3>
+                  <p className="text-sm text-slate-300 leading-relaxed">
+                    Beyond bespoke engineering, we build and maintain ready-to-deploy software products used by modern teams.
+                  </p>
+                </div>
+
+                <div className="space-y-3">
+                  <a
+                    href="https://entelpos.entelix.co.ke"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group flex items-center justify-between gap-3 rounded-2xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 p-4 transition-all"
+                  >
+                    <div>
+                      <p className="text-sm font-bold text-white group-hover:text-[#60A5FA] transition-colors">
+                        Entelix POS
+                      </p>
+                      <p className="text-xs text-slate-400">
+                        Retail point-of-sale &amp; inventory management
+                      </p>
+                    </div>
+                    <ArrowUpRight className="w-4 h-4 text-slate-400 group-hover:text-white flex-shrink-0 transition-colors" />
+                  </a>
+
+                  <a
+                    href="https://entelwork.entelix.co.ke"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group flex items-center justify-between gap-3 rounded-2xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 p-4 transition-all"
+                  >
+                    <div>
+                      <p className="text-sm font-bold text-white group-hover:text-[#60A5FA] transition-colors">
+                        Entelwork
+                      </p>
+                      <p className="text-xs text-slate-400">
+                        Workforce scheduling &amp; leave management
+                      </p>
+                    </div>
+                    <ArrowUpRight className="w-4 h-4 text-slate-400 group-hover:text-white flex-shrink-0 transition-colors" />
+                  </a>
+                </div>
+              </div>
+            </Reveal>
           </div>
         </Container>
       </section>
 
-      {/* Contact CTA */}
-      <section className="py-16 md:py-24 bg-[#101926] text-white">
-        <Container>
-          <div className="max-w-3xl mx-auto text-center space-y-6">
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight">
-              Ready to Collaborate With Our Engineering Team?
-            </h2>
-            <p className="text-sm sm:text-base text-gray-300 leading-relaxed max-w-xl mx-auto">
-              Discuss your project scope, explore technical possibilities, and get a tailored delivery proposal.
-            </p>
-            <div className="pt-2 flex justify-center">
-              <Button
-                href="/contact"
-                variant="primary"
-                size="lg"
-                rightIcon={<ArrowRight className="w-4 h-4" />}
-              >
-                Start a Conversation
-              </Button>
-            </div>
-          </div>
-        </Container>
-      </section>
+      <ContactCTA />
     </div>
   );
 }

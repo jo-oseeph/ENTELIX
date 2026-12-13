@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { FaWhatsapp } from "react-icons/fa";
+import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 
 export default function FloatingWhatsApp() {
   const [isVisible, setIsVisible] = useState(false);
@@ -45,7 +45,7 @@ export default function FloatingWhatsApp() {
           <div className="relative">
             <span className="absolute inset-0 rounded-full bg-emerald-500 opacity-30 animate-ping" />
             <div className="relative w-12 h-12 rounded-full bg-emerald-500 hover:bg-emerald-600 text-white flex items-center justify-center shadow-lg hover:shadow-xl transition-all duration-200 active:scale-95">
-              <FaWhatsapp className="w-6 h-6" />
+              <WhatsAppIcon className="w-6 h-6" />
             </div>
           </div>
         </motion.a>

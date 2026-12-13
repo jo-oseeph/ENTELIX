@@ -1,116 +1,92 @@
 'use client';
 
-import React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Layers, MessageSquare } from "lucide-react";
+import { ArrowUpRight, Layers } from "lucide-react";
 import { motion } from "framer-motion";
 import Container from "@/components/ui/Container";
 
+const EASE = [0.22, 1, 0.36, 1] as const;
+
 export default function Hero() {
   return (
-    <section className="relative overflow-hidden min-h-[calc(100vh-5rem)] lg:max-h-[900px] flex items-center py-12 md:py-16 lg:py-20 bg-white">
-      {/* Subtle modern background grid */}
-      <div 
-        className="absolute inset-0 pointer-events-none opacity-[0.03]"
-        style={{
-          backgroundImage: `radial-gradient(#101926 1px, transparent 1px)`,
-          backgroundSize: "28px 28px",
-        }}
-      />
-
-      {/* Gentle ambient light glow */}
-      <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[300px] bg-[#0A4FE0]/5 rounded-full blur-3xl pointer-events-none" />
+    <section className="relative flex min-h-[70svh] items-center overflow-hidden bg-white py-12 sm:py-14 md:h-[calc(100svh-4.5rem)] md:min-h-[540px] md:max-h-[820px] md:py-0">
+      {/* Subtle ambient light */}
+      <div className="pointer-events-none absolute left-1/2 top-1/3 h-[280px] w-[480px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#0A4FE0]/6 blur-3xl" />
 
       <Container className="relative z-10 w-full">
-        <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-          {/* Left Column: Heading, Supporting Text, Modern CTAs (7 cols) */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-            className="lg:col-span-7 space-y-6 text-center lg:text-left"
-          >
-            {/* Main Headline */}
-            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-[3.5rem] font-extrabold text-[#101926] tracking-tight leading-[1.14]">
+        <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
+          {/* Left column */}
+          <div className="mx-auto flex max-w-xl flex-col items-center text-center lg:col-span-7 lg:mx-0 lg:max-w-none lg:items-start lg:text-left">
+            {/* Headline with slide-in animation (opacity 0.01 preserves instant LCP paint) */}
+            <motion.h1
+              initial={{ opacity: 0.01, y: 28 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.65, delay: 0.05, ease: EASE }}
+              className="text-balance text-[2.125rem] font-bold leading-[1.15] tracking-tight text-[#101926] sm:text-[2.5rem] md:text-[2.75rem] lg:text-[3.25rem]"
+            >
               We Build High-Performance{" "}
               <span className="text-[#0A4FE0]">Digital Solutions.</span>
-            </h1>
+            </motion.h1>
 
-            {/* Supporting Copy */}
-            <p className="text-base sm:text-lg md:text-xl text-[#64748B] max-w-2xl mx-auto lg:mx-0 font-normal leading-relaxed">
-              We help businesses transform ideas into powerful digital experiences through custom software, web applications and modern technology solutions.
-            </p>
+            {/* Supporting copy */}
+            <motion.p
+              initial={{ opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.55, delay: 0.1, ease: EASE }}
+              className="mt-5 max-w-lg text-[16px] leading-relaxed text-[#64748B] sm:mt-5 sm:text-lg lg:max-w-xl"
+            >
+              We help businesses transform ideas into powerful digital experiences
+              through custom software, web applications and modern technology
+              solutions.
+            </motion.p>
 
-            {/* Modern CTAs */}
-            <div className="pt-2 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
-              {/* Primary CTA: Let's Talk */}
+            {/* CTAs */}
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.55, delay: 0.2, ease: EASE }}
+              className="mt-8 flex w-full max-w-xs flex-col gap-3.5 sm:mt-8 sm:max-w-none sm:flex-row sm:items-center sm:justify-center sm:gap-4 lg:justify-start"
+            >
               <Link
                 href="/contact"
-                className="group relative inline-flex items-center justify-center gap-3 w-full sm:w-auto px-7 py-3.5 rounded-full bg-[#0A4FE0] text-white font-semibold text-sm shadow-[0_4px_16px_rgba(10,79,224,0.25)] hover:bg-[#0840B8] hover:shadow-[0_6px_20px_rgba(10,79,224,0.35)] transition-all duration-200 active:scale-[0.98]"
+                className="group relative inline-flex h-12 w-full items-center justify-between gap-4 overflow-hidden rounded-3xl bg-[#0A4FE0] pl-6 pr-2 text-[13px] font-semibold uppercase tracking-wider text-white shadow-[0_8px_24px_-6px_rgba(10,79,224,0.45)] transition-all duration-300 hover:bg-[#0840B8] hover:shadow-[0_10px_28px_-4px_rgba(10,79,224,0.55)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0A4FE0] focus-visible:ring-offset-2 active:scale-[0.98] sm:h-[52px] sm:w-auto sm:justify-center"
               >
                 <span>Let&apos;s Talk</span>
-                <span className="w-6 h-6 rounded-full bg-white/20 flex items-center justify-center group-hover:translate-x-0.5 transition-transform duration-200">
-                  <ArrowRight className="w-3.5 h-3.5 text-white" />
+                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white text-[#0A4FE0] sm:h-9 sm:w-9">
+                  <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                 </span>
               </Link>
 
-              {/* Secondary CTA: Explore Products */}
               <Link
                 href="/#products"
-                className="group inline-flex items-center justify-center gap-2.5 w-full sm:w-auto px-6 py-3.5 rounded-full bg-[#F5F7FA] text-[#101926] font-semibold text-sm border border-[#E5E7EB] hover:bg-white hover:border-[#CBD5E1] hover:shadow-sm transition-all duration-200 active:scale-[0.98]"
+                className="group inline-flex h-12 w-full items-center justify-center gap-2.5 rounded-2xl border border-[#0A4FE0]/40 bg-white px-6 text-[13px] font-semibold uppercase tracking-wider text-[#101926] transition-all duration-300 hover:border-[#0A4FE0] hover:bg-[#F5F7FA] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0A4FE0] focus-visible:ring-offset-2 active:scale-[0.98] sm:h-[52px] sm:w-auto"
               >
-                <Layers className="w-4 h-4 text-[#0A4FE0] group-hover:scale-110 transition-transform duration-200" />
+                <Layers className="h-4 w-4 text-[#0A4FE0] transition-transform duration-300 group-hover:scale-110" />
                 <span>Explore Products</span>
               </Link>
-            </div>
-          </motion.div>
+            </motion.div>
+          </div>
 
-          {/* Right Column: Clean Workspace & Screen Mockup (5 cols) */}
+          {/* Right column: clean image on desktop */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.98, y: 15 }}
+            initial={{ opacity: 0, scale: 0.96, y: 16 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            transition={{ duration: 0.65, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-            className="lg:col-span-5 relative"
+            transition={{ duration: 0.65, delay: 0.14, ease: EASE }}
+            whileHover={{ y: -4 }}
+            className="relative hidden lg:col-span-5 lg:block"
           >
-            <div className="relative mx-auto max-w-md lg:max-w-none">
-              {/* Main Workspace Frame */}
-              <div className="relative rounded-2xl overflow-hidden border border-[#E5E7EB] shadow-[0_16px_40px_rgba(16,25,38,0.06)] bg-[#F5F7FA]">
-                <div className="relative h-[320px] sm:h-[370px] lg:h-[400px] w-full">
-                  <Image
-                    src="/hero1.jpg"
-                    alt="Software engineer working at modern workspace at Entelix Technologies"
-                    fill
-                    priority
-                    sizes="(max-width: 768px) 100vw, 50vw"
-                    className="object-cover object-center"
-                  />
-                  {/* Subtle vignette gradient */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#101926]/70 via-transparent to-black/10" />
-                </div>
-
-                {/* Branded Screen Overlay at bottom of photo */}
-                <div className="absolute bottom-4 left-4 right-4 bg-white/95 backdrop-blur-md rounded-xl p-3.5 sm:p-4 border border-white/80 shadow-md">
-                  <div className="flex items-center justify-between gap-3">
-                    <div className="flex items-center gap-3 min-w-0">
-                      <div className="w-9 h-9 rounded-lg bg-[#0A4FE0] text-white flex items-center justify-center font-bold text-xs shadow-xs flex-shrink-0">
-                        EX
-                      </div>
-                      <div className="flex flex-col min-w-0">
-                        <span className="text-xs font-bold text-[#101926] truncate">
-                          Entelix Digital Core
-                        </span>
-                        <span className="text-[11px] text-[#64748B] truncate">
-                          High-Performance Digital Solutions
-                        </span>
-                      </div>
-                    </div>
-                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#EBF2FE] text-[#0A4FE0] border border-[#0A4FE0]/15 flex-shrink-0">
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#0A4FE0] animate-pulse" />
-                      Live
-                    </span>
-                  </div>
-                </div>
+            <div className="relative overflow-hidden rounded-3xl border border-[#E5E7EB] bg-[#F5F7FA] shadow-[0_20px_50px_-15px_rgba(16,25,38,0.12)]">
+              <div className="relative h-[340px] xl:h-[370px] w-full">
+                <Image
+                  src="/hero2.jpg"
+                  alt="Software engineer working at modern workspace at Entelix Technologies"
+                  fill
+                  priority
+                  sizes="(min-width: 1024px) 40vw, 0px"
+                  className="object-cover object-center"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#101926]/20 via-transparent to-transparent" />
               </div>
             </div>
           </motion.div>

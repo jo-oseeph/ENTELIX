@@ -1,5 +1,4 @@
 import React from "react";
-import Badge from "./Badge";
 
 export interface SectionHeaderProps {
   badge?: string;
@@ -14,7 +13,6 @@ export interface SectionHeaderProps {
 
 export const SectionHeader: React.FC<SectionHeaderProps> = ({
   badge,
-  badgeVariant = "primary",
   title,
   description,
   align = "center",
@@ -32,15 +30,17 @@ export const SectionHeader: React.FC<SectionHeaderProps> = ({
       } ${className}`}
     >
       {badge && (
-        <div className={`mb-3.5 ${isCenter ? "flex justify-center" : ""}`}>
-          <Badge variant={isDark ? "outline" : badgeVariant} size="sm" dot>
-            {badge}
-          </Badge>
-        </div>
+        <p
+          className={`text-xs font-bold uppercase tracking-widest mb-3.5 ${
+            isDark ? "text-[#60A5FA]" : "text-[#0A4FE0]"
+          }`}
+        >
+          {badge}
+        </p>
       )}
 
       <h2
-        className={`text-2xl sm:text-3xl md:text-4xl lg:text-[2.65rem] font-bold tracking-tight leading-[1.18] ${
+        className={`text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight leading-tight ${
           isDark ? "text-white" : "text-[#101926]"
         }`}
       >
@@ -63,4 +63,3 @@ export const SectionHeader: React.FC<SectionHeaderProps> = ({
 };
 
 export default SectionHeader;
-

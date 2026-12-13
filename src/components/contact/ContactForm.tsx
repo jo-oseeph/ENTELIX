@@ -1,20 +1,10 @@
 'use client';
 
 import React, { useState } from "react";
-import { Send, CheckCircle2, AlertCircle, Loader2 } from "lucide-react";
-import Button from "@/components/ui/Button";
+import { Send, CheckCircle2, AlertCircle, Loader2, ArrowUpRight } from "lucide-react";
+import { siteConfig } from "@/data/site";
 
 const RECEIVING_EMAIL = "entelixtech@gmail.com";
-
-const PROJECT_TYPES = [
-  "Custom Software Development",
-  "Web Application / Portal",
-  "Mobile App (iOS & Android)",
-  "E-Commerce Platform",
-  "Cloud & DevOps Migration",
-  "UI/UX & Branding",
-  "Other Consultation",
-];
 
 const BUDGETS = [
   "Under KSh 50,000",
@@ -29,7 +19,7 @@ const TIMELINES = [
   "Within 1 month",
   "1 – 3 months",
   "3+ months",
-  "Flexible timeline",
+  "Flexible",
 ];
 
 const initialForm = {
@@ -37,7 +27,6 @@ const initialForm = {
   email: "",
   phone: "",
   company: "",
-  projectType: "",
   budget: "",
   timeline: "",
   description: "",
@@ -46,6 +35,7 @@ const initialForm = {
 export default function ContactForm() {
   const [form, setForm] = useState(initialForm);
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
+  const [whatsappUrl, setWhatsappUrl] = useState<string>("");
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>
@@ -58,8 +48,28 @@ export default function ContactForm() {
     e.preventDefault();
     setStatus("submitting");
 
+    const message = [
+      "New Project Inquiry — Entelix Technologies",
+      "",
+      `Name: ${form.fullName}`,
+      `Email: ${form.email}`,
+      form.phone ? `Phone / WhatsApp: ${form.phone}` : null,
+      form.company ? `Company / Organization: ${form.company}` : null,
+      form.budget ? `Estimated Budget: ${form.budget}` : null,
+      form.timeline ? `Timeline: ${form.timeline}` : null,
+      "",
+      "Project Overview:",
+      form.description,
+    ]
+      .filter((line): line is string => line !== null)
+      .join("\n");
+
+    const url = siteConfig.socials.whatsapp(message);
+    setWhatsappUrl(url);
+    window.open(url, "_blank", "noopener,noreferrer");
+
     try {
-      const res = await fetch(`https://formsubmit.co/ajax/${RECEIVING_EMAIL}`, {
+      await fetch(`https://formsubmit.co/ajax/${RECEIVING_EMAIL}`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -70,56 +80,72 @@ export default function ContactForm() {
           ...form,
         }),
       });
-
-      if (!res.ok) throw new Error("Submission failed");
-
-      setStatus("success");
-      setForm(initialForm);
     } catch {
-      setStatus("error");
+      // Email backup is best-effort; WhatsApp handoff already succeeded.
     }
+
+    setStatus("success");
+    setForm(initialForm);
   };
 
   const inputClasses =
-    "w-full px-4 py-3 rounded-xl border border-[#E5E7EB] bg-white text-[#101926] text-sm placeholder:text-[#64748B]/60 outline-none transition-all duration-200 focus:border-[#0B59ED] focus:ring-4 focus:ring-[#0B59ED]/10";
+    "w-full px-4 py-3.5 rounded-2xl border border-white/10 bg-[#101926] text-white text-sm placeholder:text-white/35 outline-none transition-all duration-200 focus:border-[#0A4FE0] focus:ring-4 focus:ring-[#0A4FE0]/20";
 
   return (
-    <div className="bg-white rounded-2xl border border-[#E5E7EB] p-6 sm:p-8 md:p-10 shadow-xs">
-      <h2 className="text-2xl font-bold text-[#101926] mb-2">
-        Tell Us About Your Project
-      </h2>
-      <p className="text-sm text-[#64748B] mb-8">
-        Fill out the details below and an engineering consultant will contact you within 24 hours.
-      </p>
+    <div className="rounded-[2rem] border border-white/10 bg-[#141E2E] p-7 sm:p-10 shadow-[0_24px_60px_rgba(0,0,0,0.35)]">
+      <div className="mb-7 pb-5 border-b border-white/10">
+        <h2 className="text-xl sm:text-2xl font-bold text-white tracking-tight">
+          Send a Project Brief
+        </h2>
+        <p className="text-xs sm:text-sm text-slate-400 mt-1">
+          Typical response within 24 hours.
+        </p>
+      </div>
 
       {status === "success" && (
-        <div className="mb-6 p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 flex items-start gap-3">
-          <CheckCircle2 className="w-5 h-5 text-emerald-600 flex-shrink-0 mt-0.5" />
-          <div className="text-sm">
-            <p className="font-semibold">Inquiry sent successfully!</p>
-            <p className="text-emerald-700 mt-0.5">
-              Thank you for reaching out. A senior member of our team will review your requirements and follow up promptly.
-            </p>
+        <div className="mb-6 p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 flex items-start gap-3">
+          <CheckCircle2 className="w-5 h-5 text-emerald-400 flex-shrink-0 mt-0.5" />
+          <div className="text-sm space-y-2">
+            <div>
+              <p className="font-semibold text-white">Inquiry prepared for WhatsApp.</p>
+              <p className="text-emerald-200/80 mt-0.5">
+                Your project details have been formatted and opened in WhatsApp. If it didn&apos;t open automatically, click below.
+              </p>
+            </div>
+            {whatsappUrl && (
+              <a
+                href={whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-white underline underline-offset-4 hover:text-emerald-200 transition-colors"
+              >
+                <span>Open in WhatsApp</span>
+                <ArrowUpRight className="w-3.5 h-3.5" />
+              </a>
+            )}
           </div>
         </div>
       )}
 
       {status === "error" && (
-        <div className="mb-6 p-4 rounded-xl bg-red-50 border border-red-200 text-red-800 flex items-start gap-3">
-          <AlertCircle className="w-5 h-5 text-red-600 flex-shrink-0 mt-0.5" />
+        <div className="mb-6 p-4 rounded-2xl bg-red-500/10 border border-red-500/30 text-red-300 flex items-start gap-3">
+          <AlertCircle className="w-5 h-5 text-red-400 flex-shrink-0 mt-0.5" />
           <div className="text-sm">
-            <p className="font-semibold">Unable to submit form</p>
-            <p className="text-red-700 mt-0.5">
-              An error occurred while sending your message. Please reach out to us directly at info@entelix.co.ke or via WhatsApp.
+            <p className="font-semibold text-white">Unable to submit form</p>
+            <p className="text-red-200/80 mt-0.5">
+              Please reach out directly at info@entelix.co.ke or via WhatsApp.
             </p>
           </div>
         </div>
       )}
 
       <form onSubmit={handleSubmit} className="space-y-5">
-        <div className="grid sm:grid-cols-2 gap-5">
+        <div className="grid sm:grid-cols-2 gap-4">
           <div>
-            <label htmlFor="fullName" className="block text-xs font-semibold text-[#101926] uppercase tracking-wider mb-2">
+            <label
+              htmlFor="fullName"
+              className="block font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-2"
+            >
               Full Name *
             </label>
             <input
@@ -129,14 +155,17 @@ export default function ContactForm() {
               required
               value={form.fullName}
               onChange={handleChange}
-              placeholder="e.g. John Doe"
+              placeholder="Jane Doe"
               className={inputClasses}
             />
           </div>
 
           <div>
-            <label htmlFor="email" className="block text-xs font-semibold text-[#101926] uppercase tracking-wider mb-2">
-              Business Email *
+            <label
+              htmlFor="email"
+              className="block font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-2"
+            >
+              Email Address *
             </label>
             <input
               id="email"
@@ -145,15 +174,18 @@ export default function ContactForm() {
               required
               value={form.email}
               onChange={handleChange}
-              placeholder="john@company.com"
+              placeholder="jane@company.com"
               className={inputClasses}
             />
           </div>
         </div>
 
-        <div className="grid sm:grid-cols-2 gap-5">
+        <div className="grid sm:grid-cols-2 gap-4">
           <div>
-            <label htmlFor="phone" className="block text-xs font-semibold text-[#101926] uppercase tracking-wider mb-2">
+            <label
+              htmlFor="phone"
+              className="block font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-2"
+            >
               Phone Number *
             </label>
             <input
@@ -169,8 +201,11 @@ export default function ContactForm() {
           </div>
 
           <div>
-            <label htmlFor="company" className="block text-xs font-semibold text-[#101926] uppercase tracking-wider mb-2">
-              Company / Organization
+            <label
+              htmlFor="company"
+              className="block font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-2"
+            >
+              Company
             </label>
             <input
               id="company"
@@ -178,34 +213,18 @@ export default function ContactForm() {
               type="text"
               value={form.company}
               onChange={handleChange}
-              placeholder="Company or project name"
+              placeholder="Organization name"
               className={inputClasses}
             />
           </div>
         </div>
 
-        <div className="grid sm:grid-cols-3 gap-5">
+        <div className="grid sm:grid-cols-2 gap-4">
           <div>
-            <label htmlFor="projectType" className="block text-xs font-semibold text-[#101926] uppercase tracking-wider mb-2">
-              Project Type *
-            </label>
-            <select
-              id="projectType"
-              name="projectType"
-              required
-              value={form.projectType}
-              onChange={handleChange}
-              className={inputClasses}
+            <label
+              htmlFor="budget"
+              className="block font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-2"
             >
-              <option value="" disabled>Select service</option>
-              {PROJECT_TYPES.map((type) => (
-                <option key={type} value={type}>{type}</option>
-              ))}
-            </select>
-          </div>
-
-          <div>
-            <label htmlFor="budget" className="block text-xs font-semibold text-[#101926] uppercase tracking-wider mb-2">
               Estimated Budget
             </label>
             <select
@@ -215,16 +234,23 @@ export default function ContactForm() {
               onChange={handleChange}
               className={inputClasses}
             >
-              <option value="" disabled>Select range</option>
+              <option value="" className="bg-[#101926]">
+                Select range
+              </option>
               {BUDGETS.map((b) => (
-                <option key={b} value={b}>{b}</option>
+                <option key={b} value={b} className="bg-[#101926]">
+                  {b}
+                </option>
               ))}
             </select>
           </div>
 
           <div>
-            <label htmlFor="timeline" className="block text-xs font-semibold text-[#101926] uppercase tracking-wider mb-2">
-              Desired Timeline
+            <label
+              htmlFor="timeline"
+              className="block font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-2"
+            >
+              Timeline
             </label>
             <select
               id="timeline"
@@ -233,17 +259,24 @@ export default function ContactForm() {
               onChange={handleChange}
               className={inputClasses}
             >
-              <option value="" disabled>Select timeline</option>
+              <option value="" className="bg-[#101926]">
+                Select timeline
+              </option>
               {TIMELINES.map((t) => (
-                <option key={t} value={t}>{t}</option>
+                <option key={t} value={t} className="bg-[#101926]">
+                  {t}
+                </option>
               ))}
             </select>
           </div>
         </div>
 
         <div>
-          <label htmlFor="description" className="block text-xs font-semibold text-[#101926] uppercase tracking-wider mb-2">
-            Project Overview &amp; Objectives *
+          <label
+            htmlFor="description"
+            className="block font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-2"
+          >
+            Project Overview *
           </label>
           <textarea
             id="description"
@@ -252,25 +285,30 @@ export default function ContactForm() {
             required
             value={form.description}
             onChange={handleChange}
-            placeholder="Describe your current system or what you would like to build..."
+            placeholder="Briefly describe what you'd like to build or improve..."
             className={`${inputClasses} resize-none`}
           />
         </div>
 
         <div className="pt-2">
-          <Button
+          <button
             type="submit"
-            variant="primary"
-            size="lg"
-            isLoading={status === "submitting"}
-            rightIcon={<Send className="w-4 h-4" />}
-            className="w-full sm:w-auto"
+            disabled={status === "submitting"}
+            className="group/btn inline-flex items-center justify-between gap-6 w-full pl-7 pr-2.5 py-3 rounded-full bg-white hover:bg-gray-100 text-[#101926] text-sm font-semibold transition-all duration-200 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed active:scale-[0.98]"
           >
-            Submit Project Inquiry
-          </Button>
+            <span>
+              {status === "submitting" ? "Sending Inquiry..." : "Send Inquiry"}
+            </span>
+            <span className="w-8 h-8 rounded-full bg-black text-white flex items-center justify-center group-hover/btn:translate-x-0.5 transition-transform">
+              {status === "submitting" ? (
+                <Loader2 className="w-4 h-4 animate-spin" />
+              ) : (
+                <Send className="w-3.5 h-3.5" />
+              )}
+            </span>
+          </button>
         </div>
       </form>
     </div>
   );
 }
-
