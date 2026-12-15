@@ -7,6 +7,7 @@ import ServicesSection from "@/components/home/ServicesSection";
 import WhyPartnerSection from "@/components/home/WhyPartnerSection";
 import OurApproach from "@/components/home/OurApproach";
 import TechStackSection from "@/components/home/TechStackSection";
+import TestimonialsSection from "@/components/home/TestimonialsSection";
 import ContactCTA from "@/components/home/ContactCTA";
 import HomeFAQ from "@/components/home/HomeFAQ";
 import { homeFaqs } from "@/data/faqs";
@@ -48,6 +49,7 @@ export default function HomePage() {
       <WhyPartnerSection />
       <OurApproach />
       <TechStackSection />
+      <TestimonialsSection />
       <ContactCTA />
       <HomeFAQ />
     </>

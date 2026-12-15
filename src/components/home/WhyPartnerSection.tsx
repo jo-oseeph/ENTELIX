@@ -1,7 +1,7 @@
 'use client';
 
 import React from "react";
-import { Layers, ShieldCheck, Headphones } from "lucide-react";
+import { Layers, ShieldCheck, Headphones, Rocket } from "lucide-react";
 import { motion } from "framer-motion";
 import { Container } from "@/components/ui";
 
@@ -29,9 +29,23 @@ const reasons = [
   },
 ];
 
+const fourthReason = {
+  code: "04",
+  icon: Rocket,
+  title: "Built for Real Adoption",
+  description:
+    "Clean, intuitive interfaces and practical workflows your team can adopt quickly—cutting training time and reducing daily errors.",
+};
+
 const EASE = [0.22, 1, 0.36, 1] as const;
 
-export default function WhyPartnerSection() {
+export default function WhyPartnerSection({
+  showFourthCard = false,
+}: {
+  showFourthCard?: boolean;
+}) {
+  const items = showFourthCard ? [...reasons, fourthReason] : reasons;
+
   return (
     <section
       id="why-entelix"
@@ -46,7 +60,7 @@ export default function WhyPartnerSection() {
           className="mb-12 md:mb-14 text-center max-w-2xl mx-auto"
         >
           <p className="text-xs font-bold uppercase tracking-widest mb-3 text-white/75">
-            Why Partner With Us
+            {showFourthCard ? "Why Entelix" : "Why Partner With Us"}
           </p>
           <h2 className="text-3xl sm:text-4xl md:text-[2.5rem] font-bold tracking-tight leading-tight text-white">
             Built with Purpose
@@ -56,8 +70,14 @@ export default function WhyPartnerSection() {
           </p>
         </motion.div>
 
-        <div className="max-w-6xl mx-auto grid md:grid-cols-3 gap-6 lg:gap-8">
-          {reasons.map((reason, idx) => {
+        <div
+          className={`max-w-6xl mx-auto grid gap-6 ${
+            showFourthCard
+              ? "sm:grid-cols-2 lg:grid-cols-4 lg:gap-6"
+              : "md:grid-cols-3 lg:gap-8"
+          }`}
+        >
+          {items.map((reason, idx) => {
             const Icon = reason.icon;
             return (
               <motion.div
