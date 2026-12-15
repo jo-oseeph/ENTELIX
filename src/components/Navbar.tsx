@@ -84,9 +84,9 @@ export default function Navbar() {
             {/* Brand */}
             <Link
               href="/"
-              className="group flex items-center gap-2.5 sm:gap-3 rounded-xl py-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#005BFF]"
+              className="group flex items-center gap-2 sm:gap-3 rounded-xl py-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#005BFF]"
             >
-              <div className="relative flex h-9 w-9 sm:h-10 sm:w-10 flex-shrink-0 items-center justify-center transition-transform duration-300 group-hover:scale-105">
+              <div className="relative flex h-8 w-8 sm:h-10 sm:w-10 flex-shrink-0 items-center justify-center transition-transform duration-300 group-hover:scale-105">
                 <Image
                   src="/logo-blue.png"
                   alt="Entelix Technologies"
@@ -101,7 +101,7 @@ export default function Navbar() {
                 aria-hidden="true"
                 className="inline-flex flex-col justify-center leading-none select-none"
               >
-                <span className="flex w-full items-center justify-between text-[1.1rem] sm:text-[1.24rem] font-black uppercase leading-none text-[#0B1220]">
+                <span className="flex w-full items-center justify-between text-[0.98rem] sm:text-[1.24rem] font-black uppercase leading-none text-[#0B1220]">
                   {"ENTELIX".split("").map((ch, idx, arr) => (
                     <span
                       key={idx}
@@ -117,7 +117,7 @@ export default function Navbar() {
                     </span>
                   ))}
                 </span>
-                <span className="mt-1 flex items-center justify-between gap-[2.5px] sm:gap-[3px] text-[9px] sm:text-[10px] font-bold uppercase leading-none text-[#005BFF]">
+                <span className="mt-1 flex items-center justify-between gap-[2px] sm:gap-[3px] text-[8px] sm:text-[10px] font-bold uppercase leading-none text-[#005BFF]">
                   {"TECHNOLOGIES".split("").map((ch, idx) => (
                     <span key={idx}>{ch}</span>
                   ))}
@@ -174,7 +174,7 @@ export default function Navbar() {
               onClick={() => setIsOpen((v) => !v)}
               aria-label={isOpen ? "Close menu" : "Open menu"}
               aria-expanded={isOpen}
-              className="relative flex h-10 w-10 items-center justify-center rounded-xl bg-[#F5F7FA] border border-[#E5E7EB] text-[#101926] transition-colors hover:bg-gray-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0A4FE0] active:scale-95 md:hidden"
+              className="relative flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-xl bg-[#F5F7FA] border border-[#E5E7EB] text-[#101926] transition-colors hover:bg-gray-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0A4FE0] active:scale-95 md:hidden"
             >
               {isOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>

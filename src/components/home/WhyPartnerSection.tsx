@@ -49,7 +49,7 @@ export default function WhyPartnerSection() {
             Why Partner With Us
           </p>
           <h2 className="text-3xl sm:text-4xl md:text-[2.5rem] font-bold tracking-tight leading-tight text-white">
-            Software Built for Growth
+            Built with Purpose
           </h2>
           <p className="mt-3.5 text-base sm:text-lg leading-relaxed text-slate-300">
             Modern engineering paired with practical business focus to ship systems that last.

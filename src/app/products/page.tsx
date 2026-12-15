@@ -10,7 +10,7 @@ import { buildMetadata, breadcrumbJsonLd, collectionPageJsonLd } from "@/lib/seo
 export const metadata: Metadata = buildMetadata({
   title: "Business Software Products",
   description:
-    "Explore Entelix POS for offline-first retail and M-Pesa checkout, and Entelwork for workforce scheduling and leave management in Kenya.",
+    "Explore Entelix POS for multi-branch retail checkout and inventory control, and Entelwork for workforce scheduling and leave management.",
   path: "/products",
 });
 
@@ -22,7 +22,7 @@ export default function ProductsPage() {
   const collection = collectionPageJsonLd({
     name: "Business Software Products",
     description:
-      "Explore Entelix POS for offline-first retail and M-Pesa checkout, and Entelwork for workforce scheduling and leave management in Kenya.",
+      "Explore Entelix POS for multi-branch retail checkout and inventory control, and Entelwork for workforce scheduling and leave management.",
     path: "/products",
   });
 
@@ -50,7 +50,7 @@ export default function ProductsPage() {
             </h1>
 
             <p className="text-base sm:text-lg md:text-xl text-slate-300 leading-relaxed max-w-2xl mx-auto">
-              Ready-to-deploy business platforms engineered for offline retail resilience, instant M-Pesa checkout, and streamlined workforce governance.
+              Proprietary business platforms engineered for multi-branch retail inventory control, counter checkout, and streamlined workforce governance.
             </p>
 
             <div className="pt-2 flex justify-center">

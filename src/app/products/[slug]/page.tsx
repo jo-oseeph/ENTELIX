@@ -100,13 +100,19 @@ export default async function ProductDetailPage({
               <span>Back to Products</span>
             </Link>
 
-            <div className="flex items-center gap-3">
+            <div className="flex flex-wrap items-center gap-3">
               <div className="w-10 h-10 rounded-xl bg-[#0A4FE0] text-white flex items-center justify-center">
                 <Icon className="w-5 h-5" />
               </div>
               <span className="font-mono text-xs font-bold uppercase tracking-wider text-[#60A5FA]">
                 {product.category}
               </span>
+              {product.status && (
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-400/15 border border-amber-400/35 text-amber-300 font-mono text-[11px] font-semibold uppercase tracking-wider">
+                  <span className="w-1.5 h-1.5 rounded-full bg-amber-400" />
+                  {product.status}
+                </span>
+              )}
             </div>
 
             <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight leading-tight">

@@ -1,6 +1,7 @@
 export interface ProductData {
   slug: "entelix-pos" | "entelwork";
   name: string;
+  status?: string;
   liveUrl: string;
   category: string;
   headline: string;
@@ -37,112 +38,125 @@ export const products: ProductData[] = [
   {
     slug: "entelix-pos",
     name: "Entelix POS",
+    status: "In Development",
     liveUrl: "https://entelpos.entelix.co.ke",
     category: "Retail & Commerce Platform",
-    headline: "Entelix POS: Offline-First Retail & Multi-Branch Point of Sale",
+    headline: "Multi-branch Point of Sale and inventory control built for retail shops.",
     shortDescription:
-      "High-speed retail point of sale engineered for supermarkets, merchants, and multi-branch chains. Features split-second barcode processing, automated M-Pesa STK push, and uninterrupted offline continuity.",
+      "Entelix POS is a multi-tenant, multi-branch retail Point of Sale and inventory management platform connecting counter checkout, cashier shift balancing, stock movements, branch transfers, customer records, and returns.",
     cardDescription:
-      "Fast, offline-first point of sale and inventory control for modern retail.",
+      "Multi-branch Point of Sale and inventory control built for retail shops.",
     cardFeatures: [
-      "Offline-first sync",
-      "Instant M-Pesa STK push",
-      "Multi-branch stock tracking",
-      "Receipt & barcode hardware",
-      "Shift audits & role access",
+      "Fast counter checkout & VAT receipts",
+      "Multi-unit selling & barcode support",
+      "Per-branch stock & branch transfers",
+      "Cashier shifts & drawer reconciliation",
+      "Role-based access & tenant isolation",
     ],
     overview:
-      "An offline-first point of sale and inventory platform engineered to keep checkout lines moving, reduce stock shrinkage, and give retail teams clear visibility across branch locations.",
+      "Entelix POS is a multi-tenant, multi-branch retail Point of Sale and inventory management platform. It connects counter checkout, cashier shift balancing, stock movements, branch transfers, customer records, and returns in one system—with database-level tenant isolation and role-based access control for Owners, Managers, and Cashiers.",
     features: [
-      "Offline-first local SQLite engine with automated background cloud sync",
-      "One-click Daraja M-Pesa STK push with instant payment callback",
-      "Centralized multi-store inventory tracking & branch stock transfers",
-      "Plug-and-play support for thermal receipt printers & barcode scanners",
-      "Cashier shift audits, tamper-resistant X/Z reports & role-based permissions",
+      "Fast counter selling with SKU/barcode search, tile or list views, and local cart hold & resume",
+      "Multi-unit selling (Piece, Pack, Tray, Carton) with automatic unit pricing & base-stock deduction",
+      "VAT-inclusive receipt breakdown (net subtotal & Kenya 16% VAT) with print-ready formatting",
+      "Per-branch stock tracking, append-only stock ledger, stocktakes, and verified inter-branch transfers",
+      "Cashier shift open/close with server-calculated expected cash, variance flagging & single active shift enforcement",
+      "Receipt-based full or partial returns with over-return protection & automatic inventory restoration",
+      "Cross-branch customer directory with checkout Quick Add and net spending analytics",
+      "Invite-only team access with Owner, Manager & Cashier roles (33 granular permissions) and PostgreSQL RLS isolation",
     ],
     challenges: [
       {
-        title: "Connectivity Interruptions",
+        title: "Multi-Branch Stock Discrepancies",
         description:
-          "Cloud-only systems stall when fiber or cellular networks drop. Cashiers cannot scan items, queues back up, and sales are lost.",
+          "Tracking stock separately across branches without a unified ledger leads to unverified transfers, unexplained shrinkage, and messy physical stocktakes.",
       },
       {
-        title: "Multi-Branch Inventory Gaps",
+        title: "Cash Drawer & Shift Variances",
         description:
-          "Without centralized stock visibility, head offices struggle to balance stock across outlets—leading to over-ordering in one branch and stockouts in another.",
+          "Manual shift handovers and overlapping cashier sessions make it hard to reconcile opening floats, cash sales, and closing drawer totals accurately.",
       },
       {
-        title: "Manual Payment Reconciliation",
+        title: "Complex Units, Pricing & Returns",
         description:
-          "Manually copying M-Pesa confirmation codes from customer phones introduces human errors, slows down checkout, and creates hours of end-of-day reconciliation.",
+          "Retailers selling by Piece, Pack, Tray, or Carton often struggle with manual price overrides, barcode mismatches, and duplicate or unverified item returns.",
       },
     ],
     architecturePillars: [
       {
-        title: "Local SQLite Transaction Storage",
+        title: "01. Point of Sale & Counter Checkout",
         description:
-          "Every scan, cart update, and tender is committed locally first, allowing terminals to operate smoothly even when disconnected from the internet.",
+          "Search by name, SKU, or barcode, switch between tile and list views, hold/resume carts locally per shift, and process idempotent cash checkouts with Kenya 16% VAT-inclusive receipts.",
       },
       {
-        title: "Background Delta Syncing",
+        title: "02. Catalogue, Barcodes & Tiered Pricing",
         description:
-          "Once connectivity is available, terminals securely batch and sync encrypted transaction records to the central database without interrupting cashiers.",
+          "Organize categories, brands, and variants with unit-of-measure conversions, EAN-13 and Code-128 barcode support, retail/wholesale price tiers, and full price-change logs.",
       },
       {
-        title: "Direct M-Pesa STK Integration",
+        title: "03. Inventory, Stocktakes & Transfers",
         description:
-          "Cashiers trigger an STK prompt directly to the customer's phone from the register, automatically recording confirmed payment callbacks on the receipt.",
+          "Monitor per-branch stock and low-stock thresholds backed by an immutable stock movement ledger, supplier receiving, frozen physical stocktakes, and verified branch transfers.",
       },
       {
-        title: "Shift Auditing & Role Security",
+        title: "04. Shifts, Returns, Customers & Security",
         description:
-          "Closed transactions are locked against edits, cash drawer events are logged, and end-of-day X/Z shift reports reconcile expected vs. counted tender.",
+          "Enforce single active cashier shifts with server-calculated expected cash, receipt-based returns with stock restoration, a cross-branch customer directory, and forced PostgreSQL RLS.",
       },
     ],
-    specificationsTitle: "Hardware & Peripheral Compatibility",
-    specificationsSubtitle: "Built to work with standard retail point-of-sale hardware.",
+    specificationsTitle: "Core Modules & Platform Controls",
+    specificationsSubtitle:
+      "Built with multi-tenant PostgreSQL Row-Level Security and 33 granular permissions.",
     specifications: [
       {
-        name: "Thermal Receipt Printers",
-        detail: "ESC/POS 58mm and 80mm USB, Ethernet, and Bluetooth thermal receipt printers.",
+        name: "Counter Checkout & VAT",
+        badge: "Cash & Hold",
+        detail:
+          "SKU/barcode search, multi-unit pricing, Kenya 16% VAT breakdown, local cart hold/resume, and idempotent cash checkout.",
       },
       {
-        name: "1D / 2D Barcode Scanners",
-        detail: "Plug-and-play USB and wireless laser/CCD barcode and QR scanners.",
+        name: "Catalogue & Barcodes",
+        badge: "EAN-13 / Code-128",
+        detail:
+          "Hierarchical categories, variants, packaging conversions (e.g., 1 Tray = 30 Pieces), and retail/wholesale price tiers.",
       },
       {
-        name: "Electronic Cash Drawers",
-        detail: "RJ11/RJ12 trigger drawers synchronized with completed receipt prints.",
+        name: "Multi-Branch Inventory",
+        badge: "Immutable Ledger",
+        detail:
+          "Per-branch stock levels, supplier receiving, reasoned adjustments, physical stocktakes, and inter-branch transfers.",
       },
       {
-        name: "Customer Pole Displays",
-        detail: "Clear line-item and total pricing feedback visible to the customer at checkout.",
+        name: "Shifts, Returns & RLS",
+        badge: "PostgreSQL RLS",
+        detail:
+          "Server-calculated shift cash reconciliation, receipt-based returns, cross-branch customers, and Owner/Manager/Cashier RBAC.",
       },
     ],
-    ctaTitle: "Ready to Modernize Your Retail Checkout?",
+    ctaTitle: "Interested in Early Access to Entelix POS?",
     ctaDescription:
-      "Book a guided walkthrough with our engineering team to see how Entelix POS fits your store workflow.",
-    demoCtaLabel: "Request POS Demo",
+      "Entelix POS is currently in active development. Schedule a walkthrough with our team to explore built modules or discuss pilot onboarding for your retail shop.",
+    demoCtaLabel: "Request POS Walkthrough",
     faqs: [
       {
-        question: "Does Entelix POS keep working when the internet goes down?",
+        question: "What is the current development status of Entelix POS?",
         answer:
-          "Yes. Entelix POS uses an offline-first local SQLite database so cashiers can scan barcodes, process sales, and print receipts without interruption. All transactions automatically synchronize to the cloud once connectivity returns.",
+          "Entelix POS is currently in active development. Core counter cash checkout, VAT-inclusive receipts, multi-unit selling, product variants and barcodes, multi-branch inventory, stocktakes, inter-branch transfers, cashier shifts, receipt-based returns, customer directory, and RLS team security are built today, while M-Pesa STK push and full offline checkout sync are planned.",
       },
       {
-        question: "How does M-Pesa STK Push integration work?",
+        question: "How does multi-unit selling and Kenya VAT work?",
         answer:
-          "At checkout, the cashier triggers a Daraja M-Pesa STK prompt directly to the customer's phone. Once the customer enters their M-Pesa PIN, the callback confirms payment automatically in the POS without manual Till checks.",
+          "You can sell the same item by base unit or packaging unit (such as Piece, Pack, Tray, or Carton) with automatic unit pricing and base-stock deduction, while receipts automatically break down net subtotal and Kenya 16% VAT.",
       },
       {
-        question: "Can Entelix POS manage multiple store branches?",
+        question: "Can we manage stock and transfers across multiple branches?",
         answer:
-          "Yes. You can track stock levels per branch, manage inter-branch stock transfers, and monitor consolidated sales and cashier shift audits from a central dashboard.",
+          "Yes. Stock is tracked per branch with configurable low-stock thresholds, an append-only movement ledger, frozen physical stocktakes, and inter-branch transfers verified on dispatch and receipt.",
       },
       {
-        question: "What POS hardware is supported?",
+        question: "How does Entelix POS secure business data and staff access?",
         answer:
-          "Entelix POS works with standard USB and Bluetooth thermal receipt printers as well as 1D/2D barcode scanners.",
+          "Every business is isolated at the database level using forced PostgreSQL Row-Level Security (RLS) with invite-only access for Owners, Managers, and Cashiers backed by 33 granular permissions and an append-only audit log.",
       },
     ],
   },

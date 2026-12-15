@@ -43,12 +43,20 @@ export default function ProductsSection({
               >
                 <div className="group bg-white rounded-3xl border border-[#0A4FE0]/40 shadow-[0_4px_20px_rgba(16,25,38,0.03)] hover:-translate-y-1.5 hover:shadow-[0_18px_40px_rgba(16,25,38,0.08)] transition-all duration-300 flex flex-col justify-between p-8 sm:p-10 min-h-[380px] w-full">
                   <div className="space-y-6">
-                    {/* Category */}
-                    <div className="flex items-center gap-2">
-                      <Icon className="w-4 h-4 text-[#0A4FE0] flex-shrink-0" />
-                      <span className="font-mono text-xs font-semibold uppercase tracking-wider text-[#0A4FE0]">
-                        {product.category}
-                      </span>
+                    {/* Category & Status */}
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <div className="flex items-center gap-2">
+                        <Icon className="w-4 h-4 text-[#0A4FE0] flex-shrink-0" />
+                        <span className="font-mono text-xs font-semibold uppercase tracking-wider text-[#0A4FE0]">
+                          {product.category}
+                        </span>
+                      </div>
+                      {product.status && (
+                        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-800 font-mono text-[10px] font-semibold uppercase tracking-wider">
+                          <span className="w-1.5 h-1.5 rounded-full bg-amber-500" />
+                          {product.status}
+                        </span>
+                      )}
                     </div>
 
                     {/* Title & Short Description */}

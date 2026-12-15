@@ -39,3 +39,11 @@ out/
 *.njsproj
 *.sln
 *.sw?
+
+# Next.js build output
+.next/
+out/
+
+
+.next/
+node_modules/
