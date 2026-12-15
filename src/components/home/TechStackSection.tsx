@@ -65,7 +65,7 @@ export default function TechStackSection() {
           <SectionHeader
             badge="Technology Stack"
             title="The Engineering Stack Behind Every Build"
-            description="Chosen for speed, security, and long-term maintainability in production."
+            description="Proven tools we use to build fast, reliable software."
             className="mb-10 md:mb-12"
           />
         </Reveal>

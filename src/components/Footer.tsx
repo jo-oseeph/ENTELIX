@@ -31,9 +31,9 @@ export default function Footer() {
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 md:pt-20 pb-12">
         <Reveal y={20}>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-12 pb-14 border-b border-white/10">
-          {/* Brand Info (4 cols) */}
-          <div className="lg:col-span-4 space-y-5">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 pb-14 border-b border-white/10">
+          {/* Brand Info (5 cols) */}
+          <div className="lg:col-span-5 space-y-5">
             <Link href="/" className="inline-flex items-center gap-3 group">
               <div className="relative h-10 w-10 sm:h-11 sm:w-11 flex-shrink-0 flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
                 <Image
@@ -74,7 +74,7 @@ export default function Footer() {
             </Link>
 
             <p className="text-sm text-gray-400 leading-relaxed max-w-sm">
-              {siteConfig.tagline} Helping businesses simplify operations and scale faster through custom software, web applications, mobile systems, and AI integrations.
+              We design and build custom web platforms, mobile apps, and business systems engineered for everyday reliability.
             </p>
 
             <div className="flex items-center gap-2.5 pt-1">
@@ -93,55 +93,58 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* Products Column (3 cols) */}
-          <div className="lg:col-span-3 space-y-4">
-            <h3 className="text-xs font-bold uppercase tracking-wider text-white">
-              Products
-            </h3>
-            <ul className="space-y-2.5 text-sm">
-              {products.map((p) => (
-                <li key={p.slug}>
+          {/* Products & Company Links (4 cols, cleanly paired on all screens) */}
+          <div className="lg:col-span-4 grid grid-cols-2 gap-8">
+            <div className="space-y-4">
+              <h3 className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-white/70">
+                Products
+              </h3>
+              <ul className="space-y-2.5 text-sm">
+                {products.map((p) => (
+                  <li key={p.slug}>
+                    <Link
+                      href={`/products/${p.slug}`}
+                      className="text-gray-400 hover:text-white hover:translate-x-0.5 inline-block transition-all duration-200"
+                    >
+                      {p.name}
+                    </Link>
+                  </li>
+                ))}
+                <li>
                   <Link
-                    href={`/products/${p.slug}`}
+                    href="/products"
                     className="text-gray-400 hover:text-white hover:translate-x-0.5 inline-block transition-all duration-200"
                   >
-                    {p.name}
+                    All Products
                   </Link>
                 </li>
-              ))}
-              <li>
-                <Link
-                  href="/products"
-                  className="text-gray-400 hover:text-white hover:translate-x-0.5 inline-block transition-all duration-200"
-                >
-                  All Products
-                </Link>
-              </li>
-            </ul>
-          </div>
+              </ul>
+            </div>
 
-          {/* Quick Links Column (2 cols) */}
-          <div className="lg:col-span-2 space-y-4">
-            <h3 className="text-xs font-bold uppercase tracking-wider text-white">
-              Company
-            </h3>
-            <ul className="space-y-2.5 text-sm">
-              {siteConfig.navLinks.map((item) => (
-                <li key={item.name}>
-                  <Link
-                    href={item.href}
-                    className="text-gray-400 hover:text-white hover:translate-x-0.5 inline-block transition-all duration-200"
-                  >
-                    {item.name}
-                  </Link>
-                </li>
-              ))}
-            </ul>
+            <div className="space-y-4">
+              <h3 className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-white/70">
+                Company
+              </h3>
+              <ul className="space-y-2.5 text-sm">
+                {siteConfig.navLinks
+                  .filter((item) => item.href !== "/")
+                  .map((item) => (
+                    <li key={item.name}>
+                      <Link
+                        href={item.href}
+                        className="text-gray-400 hover:text-white hover:translate-x-0.5 inline-block transition-all duration-200"
+                      >
+                        {item.name}
+                      </Link>
+                    </li>
+                  ))}
+              </ul>
+            </div>
           </div>
 
           {/* Contact Details (3 cols) */}
           <div className="lg:col-span-3 space-y-4">
-            <h3 className="text-xs font-bold uppercase tracking-wider text-white">
+            <h3 className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-white/70">
               Get In Touch
             </h3>
             <ul className="space-y-3.5 text-sm">

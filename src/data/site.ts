@@ -1,7 +1,7 @@
 export const siteConfig = {
   name: "Entelix Technologies",
   shortName: "ENTELIX",
-  tagline: "We Build High-Performance Digital Solutions.",
+  tagline: "Software Engineered Around How Your Business Runs.",
   description:
     "Entelix Technologies is a software development agency serving businesses and corporate organizations with custom software, web applications, mobile apps, and AI integrations.",
   domain: "https://entelix.co.ke",

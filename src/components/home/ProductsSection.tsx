@@ -24,7 +24,7 @@ export default function ProductsSection({
           <Reveal>
             <SectionHeader
               badge="Our Products"
-              title="Software Built for Modern Teams"
+              title="Products Built for Real Operations"
               description="Proprietary platforms engineered for reliable, everyday business operations."
               className="mb-10 md:mb-12"
             />

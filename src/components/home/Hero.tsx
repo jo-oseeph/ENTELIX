@@ -38,9 +38,9 @@ export default function Hero() {
               transition={{ duration: 0.65, delay: 0.05, ease: EASE }}
               className="text-balance text-[2rem] font-bold leading-[1.16] tracking-tight text-white sm:text-[2.5rem] md:text-[2.75rem] lg:text-[3.25rem] lg:leading-[1.15] lg:text-[#101926]"
             >
-              We Build The Technology That Drives{" "}
+              Software Engineered Around{" "}
               <span className="text-[#60A5FA] lg:text-[#0A4FE0]">
-                Business Performance.
+                How Your Business Runs.
               </span>
             </motion.h1>
 
@@ -51,7 +51,7 @@ export default function Hero() {
               transition={{ duration: 0.55, delay: 0.12, ease: EASE }}
               className="mt-6 max-w-md text-[16px] leading-relaxed text-slate-200 sm:mt-6 sm:max-w-lg sm:text-lg lg:max-w-xl lg:text-[#64748B]"
             >
-              We engineer reliable websites, custom software, and business platforms designed to streamline operations and accelerate growth.
+              We design and build custom web platforms, mobile apps, and business systems engineered for everyday reliability.
             </motion.p>
 
             {/* CTAs */}
