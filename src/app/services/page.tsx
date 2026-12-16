@@ -10,15 +10,14 @@ import {
   ArrowRight,
 } from "lucide-react";
 import { Container, Reveal } from "@/components/ui";
+import OurApproach from "@/components/home/OurApproach";
+import TechStackSection from "@/components/home/TechStackSection";
 import ContactCTA from "@/components/home/ContactCTA";
-import HomeFAQ from "@/components/home/HomeFAQ";
 import { services } from "@/data/services";
-import { servicesFaqs } from "@/data/faqs";
 import {
   buildMetadata,
   breadcrumbJsonLd,
   serviceListJsonLd,
-  faqPageJsonLd,
 } from "@/lib/seo";
 
 export const metadata: Metadata = buildMetadata({
@@ -41,7 +40,6 @@ export default function ServicesPage() {
     { name: "Services", path: "/services" },
   ]);
   const serviceSchema = serviceListJsonLd(services);
-  const faqSchema = faqPageJsonLd(servicesFaqs);
 
   return (
     <div className="bg-white">
@@ -53,28 +51,24 @@ export default function ServicesPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }}
       />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
-      />
 
-      {/* Dark Futuristic Hero */}
+      {/* Dark Clean Hero */}
       <section className="pt-16 pb-20 md:pt-24 md:pb-28 bg-[#101926] text-white border-b border-white/10">
         <Container>
-          <Reveal className="max-w-4xl mx-auto text-center space-y-6">
+          <Reveal className="max-w-3xl mx-auto text-center space-y-6">
             <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-white/70">
               Our Services
             </p>
 
-            <h1 className="text-balance text-3xl sm:text-4xl md:text-5xl lg:text-[3.5rem] font-bold tracking-tight leading-[1.14] text-white">
-              Software Engineering Built for Modern Businesses.
+            <h1 className="text-balance text-[2.125rem] sm:text-[2.75rem] md:text-[3.25rem] lg:text-[3.5rem] font-bold tracking-tight leading-[1.14] text-white">
+              Custom Software Built Around Your Business.
             </h1>
 
             <p className="text-base sm:text-lg md:text-xl text-slate-300 leading-relaxed max-w-2xl mx-auto">
-              We partner with organizations to design, build, and maintain custom software, web applications, mobile apps, and practical AI integrations.
+              From internal operations systems to customer-facing web and mobile apps, we engineer reliable software that eliminates manual bottlenecks and scales with your team.
             </p>
 
-            <div className="pt-2 flex justify-center">
+            <div className="pt-2 flex flex-wrap items-center justify-center gap-3.5">
               <Link
                 href="/contact"
                 className="group/btn inline-flex items-center gap-3 pl-6 pr-2.5 py-2.5 rounded-full bg-white hover:bg-slate-100 text-[#101926] text-sm font-semibold transition-all"
@@ -84,13 +78,19 @@ export default function ServicesPage() {
                   <ArrowRight className="w-3.5 h-3.5" />
                 </span>
               </Link>
+              <Link
+                href="/portfolio"
+                className="inline-flex items-center px-6 py-3 rounded-full bg-white/5 hover:bg-white/15 text-white text-sm font-semibold border border-white/25 transition-all"
+              >
+                View Our Portfolio
+              </Link>
             </div>
           </Reveal>
         </Container>
       </section>
 
       {/* Complete Service Cards (No Per-Card CTAs) */}
-      <section className="py-16 md:py-24 bg-white">
+      <section className="py-16 md:py-24 bg-white border-b border-[#E5E7EB]">
         <Container>
           <div className="max-w-6xl mx-auto grid lg:grid-cols-2 gap-8 items-stretch">
             {services.map((service, index) => {
@@ -102,7 +102,7 @@ export default function ServicesPage() {
                   y={24}
                   className="flex"
                 >
-                  <article className="group bg-white rounded-[2rem] border border-[#0A4FE0]/35 hover:border-[#0A4FE0] shadow-[0_10px_30px_-8px_rgba(16,25,38,0.14)] hover:shadow-[0_20px_44px_-8px_rgba(16,25,38,0.2)] hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between p-8 sm:p-10 w-full">
+                  <article className="group bg-white rounded-[2rem] border border-[#0A4FE0]/35 hover:border-[#0A4FE0] shadow-[0_10px_30px_-8px_rgba(16,25,38,0.14)] hover:shadow-[0_20px_44px_-8px_rgba(16,25,38,0.2)] hover:-translate-y-1.5 transition-all duration-300 flex flex-col p-8 sm:p-10 w-full">
                     <div className="space-y-6">
                       {/* Icon */}
                       <div className="w-12 h-12 rounded-2xl bg-[#EBF2FE] text-[#0A4FE0] group-hover:bg-[#0A4FE0] group-hover:text-white flex items-center justify-center transition-colors duration-300">
@@ -145,13 +145,11 @@ export default function ServicesPage() {
         </Container>
       </section>
 
-      <HomeFAQ
-        items={servicesFaqs}
-        title="Engineering Services FAQ"
-        description="Answers on our technology stack, M-Pesa integrations, timelines, and ongoing support."
-      />
+      <OurApproach />
 
-      <ContactCTA />
+      <TechStackSection />
+
+      <ContactCTA theme="light" singleAction />
     </div>
   );
 }

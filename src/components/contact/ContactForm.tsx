@@ -89,10 +89,10 @@ export default function ContactForm() {
   };
 
   const inputClasses =
-    "w-full px-4 py-3.5 rounded-2xl border border-white/10 bg-[#101926] text-white text-sm placeholder:text-white/35 outline-none transition-all duration-200 focus:border-[#0A4FE0] focus:ring-4 focus:ring-[#0A4FE0]/20";
+    "w-full px-4 py-3.5 rounded-2xl border border-white/10 bg-[#101926] text-white text-sm placeholder:text-white/20 outline-none transition-all duration-200 focus:border-[#0A4FE0] focus:ring-4 focus:ring-[#0A4FE0]/20";
 
   return (
-    <div className="rounded-[2rem] border border-white/10 bg-[#141E2E] p-7 sm:p-10 shadow-[0_24px_60px_rgba(0,0,0,0.35)]">
+    <div className="rounded-[2rem] border border-white/10 bg-[#141E2E]/90 p-7 sm:p-10">
       <div className="mb-7 pb-5 border-b border-white/10">
         <h2 className="text-xl sm:text-2xl font-bold text-white tracking-tight">
           Send a Project Brief
@@ -146,7 +146,7 @@ export default function ContactForm() {
               htmlFor="fullName"
               className="block font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-2"
             >
-              Full Name *
+              Full Name
             </label>
             <input
               id="fullName"
@@ -165,7 +165,7 @@ export default function ContactForm() {
               htmlFor="email"
               className="block font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-2"
             >
-              Email Address *
+              Email Address
             </label>
             <input
               id="email"
@@ -186,7 +186,7 @@ export default function ContactForm() {
               htmlFor="phone"
               className="block font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-2"
             >
-              Phone Number *
+              Phone Number
             </label>
             <input
               id="phone"
@@ -232,7 +232,7 @@ export default function ContactForm() {
               name="budget"
               value={form.budget}
               onChange={handleChange}
-              className={inputClasses}
+              className={`${inputClasses} ${form.budget ? "text-white" : "text-white/20"}`}
             >
               <option value="" className="bg-[#101926]">
                 Select range
@@ -257,7 +257,7 @@ export default function ContactForm() {
               name="timeline"
               value={form.timeline}
               onChange={handleChange}
-              className={inputClasses}
+              className={`${inputClasses} ${form.timeline ? "text-white" : "text-white/20"}`}
             >
               <option value="" className="bg-[#101926]">
                 Select timeline
@@ -276,7 +276,7 @@ export default function ContactForm() {
             htmlFor="description"
             className="block font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-2"
           >
-            Project Overview *
+            Project Overview
           </label>
           <textarea
             id="description"

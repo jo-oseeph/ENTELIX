@@ -75,9 +75,6 @@ export default function ServicesSection() {
                     </div>
 
                     <div className="min-w-0">
-                      <span className="block font-mono text-[10px] font-semibold uppercase tracking-wider text-[#64748B]">
-                        0{index + 1} · {service.tag}
-                      </span>
                       <h3 className="text-base font-bold tracking-tight text-[#101926] truncate">
                         {service.title}
                       </h3>
@@ -153,9 +150,6 @@ export default function ServicesSection() {
                   </div>
 
                   <div className="min-w-0 flex-1">
-                    <span className="block font-mono text-[10px] font-semibold uppercase tracking-wider text-[#64748B]">
-                      0{index + 1} · {service.tag}
-                    </span>
                     <h3
                       className={`text-sm sm:text-base font-bold tracking-tight truncate ${
                         isActive ? "text-[#101926]" : "text-[#101926]/80"

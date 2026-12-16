@@ -163,9 +163,9 @@ export default function AboutPage() {
 
       <ServicesSection />
 
-      <WhyPartnerSection showFourthCard />
+      <WhyPartnerSection />
 
-      <ContactCTA />
+      <ContactCTA theme="light" singleAction />
     </div>
   );
 }
