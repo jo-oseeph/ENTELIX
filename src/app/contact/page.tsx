@@ -11,9 +11,9 @@ import {
 } from "@/lib/seo";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Contact Us — Start a Project",
+  title: "Contact Us — Request a Software Development Quote",
   description:
-    "Contact Entelix Technologies in Nairobi via WhatsApp (+254 719 238 337), email (info@entelix.co.ke), or our project brief form.",
+    "Contact Entelix Technologies in Kenya via WhatsApp (+254 719 238 337), email (info@entelix.co.ke), or request a software development quote.",
   path: "/contact",
 });
 
@@ -38,7 +38,7 @@ const directChannels = [
   },
   {
     icon: MapPin,
-    label: "Headquarters",
+    label: "Location",
     value: siteConfig.location,
   },
 ];

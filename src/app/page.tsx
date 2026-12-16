@@ -3,7 +3,6 @@ import Hero from "@/components/home/Hero";
 import ProductsSection from "@/components/home/ProductsSection";
 import PortfolioSection from "@/components/home/PortfolioSection";
 import ServicesSection from "@/components/home/ServicesSection";
-// import AboutSection from "@/components/home/AboutSection";
 import WhyPartnerSection from "@/components/home/WhyPartnerSection";
 import OurApproach from "@/components/home/OurApproach";
 import TechStackSection from "@/components/home/TechStackSection";
@@ -14,9 +13,9 @@ import { homeFaqs } from "@/data/faqs";
 import { buildMetadata } from "@/lib/seo";
  
 export const metadata: Metadata = buildMetadata({
-  title: "Entelix Technologies | Custom Software & Digital Solutions in Kenya",
+  title: "Entelix Technologies | Software Development Company in Kenya",
   description:
-    "Entelix Technologies builds custom software, web applications, mobile apps, AI integrations, Entelix POS, and Entelwork for growing businesses in Kenya.",
+    "Software development company in Kenya building custom software, web applications, mobile apps, and practical technology solutions for businesses.",
   path: "/",
   absoluteTitle: true,
 });
@@ -45,7 +44,6 @@ export default function HomePage() {
       <ProductsSection />
       <PortfolioSection />
       <ServicesSection />
-      {/* <AboutSection /> */}
       <WhyPartnerSection />
       <OurApproach />
       <TechStackSection />

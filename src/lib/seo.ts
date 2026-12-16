@@ -57,7 +57,6 @@ export function organizationJsonLd() {
     telephone: siteConfig.phone,
     address: {
       "@type": "PostalAddress",
-      addressLocality: "Nairobi",
       addressCountry: "KE",
     },
     sameAs: [
@@ -104,7 +103,6 @@ export function localBusinessJsonLd() {
     telephone: siteConfig.phone,
     address: {
       "@type": "PostalAddress",
-      addressLocality: "Nairobi",
       addressCountry: "KE",
     },
     areaServed: [

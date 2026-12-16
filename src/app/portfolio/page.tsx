@@ -11,9 +11,9 @@ import {
 } from "@/lib/seo";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Portfolio & Production Builds",
+  title: "Custom Software Development Projects & Case Studies",
   description:
-    "Explore 10 production web applications, marketplaces, AI platforms, and custom software systems engineered by Entelix Technologies.",
+    "Explore custom software development projects, web application projects, and software development case studies built by Entelix Technologies.",
   path: "/portfolio",
 });
 

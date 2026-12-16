@@ -8,9 +8,9 @@ import ContactCTA from "@/components/home/ContactCTA";
 import { buildMetadata, breadcrumbJsonLd, collectionPageJsonLd } from "@/lib/seo";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Business Software Products",
+  title: "Business Software Solutions Kenya",
   description:
-    "Explore Entelix POS for multi-branch retail checkout and inventory control, and Entelwork for workforce scheduling and leave management.",
+    "Explore business software solutions in Kenya by Entelix Technologies, including retail software (Entelix POS) and workforce management software (Entelwork).",
   path: "/products",
 });
 
@@ -20,9 +20,9 @@ export default function ProductsPage() {
     { name: "Products", path: "/products" },
   ]);
   const collection = collectionPageJsonLd({
-    name: "Business Software Products",
+    name: "Business Software Solutions Kenya",
     description:
-      "Explore Entelix POS for multi-branch retail checkout and inventory control, and Entelwork for workforce scheduling and leave management.",
+      "Explore business software solutions in Kenya by Entelix Technologies, including retail software and workforce management software.",
     path: "/products",
   });
 

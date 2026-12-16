@@ -45,7 +45,7 @@ export default function PortfolioSection() {
                 >
                   <Image
                     src={project.image}
-                    alt={`${project.title} for ${project.company}`}
+                    alt={`${project.title} for ${project.company} — ${project.category}`}
                     fill
                     sizes="(max-width: 768px) 100vw, 50vw"
                     className="object-cover object-top group-hover:scale-[1.03] transition-transform duration-700 ease-out"
@@ -62,6 +62,9 @@ export default function PortfolioSection() {
                       </h3>
                       <p className="text-xs font-medium text-white/75 truncate mt-0.5">
                         {project.company}
+                      </p>
+                      <p className="sr-only">
+                        {project.category}. {project.description}
                       </p>
                     </div>
 

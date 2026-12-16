@@ -21,9 +21,9 @@ import {
 } from "@/lib/seo";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Custom Software & App Development Services",
+  title: "Software Development Services Kenya",
   description:
-    "Custom software development, Next.js web applications, iOS and Android mobile apps, and practical AI integrations engineered by Entelix Technologies.",
+    "Custom software development services in Kenya: web development services, mobile app development, and practical AI integration services for businesses.",
   path: "/services",
 });
 

@@ -3,15 +3,14 @@
 import React, { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
+import { siteConfig } from "@/data/site";
 
 export default function FloatingWhatsApp() {
   const [isVisible, setIsVisible] = useState(false);
 
-  const phoneNumber = "254719238337";
-  const message = encodeURIComponent(
+  const whatsappUrl = siteConfig.socials.whatsapp(
     "Hi Entelix! I'm interested in discussing a software project."
   );
-  const whatsappUrl = `https://wa.me/${phoneNumber}?text=${message}`;
 
   useEffect(() => {
     const handleScroll = () => {
@@ -30,7 +29,7 @@ export default function FloatingWhatsApp() {
           href={whatsappUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="fixed bottom-6 right-6 z-50 group flex items-center gap-2.5 focus:outline-none"
+          className="fixed bottom-6 right-6 z-50 group flex items-center gap-2.5 rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2"
           aria-label="Chat with Entelix on WhatsApp"
           initial={{ opacity: 0, scale: 0.6, y: 16 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}

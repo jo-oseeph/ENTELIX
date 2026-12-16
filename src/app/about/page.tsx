@@ -13,9 +13,9 @@ import {
 } from "@/lib/seo";
 
 export const metadata: Metadata = buildMetadata({
-  title: "About Us — Built to Actually Work",
+  title: "About Entelix Technologies Kenya",
   description:
-    "We are a software company that builds custom web platforms, mobile apps, and business systems engineered around how your business actually runs.",
+    "Learn about Entelix Technologies in Kenya—our mission, why we exist, and how we build custom web, mobile, and business software.",
   path: "/about",
 });
 
@@ -81,10 +81,10 @@ export default function AboutPage() {
                   Who We Are
                 </p>
                 <h2 className="text-2xl sm:text-3xl font-bold text-[#101926] tracking-tight leading-snug">
-                  Software Built Around Your Operations
+                  We Build Software—Not Templates.
                 </h2>
                 <p className="text-sm sm:text-base text-[#64748B] leading-relaxed">
-                  We are a software company that designs and builds custom web platforms, mobile apps, and business systems engineered around how your organization actually runs—helping teams streamline daily operations, reduce friction, and deliver dependable customer experiences.
+                  We are a software engineering company that builds real operational systems—from custom web and mobile applications to our own platforms, Entelix POS and Entelwork. Every build is engineered from scratch around how your business actually works.
                 </p>
               </div>
             </Reveal>

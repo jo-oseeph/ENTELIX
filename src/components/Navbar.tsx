@@ -21,6 +21,12 @@ export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const pathname = usePathname();
+  const [prevPathname, setPrevPathname] = useState(pathname);
+
+  if (prevPathname !== pathname) {
+    setPrevPathname(pathname);
+    setIsOpen(false);
+  }
 
   const { scrollY, scrollYProgress } = useScroll();
   const progress = useSpring(scrollYProgress, {
@@ -34,12 +40,11 @@ export default function Navbar() {
   });
 
   useEffect(() => {
-    setScrolled(window.scrollY > 12);
+    const rafId = requestAnimationFrame(() => {
+      setScrolled(window.scrollY > 12);
+    });
+    return () => cancelAnimationFrame(rafId);
   }, []);
-
-  useEffect(() => {
-    setIsOpen(false);
-  }, [pathname]);
 
   useEffect(() => {
     document.body.style.overflow = isOpen ? "hidden" : "";
