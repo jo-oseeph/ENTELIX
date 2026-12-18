@@ -23,7 +23,7 @@ export default function ProductsSection({
         {!hideHeader && (
           <Reveal>
             <SectionHeader
-              badge="Our Products"
+              badge="Our Solutions"
               title="Products Built for Real Operations"
               description="Proprietary platforms engineered for reliable, everyday business operations."
               className="mb-10 md:mb-12"
@@ -99,6 +99,18 @@ export default function ProductsSection({
             );
           })}
         </div>
+
+        <Reveal delay={0.15} className="mt-10 md:mt-12 flex justify-center">
+          <Link
+            href="/contact"
+            className="group/cta inline-flex items-center gap-3 pl-6 pr-2 py-2 rounded-full bg-[#101926] hover:bg-[#1E293B] text-white text-sm font-semibold shadow-[0_8px_24px_-6px_rgba(16,25,38,0.35)] transition-all duration-200 active:scale-[0.98]"
+          >
+            <span>Start Your Project</span>
+            <span className="w-8 h-8 rounded-full bg-white text-[#101926] flex items-center justify-center transition-transform duration-200 group-hover/cta:translate-x-0.5">
+              <ArrowRight className="w-4 h-4" />
+            </span>
+          </Link>
+        </Reveal>
       </Container>
     </section>
   );

@@ -131,32 +131,25 @@ export default function Navbar() {
             </Link>
 
             {/* Desktop Navigation */}
-            <nav className="hidden md:flex items-center gap-1">
+            <nav className="hidden md:flex items-center gap-6 lg:gap-7">
               {navLinks.map((link) => {
                 const active = isActive(link.href);
                 return (
                   <Link
                     key={link.href}
                     href={link.href}
-                    className={`relative px-4 py-2 rounded-xl text-sm tracking-[-0.01em] transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0A4FE0] ${
+                    className={`relative py-2 text-sm tracking-[-0.01em] transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0A4FE0] rounded-md ${
                       active
                         ? "text-[#0A4FE0] font-semibold"
-                        : "text-[#475569] font-medium hover:text-[#101926] hover:bg-[#F5F7FA]"
+                        : "text-[#475569] font-medium hover:text-[#101926]"
                     }`}
                   >
-                    {active && (
-                      <motion.span
-                        layoutId="nav-active-pill"
-                        className="absolute inset-0 rounded-xl bg-[#EBF2FE]"
-                        transition={{ type: "spring", stiffness: 380, damping: 32 }}
-                      />
-                    )}
-                    <span className="relative z-10">{link.name}</span>
+                    <span>{link.name}</span>
 
                     {active && (
                       <motion.span
                         layoutId="nav-active-bar"
-                        className="absolute inset-x-3.5 -bottom-[1px] z-10 h-[2px] rounded-full bg-[#0A4FE0]"
+                        className="absolute inset-x-0 -bottom-[1px] h-[2px] rounded-full bg-[#0A4FE0]"
                         transition={{ type: "spring", stiffness: 380, damping: 30 }}
                       />
                     )}
@@ -168,12 +161,11 @@ export default function Navbar() {
             {/* Desktop CTA */}
             <div className="hidden md:block">
               <Link
-                href="/services"
-                className="group relative inline-flex items-center gap-3 overflow-hidden rounded-full bg-[#0A4FE0] hover:bg-[#0840B8] py-1.5 pl-5 pr-1.5 text-xs font-semibold uppercase tracking-wider text-white shadow-[0_4px_14px_rgba(10,79,224,0.28)] transition-all duration-200 active:scale-[0.97]"
+                href="/contact"
+                className="group inline-flex items-center gap-2.5 rounded-full bg-[#0A4FE0] hover:bg-[#0840B8] py-1.5 pl-5 pr-1.5 text-sm font-semibold text-white shadow-sm transition-colors duration-200 active:scale-[0.98]"
               >
-                <span className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/25 to-transparent transition-transform duration-700 group-hover:translate-x-full" />
-                <span className="relative">Explore Services</span>
-                <span className="relative flex h-7 w-7 items-center justify-center rounded-full bg-white text-[#0A4FE0]">
+                <span>Start Your Project</span>
+                <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white text-[#0A4FE0]">
                   <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                 </span>
               </Link>
@@ -216,10 +208,10 @@ export default function Navbar() {
                       key={link.href}
                       href={link.href}
                       onClick={() => setIsOpen(false)}
-                      className={`flex items-center justify-between rounded-xl px-4 py-3 transition-colors ${
+                      className={`flex items-center justify-between px-4 py-3 border-l-2 transition-colors ${
                         active
-                          ? "bg-[#EBF2FE] text-[#0A4FE0] font-semibold"
-                          : "text-[#64748B] hover:bg-[#F5F7FA] hover:text-[#101926]"
+                          ? "border-[#0A4FE0] text-[#0A4FE0] font-semibold"
+                          : "border-transparent text-[#64748B] hover:text-[#101926]"
                       }`}
                     >
                       <span className="flex items-center gap-3.5">
@@ -241,11 +233,11 @@ export default function Navbar() {
 
                 <div className="pt-3 mt-2 border-t border-[#E5E7EB]">
                   <Link
-                    href="/services"
+                    href="/contact"
                     onClick={() => setIsOpen(false)}
-                    className="flex w-full items-center justify-between rounded-full bg-[#0A4FE0] py-2.5 pl-5 pr-2 text-xs font-semibold uppercase tracking-wider text-white"
+                    className="flex w-full items-center justify-between rounded-full bg-[#0A4FE0] py-2 pl-5 pr-2 text-sm font-semibold text-white"
                   >
-                    <span>Explore Services</span>
+                    <span>Start Your Project</span>
                     <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white text-[#0A4FE0]">
                       <ArrowUpRight className="h-4 w-4" />
                     </span>

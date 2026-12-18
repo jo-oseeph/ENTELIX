@@ -47,9 +47,9 @@ export default function Hero() {
               transition={{ duration: 0.65, delay: 0.05, ease: EASE }}
               className="text-balance text-[2rem] font-bold leading-[1.16] tracking-tight text-white sm:text-[2.5rem] md:text-[2.75rem] lg:text-[3.25rem] lg:leading-[1.15] lg:text-[#101926]"
             >
-              Software That Keeps{" "}
+              We Engineer Software for{" "}
               <span className="text-[#60A5FA] lg:text-[#0A4FE0]">
-                Business Moving.
+                Better Business Operations.
               </span>
             </motion.h1>
 
@@ -60,7 +60,7 @@ export default function Hero() {
               transition={{ duration: 0.55, delay: 0.12, ease: EASE }}
               className="mt-6 max-w-md text-[16px] leading-relaxed text-slate-200 sm:mt-6 sm:max-w-lg sm:text-lg lg:max-w-xl lg:text-[#64748B]"
             >
-              We build custom web platforms, mobile apps, and business systems that eliminate manual bottlenecks and keep your daily operations running smoothly.
+              We design and develop business software, web platforms, and mobile applications that simplify complex processes and improve operational efficiency.
             </motion.p>
 
             {/* CTAs */}
@@ -74,7 +74,7 @@ export default function Hero() {
                 href="/contact"
                 className="group relative inline-flex h-11 w-full items-center justify-between gap-3 overflow-hidden rounded-full bg-[#0A4FE0] pl-5 pr-1.5 text-xs font-semibold uppercase tracking-wider text-white shadow-[0_8px_24px_-6px_rgba(10,79,224,0.45)] transition-all duration-300 hover:bg-[#0840B8] hover:shadow-[0_10px_28px_-4px_rgba(10,79,224,0.55)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0A4FE0] focus-visible:ring-offset-2 active:scale-[0.98] sm:h-12 sm:w-auto sm:justify-center sm:gap-4 sm:pl-6 sm:pr-2 sm:text-[13px] lg:h-[52px] lg:rounded-3xl"
               >
-                <span>Let&apos;s Talk</span>
+                <span>Start Your Project</span>
                 <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white text-[#0A4FE0] lg:h-9 lg:w-9">
                   <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                 </span>
@@ -85,7 +85,7 @@ export default function Hero() {
                 className="group inline-flex h-11 w-full items-center justify-center gap-2.5 rounded-full border border-white/30 bg-white/10 px-5 text-xs font-semibold uppercase tracking-wider text-white backdrop-blur-md transition-all duration-300 hover:bg-white/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0A4FE0] focus-visible:ring-offset-2 active:scale-[0.98] sm:h-12 sm:w-auto sm:px-6 sm:text-[13px] lg:h-[52px] lg:rounded-2xl lg:border-[#0A4FE0]/40 lg:bg-white lg:text-[#101926] lg:backdrop-blur-none lg:hover:border-[#0A4FE0] lg:hover:bg-[#F5F7FA]"
               >
                 <Layers className="h-4 w-4 text-[#60A5FA] transition-transform duration-300 group-hover:scale-110 lg:text-[#0A4FE0]" />
-                <span>Explore Products</span>
+                <span>Explore Solutions</span>
               </Link>
             </motion.div>
           </div>

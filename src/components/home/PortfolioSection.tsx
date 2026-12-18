@@ -6,22 +6,31 @@ import { Container, SectionHeader, Reveal } from "@/components/ui";
 import { featuredProjects } from "@/data/projects";
 
 export default function PortfolioSection() {
+  const showcasedProjects = featuredProjects.slice(0, 4);
+
   return (
     <section
       id="portfolio"
-      className="py-16 md:py-24 bg-white border-b border-[#E5E7EB] relative overflow-hidden"
+      className="py-16 md:py-24 bg-[#F5F7FA] border-b border-[#E5E7EB] relative overflow-hidden"
     >
-      <Container>
+      {/* Subtle engineering dot backdrop */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(#CBD5E1_1px,transparent_1px)] [background-size:24px_24px] opacity-40"
+      />
+
+      <Container className="relative z-10">
         <Reveal>
           <SectionHeader
-            badge="Our Portfolio"
+            badge="Our Work"
             title="Projects Built for Real Businesses"
+            description="Selected production platforms, marketplaces, and custom software engineered for everyday operations."
             className="mb-10 md:mb-12"
           />
         </Reveal>
 
         <div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-6 lg:gap-8">
-          {featuredProjects.map((project, index) => {
+          {showcasedProjects.map((project, index) => {
             const CardTag = project.link ? "a" : "div";
             const linkProps = project.link
               ? {
@@ -36,43 +45,72 @@ export default function PortfolioSection() {
               <Reveal
                 key={project.id}
                 delay={(index % 2) * 0.08}
-                y={28}
+                y={24}
                 className="flex"
               >
                 <CardTag
                   {...linkProps}
-                  className="group relative block h-72 sm:h-80 w-full rounded-3xl border border-[#E5E7EB] hover:border-[#0A4FE0]/40 overflow-hidden bg-[#101926] shadow-[0_4px_20px_rgba(16,25,38,0.04)] hover:shadow-[0_18px_40px_rgba(16,25,38,0.12)] hover:-translate-y-1.5 transition-all duration-300"
+                  className="group relative flex flex-col w-full rounded-[1.75rem] border border-[#E5E7EB] hover:border-[#0A4FE0]/50 overflow-hidden bg-white shadow-[0_8px_28px_-10px_rgba(16,25,38,0.08)] hover:shadow-[0_24px_50px_-12px_rgba(10,79,224,0.18)] hover:-translate-y-1.5 transition-all duration-300"
                 >
-                  <Image
-                    src={project.image}
-                    alt={`${project.title} for ${project.company} — ${project.category}`}
-                    fill
-                    sizes="(max-width: 768px) 100vw, 50vw"
-                    className="object-cover object-top group-hover:scale-[1.03] transition-transform duration-700 ease-out"
-                  />
+                  {/* Visual Preview Frame */}
+                  <div className="relative h-56 sm:h-64 w-full overflow-hidden bg-[#101926] border-b border-[#E5E7EB]">
+                    <Image
+                      src={project.image}
+                      alt={`${project.title} for ${project.company} — ${project.category}`}
+                      fill
+                      sizes="(max-width: 768px) 100vw, 50vw"
+                      className="object-cover object-top group-hover:scale-[1.04] transition-transform duration-700 ease-out"
+                    />
+                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#101926]/55 via-transparent to-[#101926]/20" />
 
-                  {/* Bottom dark overlay for white text legibility */}
-                  <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-[#101926]/95 via-[#101926]/60 to-transparent" />
+                    {/* Top Floating Category & External Link */}
+                    <div className="absolute inset-x-4 top-4 flex items-center justify-between gap-2">
+                      <span className="inline-flex items-center gap-1.5 rounded-full bg-[#101926]/80 backdrop-blur-md border border-white/15 px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-wider text-[#60A5FA]">
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#60A5FA]" />
+                        {project.category}
+                      </span>
 
-                  {/* Inner bottom content: App Name, Company + Circular Icon */}
-                  <div className="absolute inset-x-0 bottom-0 p-5 sm:p-6 flex items-end justify-between gap-4">
-                    <div className="min-w-0">
-                      <h3 className="text-base sm:text-lg font-bold text-white tracking-tight truncate">
-                        {project.title}
-                      </h3>
-                      <p className="text-xs font-medium text-white/75 truncate mt-0.5">
-                        {project.company}
-                      </p>
-                      <p className="sr-only">
-                        {project.category}. {project.description}
-                      </p>
+                      {project.link && (
+                        <span className="w-8 h-8 rounded-full bg-white/95 text-[#101926] shadow-sm flex items-center justify-center group-hover:bg-[#0A4FE0] group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-200">
+                          <ArrowUpRight className="w-4 h-4" />
+                        </span>
+                      )}
+                    </div>
+                  </div>
+
+                  {/* Clean Metadata Footer */}
+                  <div className="p-5 sm:p-6 flex flex-col justify-between gap-4 flex-1 bg-white">
+                    <div className="flex items-start justify-between gap-3">
+                      <div className="min-w-0">
+                        <h3 className="text-lg sm:text-xl font-bold text-[#101926] tracking-tight group-hover:text-[#0A4FE0] transition-colors">
+                          {project.title}
+                        </h3>
+                        <p className="text-xs font-medium text-[#64748B] mt-0.5">
+                          {project.company}
+                          {project.domain ? (
+                            <span className="font-mono text-[#64748B]/75">
+                              {" "}
+                              · {project.domain}
+                            </span>
+                          ) : null}
+                        </p>
+                      </div>
+
+                      <span className="font-mono text-[11px] font-semibold text-[#64748B]/50">
+                        {String(index + 1).padStart(2, "0")}
+                      </span>
                     </div>
 
-                    {project.link && (
-                      <span className="flex-shrink-0 w-9 h-9 rounded-full bg-white text-[#0A4FE0] border border-white/80 shadow-sm flex items-center justify-center group-hover:bg-[#0A4FE0] group-hover:text-white group-hover:border-[#0A4FE0] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-200">
-                        <ArrowUpRight className="w-4 h-4" />
-                      </span>
-                    )}
+                    <div className="flex flex-wrap gap-1.5">
+                      {project.technologies.slice(0, 3).map((tech) => (
+                        <span
+                          key={tech}
+                          className="rounded-lg bg-[#F5F7FA] border border-[#E5E7EB] px-2.5 py-1 font-mono text-[10px] font-medium text-[#475569]"
+                        >
+                          {tech}
+                        </span>
+                      ))}
+                    </div>
                   </div>
                 </CardTag>
               </Reveal>
@@ -84,7 +122,7 @@ export default function PortfolioSection() {
         <div className="mt-12 text-center">
           <Link
             href="/portfolio"
-            className="group/all inline-flex items-center gap-3 pl-7 pr-2.5 py-2.5 rounded-full bg-[#101926] hover:bg-[#1A2638] text-white text-sm font-semibold transition-all shadow-sm active:scale-[0.98]"
+            className="group/all inline-flex items-center gap-3 pl-6 pr-2 py-2 rounded-full bg-[#101926] hover:bg-[#1E293B] text-white text-sm font-semibold shadow-[0_8px_24px_-6px_rgba(16,25,38,0.28)] transition-all duration-200 active:scale-[0.98]"
           >
             <span>View All Projects</span>
             <span className="w-8 h-8 rounded-full bg-white text-[#101926] flex items-center justify-center group-hover/all:translate-x-0.5 transition-transform duration-200">
