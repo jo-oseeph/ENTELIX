@@ -65,7 +65,7 @@ export default function Footer() {
                     </span>
                   ))}
                 </span>
-                <span className="mt-1 flex items-center justify-between gap-[2.75px] sm:gap-[3.25px] text-[9.5px] sm:text-[10.5px] font-bold uppercase leading-none text-[#005BFF]">
+                <span className="mt-1 flex items-center justify-between gap-[2.75px] sm:gap-[3.25px] text-[9.5px] sm:text-[10.5px] font-bold uppercase leading-none text-[#60A5FA]">
                   {"TECHNOLOGIES".split("").map((ch, idx) => (
                     <span key={idx}>{ch}</span>
                   ))}
@@ -74,7 +74,7 @@ export default function Footer() {
             </Link>
 
             <p className="text-sm text-gray-400 leading-relaxed max-w-sm">
-              We design and build custom web platforms, mobile apps, and business systems engineered for everyday reliability.
+              We build custom web platforms, mobile apps, and business systems that eliminate manual bottlenecks and keep your daily operations running smoothly.
             </p>
 
             <div className="flex items-center gap-2.5 pt-1">

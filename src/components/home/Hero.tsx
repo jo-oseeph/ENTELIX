@@ -24,8 +24,17 @@ export default function Hero() {
         <div className="absolute inset-0 bg-gradient-to-b from-[#0B1220]/85 via-[#0B1220]/75 to-[#0B1220]/90" />
       </div>
 
-      {/* Subtle ambient light (desktop) */}
-      <div className="pointer-events-none absolute left-1/2 top-1/3 hidden h-[280px] w-[480px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#0A4FE0]/6 blur-3xl lg:block" />
+      {/* Subtle engineering dot grid & ambient light (desktop) */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 hidden bg-[radial-gradient(#CBD5E1_1px,transparent_1px)] [background-size:24px_24px] opacity-45 [mask-image:radial-gradient(ellipse_75%_65%_at_50%_40%,#000_55%,transparent_100%)] lg:block"
+      />
+      <motion.div
+        aria-hidden="true"
+        animate={{ scale: [1, 1.08, 1], opacity: [0.55, 0.85, 0.55] }}
+        transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
+        className="pointer-events-none absolute left-1/2 top-1/3 hidden h-[320px] w-[520px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#0A4FE0]/8 blur-3xl lg:block"
+      />
 
       <Container className="relative z-10 w-full">
         <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
@@ -38,9 +47,9 @@ export default function Hero() {
               transition={{ duration: 0.65, delay: 0.05, ease: EASE }}
               className="text-balance text-[2rem] font-bold leading-[1.16] tracking-tight text-white sm:text-[2.5rem] md:text-[2.75rem] lg:text-[3.25rem] lg:leading-[1.15] lg:text-[#101926]"
             >
-              Software Engineered Around{" "}
+              Software That Keeps{" "}
               <span className="text-[#60A5FA] lg:text-[#0A4FE0]">
-                How Your Business Runs.
+                Business Moving.
               </span>
             </motion.h1>
 
@@ -51,7 +60,7 @@ export default function Hero() {
               transition={{ duration: 0.55, delay: 0.12, ease: EASE }}
               className="mt-6 max-w-md text-[16px] leading-relaxed text-slate-200 sm:mt-6 sm:max-w-lg sm:text-lg lg:max-w-xl lg:text-[#64748B]"
             >
-              We design and build custom web platforms, mobile apps, and business systems engineered for everyday reliability.
+              We build custom web platforms, mobile apps, and business systems that eliminate manual bottlenecks and keep your daily operations running smoothly.
             </motion.p>
 
             {/* CTAs */}
@@ -87,9 +96,10 @@ export default function Hero() {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             transition={{ duration: 0.65, delay: 0.14, ease: EASE }}
             whileHover={{ y: -4 }}
-            className="relative hidden lg:col-span-5 lg:block"
+            className="group relative hidden lg:col-span-5 lg:block"
           >
-            <div className="relative overflow-hidden rounded-3xl border border-[#E5E7EB] bg-[#F5F7FA] shadow-[0_20px_50px_-15px_rgba(16,25,38,0.12)]">
+            <div className="pointer-events-none absolute -inset-1 rounded-[28px] bg-gradient-to-tr from-[#0A4FE0]/20 via-[#60A5FA]/10 to-transparent opacity-60 blur-lg transition-opacity duration-500 group-hover:opacity-100" />
+            <div className="relative overflow-hidden rounded-3xl border border-[#E5E7EB] bg-[#F5F7FA] shadow-[0_20px_50px_-15px_rgba(16,25,38,0.12)] transition-colors duration-300 group-hover:border-[#0A4FE0]/30">
               <div className="relative h-[340px] xl:h-[370px] w-full">
                 <Image
                   src="/hero2.jpg"

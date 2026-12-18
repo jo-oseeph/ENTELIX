@@ -131,27 +131,32 @@ export default function Navbar() {
             </Link>
 
             {/* Desktop Navigation */}
-            <nav className="hidden md:flex items-center gap-1.5">
+            <nav className="hidden md:flex items-center gap-1">
               {navLinks.map((link) => {
                 const active = isActive(link.href);
                 return (
                   <Link
                     key={link.href}
                     href={link.href}
-                    className={`relative px-4 py-2 rounded-xl text-xs font-semibold tracking-wide transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0A4FE0] ${
+                    className={`relative px-4 py-2 rounded-xl text-sm tracking-[-0.01em] transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0A4FE0] ${
                       active
-                        ? "text-[#0A4FE0] bg-[#EBF2FE]"
-                        : "text-[#64748B] hover:text-[#101926] hover:bg-[#F5F7FA]"
+                        ? "text-[#0A4FE0] font-semibold"
+                        : "text-[#475569] font-medium hover:text-[#101926] hover:bg-[#F5F7FA]"
                     }`}
                   >
-                    <span className="relative z-10">
-                      {link.name}
-                    </span>
+                    {active && (
+                      <motion.span
+                        layoutId="nav-active-pill"
+                        className="absolute inset-0 rounded-xl bg-[#EBF2FE]"
+                        transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                      />
+                    )}
+                    <span className="relative z-10">{link.name}</span>
 
                     {active && (
                       <motion.span
                         layoutId="nav-active-bar"
-                        className="absolute inset-x-3 -bottom-[1px] h-[2px] rounded-full bg-[#0A4FE0]"
+                        className="absolute inset-x-3.5 -bottom-[1px] z-10 h-[2px] rounded-full bg-[#0A4FE0]"
                         transition={{ type: "spring", stiffness: 380, damping: 30 }}
                       />
                     )}
@@ -225,7 +230,7 @@ export default function Navbar() {
                         >
                           {String(i + 1).padStart(2, "0")}
                         </span>
-                        <span className="text-sm font-semibold tracking-wide">
+                        <span className="text-[15px] font-medium">
                           {link.name}
                         </span>
                       </span>

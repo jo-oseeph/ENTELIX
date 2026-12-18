@@ -41,7 +41,7 @@ export const products: ProductData[] = [
     status: "In Development",
     liveUrl: "https://entelpos.entelix.co.ke",
     category: "Retail & Inventory Management",
-    headline: "Take Control of Sales, Stock and Every Branch.",
+    headline: "Entelix POS — Control Sales, Stock & Every Branch.",
     shortDescription:
       "Entelix POS brings sales, inventory, payments and branch operations together in one retail management system. Serve customers faster, track stock accurately, manage your team and understand your business performance from one place.",
     cardDescription:
@@ -210,7 +210,7 @@ export const products: ProductData[] = [
     name: "Entelwork",
     liveUrl: "https://entelwork.entelix.co.ke",
     category: "Employee Leave Management",
-    headline: "Manage Employee Leave. Keep Your Team on Track.",
+    headline: "Entelwork — Manage Employee Leave & Keep Your Team on Track.",
     shortDescription:
       "Entelwork simplifies employee leave management by bringing requests, approvals, leave balances and team availability into one place. Give employees a clear way to request time off while helping managers plan workloads and maintain accurate leave records.",
     cardDescription:

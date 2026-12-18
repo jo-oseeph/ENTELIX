@@ -1,4 +1,4 @@
-import React from "react";
+import React, { Suspense } from "react";
 import type { Metadata } from "next";
 import { Phone, Mail, MapPin, ArrowUpRight } from "lucide-react";
 import { Container, WhatsAppIcon, Reveal } from "@/components/ui";
@@ -123,7 +123,9 @@ export default function ContactPage() {
 
           {/* Right Column: Futuristic Form (7 cols) */}
           <Reveal delay={0.08} className="lg:col-span-7">
-            <ContactForm />
+            <Suspense fallback={<div className="h-[520px] rounded-[2rem] border border-white/10 bg-[#141E2E]/90" />}>
+              <ContactForm />
+            </Suspense>
           </Reveal>
         </div>
       </Container>

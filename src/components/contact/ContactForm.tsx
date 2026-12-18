@@ -1,8 +1,10 @@
 'use client';
 
 import React, { useState } from "react";
+import { useSearchParams } from "next/navigation";
 import { Send, CheckCircle2, AlertCircle, Loader2, ArrowUpRight } from "lucide-react";
 import { siteConfig } from "@/data/site";
+import { getProductBySlug } from "@/data/products";
 
 const RECEIVING_EMAIL = "entelixtech@gmail.com";
 
@@ -33,7 +35,16 @@ const initialForm = {
 };
 
 export default function ContactForm() {
-  const [form, setForm] = useState(initialForm);
+  const searchParams = useSearchParams();
+  const productSlug = searchParams.get("product");
+  const selectedProduct = productSlug ? getProductBySlug(productSlug) : undefined;
+
+  const [form, setForm] = useState(() => ({
+    ...initialForm,
+    description: selectedProduct
+      ? `I would like to request a demo of ${selectedProduct.name} for our business.`
+      : "",
+  }));
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
   const [whatsappUrl, setWhatsappUrl] = useState<string>("");
 
@@ -53,6 +64,7 @@ export default function ContactForm() {
       "",
       `Name: ${form.fullName}`,
       `Email: ${form.email}`,
+      selectedProduct ? `Product Interest: ${selectedProduct.name}` : null,
       form.phone ? `Phone / WhatsApp: ${form.phone}` : null,
       form.company ? `Company / Organization: ${form.company}` : null,
       form.budget ? `Estimated Budget: ${form.budget}` : null,
@@ -93,13 +105,20 @@ export default function ContactForm() {
 
   return (
     <div className="rounded-[2rem] border border-white/10 bg-[#141E2E]/90 p-7 sm:p-10">
-      <div className="mb-7 pb-5 border-b border-white/10">
-        <h2 className="text-xl sm:text-2xl font-bold text-white tracking-tight">
-          Send a Project Brief
-        </h2>
-        <p className="text-xs sm:text-sm text-slate-400 mt-1">
-          Typical response within 24 hours.
-        </p>
+      <div className="mb-7 pb-5 border-b border-white/10 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 className="text-xl sm:text-2xl font-bold text-white tracking-tight">
+            Send a Project Brief
+          </h2>
+          <p className="text-xs sm:text-sm text-slate-400 mt-1">
+            Typical response within 24 hours.
+          </p>
+        </div>
+        {selectedProduct && (
+          <span className="inline-flex items-center rounded-full border border-[#0A4FE0]/40 bg-[#0A4FE0]/15 px-3 py-1 text-xs font-medium text-[#60A5FA]">
+            Demo Request: {selectedProduct.name}
+          </span>
+        )}
       </div>
 
       {status === "success" && (

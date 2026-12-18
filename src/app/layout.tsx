@@ -75,7 +75,7 @@ export default function RootLayout({
       lang="en"
       className={`${plusJakarta.variable} ${jetbrainsMono.variable}`}
     >
-      <body className="min-h-screen flex flex-col font-sans antialiased text-[#101926] bg-white selection:bg-[#0A4FE0] selection:text-white">
+      <body className="min-h-screen flex flex-col font-sans antialiased text-[#101926] bg-white">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{

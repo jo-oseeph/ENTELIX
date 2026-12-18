@@ -63,4 +63,9 @@
     outline: 2px solid #0A4FE0;
     outline-offset: 2px;
   }
+
+  ::selection {
+    background-color: rgba(10, 79, 224, 0.14);
+    color: #0A4FE0;
+  }
 }
