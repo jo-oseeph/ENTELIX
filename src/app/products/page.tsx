@@ -1,6 +1,6 @@
 import React from "react";
 import type { Metadata } from "next";
-import { Container, Reveal } from "@/components/ui";
+import { PageHero } from "@/components/ui";
 import ProductsSection from "@/components/home/ProductsSection";
 import ContactCTA from "@/components/home/ContactCTA";
 import { buildMetadata, breadcrumbJsonLd, collectionPageJsonLd } from "@/lib/seo";
@@ -35,24 +35,10 @@ export default function ProductsPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(collection) }}
       />
 
-      {/* Dark Hero with Semantic H1 */}
-      <section className="pt-16 pb-20 md:pt-24 md:pb-28 bg-[#101926] text-white border-b border-white/10">
-        <Container>
-          <Reveal className="max-w-4xl mx-auto text-center space-y-6">
-            <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-white/70">
-              Our Products
-            </p>
-
-            <h1 className="text-balance text-3xl sm:text-4xl md:text-5xl lg:text-[3.5rem] font-bold tracking-tight leading-[1.14] text-white">
-              Proprietary Software Built for Modern Operations.
-            </h1>
-
-            <p className="text-base sm:text-lg md:text-xl text-slate-300 leading-relaxed max-w-2xl mx-auto">
-              Proprietary business platforms engineered for multi-branch retail inventory control, counter checkout, and streamlined workforce governance.
-            </p>
-          </Reveal>
-        </Container>
-      </section>
+      <PageHero
+        title="Proprietary Software Built for Modern Operations."
+        description="Proprietary business platforms engineered for multi-branch retail inventory control, counter checkout, and streamlined workforce governance."
+      />
 
       <ProductsSection hideHeader />
       <ContactCTA />

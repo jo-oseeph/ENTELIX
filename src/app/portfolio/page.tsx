@@ -1,6 +1,6 @@
 import React from "react";
 import type { Metadata } from "next";
-import { Container, Reveal } from "@/components/ui";
+import { PageHero } from "@/components/ui";
 import { PortfolioGrid } from "@/components/portfolio/PortfolioGrid";
 import ContactCTA from "@/components/home/ContactCTA";
 import { projects } from "@/data/projects";
@@ -40,22 +40,10 @@ export default function PortfolioPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(collection) }}
       />
 
-      {/* Header */}
-      <section className="pt-14 pb-16 md:pt-18 md:pb-20 bg-[#F5F7FA] border-b border-[#E5E7EB]">
-        <Container>
-          <Reveal className="max-w-3xl mx-auto text-center space-y-4">
-            <p className="text-xs font-bold uppercase tracking-widest text-[#0A4FE0]">
-              Our Portfolio
-            </p>
-            <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-[#101926] tracking-tight leading-tight">
-              Projects Built for Real Businesses
-            </h1>
-            <p className="text-base sm:text-lg text-[#64748B] leading-relaxed max-w-2xl mx-auto">
-              Explore our verified portfolio of web applications, digital platforms, and custom systems deployed in production.
-            </p>
-          </Reveal>
-        </Container>
-      </section>
+      <PageHero
+        title="Projects Built for Real Businesses."
+        description="Explore our verified portfolio of web applications, digital platforms, and custom systems deployed in production."
+      />
 
       <PortfolioGrid projects={projects} />
 

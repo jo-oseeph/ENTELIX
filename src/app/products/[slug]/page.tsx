@@ -3,16 +3,12 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import {
-  ArrowLeft,
   ArrowRight,
   CheckCircle2,
-  Store,
-  CalendarCheck,
   AlertCircle,
   Cpu,
-  ArrowUpRight,
 } from "lucide-react";
-import { Container, Card, Reveal } from "@/components/ui";
+import { Container, Card, PageHero } from "@/components/ui";
 import HomeFAQ from "@/components/home/HomeFAQ";
 import { products, getProductBySlug } from "@/data/products";
 import {
@@ -21,11 +17,6 @@ import {
   softwareApplicationJsonLd,
   faqPageJsonLd,
 } from "@/lib/seo";
-
-const iconMap = {
-  "entelix-pos": Store,
-  entelwork: CalendarCheck,
-};
 
 export function generateStaticParams() {
   return products.map((p) => ({ slug: p.slug }));
@@ -55,8 +46,6 @@ export default async function ProductDetailPage({
   const { slug } = await params;
   const product = getProductBySlug(slug);
   if (!product) notFound();
-
-  const Icon = iconMap[product.slug];
   const breadcrumb = breadcrumbJsonLd([
     { name: "Home", path: "/" },
     { name: "Products", path: "/products" },
@@ -86,66 +75,20 @@ export default async function ProductDetailPage({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
 
-      {/* Hero */}
-      <section className="pt-14 pb-20 md:pt-20 md:pb-24 bg-[#101926] text-white relative overflow-hidden">
-        <div className="absolute inset-0 bg-[radial-gradient(#0A4FE0_1px,transparent_1px)] [background-size:24px_24px] opacity-15 pointer-events-none" />
-
-        <Container className="relative z-10">
-          <Reveal className="max-w-4xl mx-auto space-y-6">
-            <Link
-              href="/#products"
-              className="inline-flex items-center gap-2 text-xs font-semibold text-slate-400 hover:text-white transition-colors"
-            >
-              <ArrowLeft className="w-3.5 h-3.5" />
-              <span>Back to Products</span>
-            </Link>
-
-            <div className="flex flex-wrap items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-[#0A4FE0] text-white flex items-center justify-center">
-                <Icon className="w-5 h-5" />
-              </div>
-              <span className="font-mono text-xs font-bold uppercase tracking-wider text-[#60A5FA]">
-                {product.category}
-              </span>
-              {product.status && (
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-400/15 border border-amber-400/35 text-amber-300 font-mono text-[11px] font-semibold uppercase tracking-wider">
-                  <span className="w-1.5 h-1.5 rounded-full bg-amber-400" />
-                  {product.status}
-                </span>
-              )}
-            </div>
-
-            <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight leading-tight">
-              {product.headline}
-            </h1>
-
-            <p className="text-[15px] sm:text-lg font-normal text-slate-300/90 leading-[1.7] tracking-[0.01em] max-w-2xl">
-              {product.shortDescription}
-            </p>
-
-            <div className="pt-2 flex flex-wrap items-center gap-3.5">
-              <Link
-                href={`/contact?product=${product.slug}`}
-                className="group/btn inline-flex items-center gap-3 pl-6 pr-2.5 py-2.5 rounded-full bg-white hover:bg-slate-100 text-[#101926] text-sm font-semibold transition-all active:scale-[0.98]"
-              >
-                <span>{product.demoCtaLabel}</span>
-                <span className="w-7 h-7 rounded-full bg-[#101926] text-white flex items-center justify-center group-hover/btn:translate-x-0.5 transition-transform duration-200">
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </span>
-              </Link>
-              <a
-                href={product.liveUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white/5 hover:bg-white/15 text-white text-sm font-semibold border border-white/25 transition-all"
-              >
-                <span>View Live</span>
-                <ArrowUpRight className="w-4 h-4" />
-              </a>
-            </div>
-          </Reveal>
-        </Container>
-      </section>
+      <PageHero
+        title={product.headline}
+        description={product.shortDescription}
+        status={product.status}
+        primaryCta={{
+          label: product.demoCtaLabel,
+          href: `/contact?product=${product.slug}`,
+        }}
+        secondaryCta={{
+          label: "View Live",
+          href: product.liveUrl,
+          external: true,
+        }}
+      />
 
       {/* Core Capabilities */}
       <section className="py-20 bg-[#F5F7FA] border-b border-[#E5E7EB]">

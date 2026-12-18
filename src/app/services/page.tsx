@@ -1,5 +1,4 @@
 import React from "react";
-import Link from "next/link";
 import type { Metadata } from "next";
 import {
   Code2,
@@ -7,10 +6,9 @@ import {
   Smartphone,
   Cpu,
   CheckCircle2,
-  Home,
-  ChevronRight,
 } from "lucide-react";
 import { Container, Reveal } from "@/components/ui";
+import ServicesHero from "@/components/services/ServicesHero";
 import OurApproach from "@/components/home/OurApproach";
 import TechStackSection from "@/components/home/TechStackSection";
 import ContactCTA from "@/components/home/ContactCTA";
@@ -53,53 +51,7 @@ export default function ServicesPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }}
       />
 
-      {/* Clean White Centered Hero */}
-      <section className="pt-16 pb-20 md:pt-24 md:pb-28 bg-white text-[#101926] border-b border-[#E5E7EB]">
-        <Container>
-          <Reveal className="max-w-3xl mx-auto text-center space-y-6">
-            <nav
-              aria-label="Breadcrumb"
-              className="inline-flex items-center gap-2 rounded-full border border-[#E5E7EB] bg-white px-4 py-1.5 text-xs font-medium shadow-[0_2px_10px_rgba(16,25,38,0.06)]"
-            >
-              <Link
-                href="/"
-                aria-label="Home"
-                className="text-[#64748B] hover:text-[#0A4FE0] transition-colors"
-              >
-                <Home className="w-3.5 h-3.5" />
-              </Link>
-              <ChevronRight className="w-3 h-3 text-slate-300" />
-              <span className="text-[#0A4FE0] font-semibold">Services</span>
-            </nav>
-
-            <h1 className="text-balance text-[2.25rem] sm:text-[3rem] md:text-[3.5rem] lg:text-[3.75rem] font-bold tracking-tight leading-[1.1] text-[#0A4FE0]">
-              Custom Software Built{" "}
-              <span className="sm:block">Around Your Business.</span>
-            </h1>
-
-            <p className="text-base sm:text-lg font-medium text-[#101926]/80 leading-relaxed max-w-xl mx-auto">
-              Web platforms, mobile apps, business systems, and AI integrations — engineered for how modern teams operate.
-            </p>
-
-            <div className="pt-2 flex flex-wrap items-center justify-center gap-3.5">
-              <Link
-                href="/contact"
-                className="group/btn inline-flex items-center gap-1.5 px-6 py-3 rounded-full bg-[#0A4FE0] hover:bg-[#0840B8] text-white text-sm font-semibold shadow-[0_6px_20px_-4px_rgba(10,79,224,0.4)] transition-all active:scale-[0.98]"
-              >
-                <span>Start your project</span>
-                <ChevronRight className="w-4 h-4 transition-transform group-hover/btn:translate-x-0.5" />
-              </Link>
-              <Link
-                href="/portfolio"
-                className="group/btn inline-flex items-center gap-1.5 px-6 py-3 rounded-full bg-[#F5F7FA] hover:bg-[#EBF2FE] text-[#0A4FE0] text-sm font-semibold border border-[#E5E7EB] hover:border-[#0A4FE0]/30 transition-all active:scale-[0.98]"
-              >
-                <span>View our work</span>
-                <ChevronRight className="w-4 h-4 transition-transform group-hover/btn:translate-x-0.5" />
-              </Link>
-            </div>
-          </Reveal>
-        </Container>
-      </section>
+      <ServicesHero />
 
       {/* Complete Service Cards (No Per-Card CTAs) */}
       <section className="py-16 md:py-24 bg-white border-b border-[#E5E7EB]">

@@ -2,7 +2,7 @@ import React from "react";
 import Image from "next/image";
 import type { Metadata } from "next";
 import { Target, Eye } from "lucide-react";
-import { Container, Reveal } from "@/components/ui";
+import { Container, Reveal, PageHero } from "@/components/ui";
 import ServicesSection from "@/components/home/ServicesSection";
 import WhyPartnerSection from "@/components/home/WhyPartnerSection";
 import ContactCTA from "@/components/home/ContactCTA";
@@ -52,24 +52,19 @@ export default function AboutPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(aboutSchema) }}
       />
 
-      {/* Dark Hero (no glow, no CTA) */}
-      <section className="bg-[#101926] text-white py-16 sm:py-20 md:py-24 lg:py-28 border-b border-white/10">
-        <Container>
-          <Reveal className="max-w-3xl mx-auto text-center space-y-5">
-            <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-white/70">
-              About Us
-            </p>
-
-            <h1 className="text-balance text-[2.125rem] sm:text-[2.75rem] md:text-[3.25rem] lg:text-[3.75rem] font-bold tracking-tight leading-[1.12] text-white">
-              Built to Actually Work.
-            </h1>
-
-            <p className="text-base sm:text-lg md:text-xl text-slate-300 leading-relaxed max-w-2xl mx-auto">
-              Entelix wasn&apos;t founded to just ship websites—it was built to give ambitious companies software they can actually depend on.
-            </p>
-          </Reveal>
-        </Container>
-      </section>
+      <PageHero
+        pill="About Us"
+        compact
+        title={
+          <>
+            Engineering Systems{" "}
+            <span className="sm:block">Businesses Depend On.</span>
+          </>
+        }
+        description="Entelix Technologies is a software company building custom web platforms, mobile applications, and proprietary business products—including Entelix POS and Entelwork—for day-to-day operational control."
+        primaryCta={{ label: "Start a Project", href: "/contact" }}
+        secondaryCta={{ label: "Explore Products", href: "/products" }}
+      />
 
       {/* Who We Are & Why We Exist */}
       <section className="py-16 sm:py-20 md:py-24 bg-[#F5F7FA] border-b border-[#E5E7EB]">
