@@ -13,18 +13,12 @@ export default function PortfolioSection() {
       id="portfolio"
       className="py-16 md:py-24 bg-[#F5F7FA] border-b border-[#E5E7EB] relative overflow-hidden"
     >
-      {/* Subtle engineering dot backdrop */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(#CBD5E1_1px,transparent_1px)] [background-size:24px_24px] opacity-40"
-      />
-
-      <Container className="relative z-10">
+      <Container>
         <Reveal>
           <SectionHeader
             badge="Our Work"
             title="Projects Built for Real Businesses"
-            description="Selected production platforms, marketplaces, and custom software engineered for everyday operations."
+            description="Selected production platforms and custom software built for everyday operations."
             className="mb-10 md:mb-12"
           />
         </Reveal>
@@ -50,67 +44,36 @@ export default function PortfolioSection() {
               >
                 <CardTag
                   {...linkProps}
-                  className="group relative flex flex-col w-full rounded-[1.75rem] border border-[#E5E7EB] hover:border-[#0A4FE0]/50 overflow-hidden bg-white shadow-[0_8px_28px_-10px_rgba(16,25,38,0.08)] hover:shadow-[0_24px_50px_-12px_rgba(10,79,224,0.18)] hover:-translate-y-1.5 transition-all duration-300"
+                  className="group flex flex-col w-full rounded-[1.75rem] border border-[#E5E7EB] overflow-hidden bg-white shadow-[0_4px_18px_-6px_rgba(16,25,38,0.06)] hover:shadow-[0_18px_40px_-12px_rgba(16,25,38,0.14)] hover:-translate-y-1 transition-all duration-300"
                 >
-                  {/* Visual Preview Frame */}
+                  {/* Clean Unobstructed Preview */}
                   <div className="relative h-56 sm:h-64 w-full overflow-hidden bg-[#101926] border-b border-[#E5E7EB]">
                     <Image
                       src={project.image}
                       alt={`${project.title} for ${project.company} — ${project.category}`}
                       fill
                       sizes="(max-width: 768px) 100vw, 50vw"
-                      className="object-cover object-top group-hover:scale-[1.04] transition-transform duration-700 ease-out"
+                      className="object-cover object-top group-hover:scale-[1.03] transition-transform duration-700 ease-out"
                     />
-                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#101926]/55 via-transparent to-[#101926]/20" />
-
-                    {/* Top Floating Category & External Link */}
-                    <div className="absolute inset-x-4 top-4 flex items-center justify-between gap-2">
-                      <span className="inline-flex items-center gap-1.5 rounded-full bg-[#101926]/80 backdrop-blur-md border border-white/15 px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-wider text-[#60A5FA]">
-                        <span className="w-1.5 h-1.5 rounded-full bg-[#60A5FA]" />
-                        {project.category}
-                      </span>
-
-                      {project.link && (
-                        <span className="w-8 h-8 rounded-full bg-white/95 text-[#101926] shadow-sm flex items-center justify-center group-hover:bg-[#0A4FE0] group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-200">
-                          <ArrowUpRight className="w-4 h-4" />
-                        </span>
-                      )}
-                    </div>
                   </div>
 
-                  {/* Clean Metadata Footer */}
-                  <div className="p-5 sm:p-6 flex flex-col justify-between gap-4 flex-1 bg-white">
-                    <div className="flex items-start justify-between gap-3">
-                      <div className="min-w-0">
-                        <h3 className="text-lg sm:text-xl font-bold text-[#101926] tracking-tight group-hover:text-[#0A4FE0] transition-colors">
-                          {project.title}
-                        </h3>
-                        <p className="text-xs font-medium text-[#64748B] mt-0.5">
-                          {project.company}
-                          {project.domain ? (
-                            <span className="font-mono text-[#64748B]/75">
-                              {" "}
-                              · {project.domain}
-                            </span>
-                          ) : null}
-                        </p>
-                      </div>
+                  {/* Minimal Footer */}
+                  <div className="px-6 py-5 flex items-center justify-between gap-4 bg-white">
+                    <div className="min-w-0">
+                      <h3 className="text-base sm:text-lg font-bold text-[#101926] tracking-tight truncate">
+                        {project.title}
+                      </h3>
+                      <p className="text-xs text-[#64748B] truncate mt-0.5">
+                        {project.company} · {project.category}
+                      </p>
+                      <p className="sr-only">{project.description}</p>
+                    </div>
 
-                      <span className="font-mono text-[11px] font-semibold text-[#64748B]/50">
-                        {String(index + 1).padStart(2, "0")}
+                    {project.link && (
+                      <span className="flex-shrink-0 w-9 h-9 rounded-full bg-[#F5F7FA] border border-[#E5E7EB] text-[#101926] group-hover:bg-[#101926] group-hover:text-white group-hover:border-[#101926] flex items-center justify-center transition-colors duration-200">
+                        <ArrowUpRight className="w-4 h-4" />
                       </span>
-                    </div>
-
-                    <div className="flex flex-wrap gap-1.5">
-                      {project.technologies.slice(0, 3).map((tech) => (
-                        <span
-                          key={tech}
-                          className="rounded-lg bg-[#F5F7FA] border border-[#E5E7EB] px-2.5 py-1 font-mono text-[10px] font-medium text-[#475569]"
-                        >
-                          {tech}
-                        </span>
-                      ))}
-                    </div>
+                    )}
                   </div>
                 </CardTag>
               </Reveal>

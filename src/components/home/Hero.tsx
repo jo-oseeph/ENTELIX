@@ -47,7 +47,7 @@ export default function Hero() {
               transition={{ duration: 0.65, delay: 0.05, ease: EASE }}
               className="text-balance text-[2rem] font-bold leading-[1.16] tracking-tight text-white sm:text-[2.5rem] md:text-[2.75rem] lg:text-[3.25rem] lg:leading-[1.15] lg:text-[#101926]"
             >
-              We Engineer Software for{" "}
+              Software for{" "}
               <span className="text-[#60A5FA] lg:text-[#0A4FE0]">
                 Better Business Operations.
               </span>

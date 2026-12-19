@@ -9,23 +9,26 @@ const reasons = [
   {
     code: "01",
     icon: Layers,
-    title: "Tailored Architecture",
+    title: "Built Around Your Workflows",
     description:
-      "Systems engineered around your exact operational workflows—never forcing your team into rigid templates.",
+      "We engineer software around how your teams actually operate—eliminating spreadsheets and rigid workarounds.",
+    outcome: "Workflow-First Architecture",
   },
   {
     code: "02",
     icon: ShieldCheck,
-    title: "Quality & Scale",
+    title: "Engineered for Scale & Security",
     description:
-      "Clean TypeScript codebases, security safeguards, and scalable foundations built to grow with your business.",
+      "Clean, maintainable codebases with strict access controls and reliable cloud foundations built for long-term growth.",
+    outcome: "Production-Grade Reliability",
   },
   {
     code: "03",
     icon: Headphones,
-    title: "Dedicated Support",
+    title: "Long-Term Engineering Support",
     description:
-      "Proactive monitoring, security updates, and responsive engineering support well beyond launch day.",
+      "Direct access to our engineering team for updates, monitoring, and ongoing improvements well after launch.",
+    outcome: "Dedicated Post-Launch Care",
   },
 ];
 
@@ -35,7 +38,7 @@ export default function WhyPartnerSection() {
   return (
     <section
       id="why-entelix"
-      className="py-20 md:py-24 bg-[#101926] text-white"
+      className="py-16 md:py-24 bg-[#101926] text-white border-b border-white/10"
     >
       <Container>
         <motion.div
@@ -45,22 +48,22 @@ export default function WhyPartnerSection() {
           transition={{ duration: 0.6, ease: EASE }}
           className="mb-12 md:mb-14 text-center max-w-2xl mx-auto"
         >
-          <p className="text-xs font-bold uppercase tracking-widest mb-3 text-white/75">
-            Why Partner With Us
+          <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] mb-3 text-[#60A5FA]">
+            Why Entelix
           </p>
           <h2 className="text-3xl sm:text-4xl md:text-[2.5rem] font-bold tracking-tight leading-tight text-white">
-            Built with Purpose
+            You&apos;re in the Right Place.
           </h2>
           <p className="mt-3.5 text-base sm:text-lg leading-relaxed text-slate-300">
-            Modern engineering paired with practical business focus to ship systems that last.
+            Engineering rigor, clear communication, and long-term support for businesses that depend on reliable software.
           </p>
         </motion.div>
 
-        <div className="max-w-6xl mx-auto grid md:grid-cols-3 gap-6 lg:gap-8">
+        <div className="max-w-6xl mx-auto grid md:grid-cols-3 gap-6 lg:gap-8 items-stretch">
           {reasons.map((reason, idx) => {
             const Icon = reason.icon;
             return (
-              <motion.div
+              <motion.article
                 key={reason.code}
                 initial={{ opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -70,27 +73,33 @@ export default function WhyPartnerSection() {
                   delay: idx * 0.08,
                   ease: EASE,
                 }}
-                className="group relative rounded-[2rem] bg-[#F5F7FA] border border-[#E5E7EB] hover:border-[#0A4FE0] hover:bg-[#FAFBFD] p-8 sm:p-9 flex flex-col justify-between shadow-[0_8px_24px_rgba(0,0,0,0.18)] transition-all duration-300 hover:-translate-y-1.5"
+                className="rounded-[1.75rem] bg-[#141E2E] border border-white/10 hover:border-white/25 p-7 sm:p-8 flex flex-col justify-between shadow-[0_12px_32px_-12px_rgba(0,0,0,0.45)] hover:shadow-[0_22px_48px_-12px_rgba(0,0,0,0.65)] hover:-translate-y-1 transition-all duration-300"
               >
                 <div>
                   <div className="flex items-center justify-between gap-3 mb-6">
-                    <div className="w-11 h-11 rounded-2xl bg-[#0A4FE0] text-white flex items-center justify-center">
+                    <div className="w-11 h-11 rounded-2xl bg-white/[0.06] border border-white/10 text-[#60A5FA] flex items-center justify-center">
                       <Icon className="w-5 h-5" />
                     </div>
-                    <span className="font-mono text-xs font-semibold text-[#64748B]/70">
+                    <span className="font-mono text-xs font-semibold text-slate-400">
                       {reason.code}
                     </span>
                   </div>
 
-                  <h3 className="text-lg sm:text-xl font-bold text-[#101926] tracking-tight mb-2.5">
+                  <h3 className="text-lg sm:text-xl font-bold text-white tracking-tight mb-2.5">
                     {reason.title}
                   </h3>
 
-                  <p className="text-sm text-[#64748B] leading-relaxed">
+                  <p className="text-sm text-slate-300 leading-relaxed">
                     {reason.description}
                   </p>
                 </div>
-              </motion.div>
+
+                <div className="pt-5 mt-6 border-t border-white/10">
+                  <span className="font-mono text-[11px] font-medium uppercase tracking-wider text-slate-400">
+                    {reason.outcome}
+                  </span>
+                </div>
+              </motion.article>
             );
           })}
         </div>

@@ -66,41 +66,40 @@ export default function ServicesPage() {
                   y={24}
                   className="flex"
                 >
-                  <article className="group bg-white rounded-[2rem] border border-[#0A4FE0]/35 hover:border-[#0A4FE0] shadow-[0_10px_30px_-8px_rgba(16,25,38,0.14)] hover:shadow-[0_20px_44px_-8px_rgba(16,25,38,0.2)] hover:-translate-y-1.5 transition-all duration-300 flex flex-col p-8 sm:p-10 w-full">
-                    <div className="space-y-6">
-                      {/* Icon */}
-                      <div className="w-12 h-12 rounded-2xl bg-[#EBF2FE] text-[#0A4FE0] group-hover:bg-[#0A4FE0] group-hover:text-white flex items-center justify-center transition-colors duration-300">
-                        <Icon className="w-6 h-6" />
+                  <article className="flex flex-col justify-between w-full rounded-[1.75rem] bg-[#F5F7FA]/75 border border-[#E5E7EB] p-7 sm:p-9 shadow-[0_4px_16px_-6px_rgba(16,25,38,0.05)] hover:shadow-[0_18px_40px_-12px_rgba(16,25,38,0.14)] hover:-translate-y-1 transition-all duration-300">
+                    <div className="space-y-5">
+                      {/* Top Row: Icon + Category Pill */}
+                      <div className="flex items-center justify-between gap-3">
+                        <div className="w-11 h-11 rounded-2xl bg-[#101926] text-white flex items-center justify-center shadow-sm">
+                          <Icon className="w-5 h-5" />
+                        </div>
+                        <span className="inline-flex items-center rounded-full bg-white border border-[#E5E7EB] px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-wider text-[#0A4FE0]">
+                          {service.tag}
+                        </span>
                       </div>
 
                       {/* Title & Overview */}
-                      <div className="space-y-2.5">
-                        <h2 className="text-2xl sm:text-[1.75rem] font-bold text-[#101926] tracking-tight">
+                      <div>
+                        <h2 className="text-xl sm:text-2xl font-bold text-[#101926] tracking-tight">
                           {service.title}
                         </h2>
-                        <p className="text-sm sm:text-base text-[#64748B] leading-relaxed">
+                        <p className="text-sm text-[#64748B] leading-relaxed mt-2">
                           {service.overview}
                         </p>
                       </div>
-
-                      {/* Deliverables */}
-                      <div className="space-y-2.5 pt-2">
-                        <p className="text-[11px] font-bold uppercase tracking-wider text-[#101926]">
-                          What We Deliver
-                        </p>
-                        <div className="space-y-2">
-                          {service.deliverables.map((item) => (
-                            <div key={item} className="flex items-start gap-2.5">
-                              <CheckCircle2 className="w-4 h-4 text-[#0A4FE0] flex-shrink-0 mt-0.5" />
-                              <span className="text-sm text-[#64748B] leading-snug">
-                                {item}
-                              </span>
-                            </div>
-                          ))}
-                        </div>
-                      </div>
                     </div>
 
+                    {/* Deliverables */}
+                    <div className="mt-6 pt-5 border-t border-[#E5E7EB]/80 space-y-2.5">
+                      {service.deliverables.map((item) => (
+                        <div key={item} className="flex items-start gap-2.5">
+                          <CheckCircle2 className="w-4 h-4 text-[#0A4FE0] flex-shrink-0 mt-0.5" />
+                          <span className="text-xs sm:text-sm text-[#475569] leading-relaxed">
+                            {item}
+                          </span>
+                        </div>
+                      ))}
+                    </div>
                   </article>
                 </Reveal>
               );

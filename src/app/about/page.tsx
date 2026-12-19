@@ -1,8 +1,8 @@
 import React from "react";
-import Image from "next/image";
 import type { Metadata } from "next";
 import { Target, Eye } from "lucide-react";
 import { Container, Reveal, PageHero } from "@/components/ui";
+import SystemOrchestration from "@/components/home/SystemOrchestration";
 import ServicesSection from "@/components/home/ServicesSection";
 import WhyPartnerSection from "@/components/home/WhyPartnerSection";
 import ContactCTA from "@/components/home/ContactCTA";
@@ -57,100 +57,84 @@ export default function AboutPage() {
         compact
         title={
           <>
-            Engineering Systems{" "}
-            <span className="sm:block">Businesses Depend On.</span>
+            Software for{" "}
+            <span className="sm:block">Better Business Operations.</span>
           </>
         }
-        description="Entelix Technologies is a software company building custom web platforms, mobile applications, and proprietary business products—including Entelix POS and Entelwork—for day-to-day operational control."
+        description="We design and develop custom business software, web platforms, and mobile applications that simplify complex processes and improve operational efficiency."
         primaryCta={{ label: "Start a Project", href: "/contact" }}
         secondaryCta={{ label: "Explore Products", href: "/products" }}
       />
 
-      {/* Who We Are & Why We Exist */}
-      <section className="py-16 sm:py-20 md:py-24 bg-[#F5F7FA] border-b border-[#E5E7EB]">
+      {/* Who We Are (Left) + System Orchestration (Right) */}
+      <section className="py-16 sm:py-20 md:py-24 bg-white border-b border-[#E5E7EB]">
         <Container>
-          <div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-6 lg:gap-8 items-stretch">
-            <Reveal className="flex">
-              <div className="bg-white rounded-[2rem] border border-[#E5E7EB] p-8 sm:p-10 space-y-4 w-full shadow-[0_8px_28px_-10px_rgba(16,25,38,0.06)]">
-                <p className="font-mono text-xs font-semibold uppercase tracking-widest text-[#0A4FE0]">
+          <div className="max-w-6xl mx-auto grid lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+            <Reveal className="lg:col-span-6 space-y-5">
+              <div className="inline-flex items-center px-3.5 py-1 rounded-full bg-[#EBF2FE] border border-[#0A4FE0]/20">
+                <span className="font-mono text-[11px] font-semibold uppercase tracking-widest text-[#0A4FE0]">
                   Who We Are
-                </p>
-                <h2 className="text-2xl sm:text-3xl font-bold text-[#101926] tracking-tight leading-snug">
-                  We Build Software—Not Templates.
-                </h2>
-                <p className="text-sm sm:text-base text-[#64748B] leading-relaxed">
-                  We are a software engineering company that builds real operational systems—from custom web and mobile applications to our own platforms, Entelix POS and Entelwork. Every build is engineered from scratch around how your business actually works.
-                </p>
+                </span>
               </div>
+
+              <h2 className="text-balance text-3xl sm:text-4xl lg:text-[2.5rem] font-bold text-[#101926] tracking-tight leading-[1.15]">
+                A Software Company Built for Long-Term Operational Reliability.
+              </h2>
+
+              <p className="text-base sm:text-lg text-[#64748B] leading-relaxed">
+                We design, engineer, and maintain production software for organizations that rely on dependable systems every day. Across custom software, mobile applications, web platforms, AI integrations, and cloud infrastructure, we focus on engineering practical solutions that simplify operations and scale with your business.
+              </p>
             </Reveal>
 
-            <Reveal delay={0.08} className="flex">
-              <div className="bg-[#101926] text-white rounded-[2rem] border border-white/10 p-8 sm:p-10 space-y-4 w-full shadow-[0_14px_36px_-8px_rgba(16,25,38,0.22)]">
-                <p className="font-mono text-xs font-semibold uppercase tracking-widest text-[#60A5FA]">
-                  Our Origin
-                </p>
-                <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight leading-snug">
-                  Why We Exist
-                </h2>
-                <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
-                  ENTELIX was founded to bridge the gap between business needs and technology. Too many businesses struggle with systems that are expensive, inflexible, or poorly suited to how they operate. We started ENTELIX to build technology around the business, creating reliable and scalable solutions that solve real problems and support long-term growth.
-                </p>
-              </div>
+            <Reveal delay={0.12} className="lg:col-span-6">
+              <SystemOrchestration />
             </Reveal>
           </div>
         </Container>
       </section>
 
-      {/* Our Mission & Our Vision (Image Left, Title + Cards Right) */}
-      <section className="py-16 sm:py-20 md:py-24 bg-white border-b border-[#E5E7EB]">
+      {/* Why We Exist (Left) + Mission & Vision Cards (Right) */}
+      <section className="py-16 sm:py-20 md:py-24 bg-[#F5F7FA] border-b border-[#E5E7EB]">
         <Container>
           <div className="max-w-6xl mx-auto grid lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-            <Reveal className="lg:col-span-5">
-              <div className="relative rounded-[2rem] overflow-hidden border border-[#E5E7EB] bg-[#F5F7FA] h-[320px] sm:h-[400px] shadow-[0_14px_36px_-10px_rgba(16,25,38,0.12)]">
-                <Image
-                  src="/hero2.jpg"
-                  alt="Entelix Technologies software engineering workspace"
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 42vw"
-                  className="object-cover object-center"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#101926]/20 via-transparent to-transparent" />
+            <Reveal className="lg:col-span-5 space-y-5">
+              <div className="inline-flex items-center px-3.5 py-1 rounded-full bg-white border border-[#E5E7EB]">
+                <span className="font-mono text-[11px] font-semibold uppercase tracking-widest text-[#0A4FE0]">
+                  Why We Exist
+                </span>
               </div>
+
+              <h2 className="text-balance text-3xl sm:text-4xl font-bold text-[#101926] tracking-tight leading-[1.15]">
+                Built to Bridge Business Operations and Technology.
+              </h2>
+
+              <p className="text-sm sm:text-base text-[#64748B] leading-relaxed">
+                Too many organizations struggle with software that is rigid, disconnected, or poorly suited to how their teams actually work. Entelix was started to engineer practical, reliable systems around real operational needs—supporting long-term efficiency and growth.
+              </p>
             </Reveal>
 
-            <Reveal delay={0.08} className="lg:col-span-7 space-y-6">
-              <div className="space-y-2.5">
-                <p className="font-mono text-xs font-semibold uppercase tracking-widest text-[#0A4FE0]">
-                  Guiding Purpose
-                </p>
-                <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-[#101926] tracking-tight leading-tight">
-                  Our Mission &amp; Vision
-                </h2>
-              </div>
-
-              <div className="space-y-4">
-                {purposeCards.map((item) => {
-                  const Icon = item.icon;
-                  return (
-                    <div
-                      key={item.title}
-                      className="rounded-3xl bg-[#F5F7FA] border border-[#E5E7EB] hover:border-[#0A4FE0]/40 p-6 sm:p-7 flex items-start gap-4 transition-colors duration-200"
-                    >
-                      <div className="w-11 h-11 rounded-2xl bg-[#EBF2FE] text-[#0A4FE0] flex items-center justify-center flex-shrink-0 mt-0.5">
-                        <Icon className="w-5 h-5" />
-                      </div>
-                      <div className="space-y-1.5">
-                        <h3 className="text-lg sm:text-xl font-bold text-[#101926] tracking-tight">
-                          {item.title}
-                        </h3>
-                        <p className="text-sm sm:text-base text-[#64748B] leading-relaxed">
-                          {item.description}
-                        </p>
-                      </div>
+            <Reveal delay={0.1} className="lg:col-span-7 space-y-4">
+              {purposeCards.map((item) => {
+                const Icon = item.icon;
+                return (
+                  <div
+                    key={item.title}
+                    className="rounded-[1.75rem] bg-white border border-[#E5E7EB] p-7 sm:p-8 flex items-start gap-5 shadow-[0_4px_16px_-6px_rgba(16,25,38,0.05)] hover:shadow-[0_16px_36px_-12px_rgba(16,25,38,0.12)] transition-shadow duration-300"
+                  >
+                    <div className="w-11 h-11 rounded-2xl bg-[#101926] text-white flex items-center justify-center flex-shrink-0 mt-0.5">
+                      <Icon className="w-5 h-5" />
                     </div>
-                  );
-                })}
-              </div>
+                    <div className="space-y-1.5">
+                      <h3 className="text-lg sm:text-xl font-bold text-[#101926] tracking-tight">
+                        {item.title}
+                      </h3>
+                      <p className="text-sm sm:text-base text-[#64748B] leading-relaxed">
+                        {item.description}
+                      </p>
+                    </div>
+                  </div>
+                );
+              })}
             </Reveal>
           </div>
         </Container>
