@@ -70,10 +70,10 @@ export default function AboutSection() {
 
             <div className="pt-1">
               <Link
-                href="/about"
+                href="/contact"
                 className="group inline-flex items-center gap-3 pl-6 pr-2 py-2 rounded-full bg-[#101926] hover:bg-[#1E293B] text-white text-sm font-semibold shadow-[0_8px_24px_-6px_rgba(16,25,38,0.28)] transition-all duration-200 active:scale-[0.98]"
               >
-                <span>About Entelix</span>
+                <span>Work With Us</span>
                 <span className="w-8 h-8 rounded-full bg-white text-[#101926] flex items-center justify-center transition-transform duration-200 group-hover:translate-x-0.5">
                   <ArrowRight className="w-4 h-4" />
                 </span>
