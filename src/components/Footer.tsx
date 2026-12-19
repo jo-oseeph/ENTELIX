@@ -2,6 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { Mail, Phone, MapPin, Instagram, Linkedin, Facebook, ArrowUpRight } from "lucide-react";
 import { WhatsAppIcon, Reveal } from "@/components/ui";
+import FooterNewsletter from "@/components/FooterNewsletter";
 import { siteConfig } from "@/data/site";
 import { products } from "@/data/products";
 
@@ -186,6 +187,8 @@ export default function Footer() {
           </div>
           </div>
         </Reveal>
+
+        <FooterNewsletter />
 
         {/* Bottom bar */}
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-500">

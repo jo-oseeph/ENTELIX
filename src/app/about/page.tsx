@@ -61,7 +61,7 @@ export default function AboutPage() {
             <span className="sm:block">Better Business Operations.</span>
           </>
         }
-        description="We design and develop custom business software, web platforms, and mobile applications that simplify complex processes and improve operational efficiency."
+        description="We build business software, web platforms, and mobile apps that streamline operations and connect your business systems, integrating AI and third-party services for organizations in Kenya and global markets."
         primaryCta={{ label: "Start a Project", href: "/contact" }}
         secondaryCta={{ label: "Explore Products", href: "/products" }}
       />

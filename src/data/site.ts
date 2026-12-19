@@ -8,7 +8,7 @@ export const siteConfig = {
   email: "info@entelix.co.ke",
   phone: "+254 719 238 337",
   phoneRaw: "254719238337",
-  location: "Kenya",
+  location: "Nairobi, Kenya",
   hours: "Mon – Fri, 8:00 AM – 6:00 PM EAT",
   socials: {
     linkedin: "https://www.linkedin.com/company/entelixtech",

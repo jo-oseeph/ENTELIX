@@ -59,6 +59,12 @@ export function organizationJsonLd() {
       "@type": "PostalAddress",
       addressCountry: "KE",
     },
+    founder: {
+      "@type": "Person",
+      name: "Joseph Situma",
+      jobTitle: "Founder & Lead Engineer",
+      sameAs: "https://www.linkedin.com/in/joseph-situma-2876ab391",
+    },
     sameAs: [
       siteConfig.socials.linkedin,
       siteConfig.socials.instagram,

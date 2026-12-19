@@ -42,35 +42,32 @@ export function PageHero({
       />
       <Container className="relative z-10 w-full">
         <div
-          className={`relative overflow-hidden rounded-[2rem] bg-white border border-[#E5E7EB] shadow-[0_24px_60px_-12px_rgba(16,25,38,0.14),0_8px_24px_-8px_rgba(10,79,224,0.08)] flex items-center justify-center text-center ${
+          className={`relative overflow-hidden rounded-[2rem] bg-white border border-[#E5E7EB] shadow-[0_24px_60px_-12px_rgba(16,25,38,0.14),0_8px_24px_-8px_rgba(10,79,224,0.08)] flex items-center justify-start lg:justify-center text-left lg:text-center ${
             compact
-              ? "min-h-[280px] sm:min-h-[320px] md:min-h-[350px] px-6 py-10 sm:px-12 sm:py-12 md:px-16"
-              : "min-h-[400px] sm:min-h-[450px] md:min-h-[500px] px-6 py-12 sm:px-12 sm:py-14 md:px-16 md:py-16"
+              ? "min-h-[260px] sm:min-h-[300px] md:min-h-[330px] px-6 py-10 sm:px-12 sm:py-12 md:px-16"
+              : "min-h-[380px] sm:min-h-[420px] md:min-h-[460px] px-6 py-12 sm:px-12 sm:py-14 md:px-16 md:py-16"
           }`}
         >
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -top-24 left-1/2 h-48 w-96 -translate-x-1/2 rounded-full bg-[#0A4FE0]/6 blur-3xl"
-          />
-          <div className="relative max-w-3xl mx-auto space-y-5">
+          <div className="relative max-w-3xl lg:mx-auto space-y-5">
             {pill && (
               <motion.div
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.4, delay: 0.02, ease: EASE }}
-                className="flex justify-center"
+                className="flex justify-start lg:justify-center"
               >
                 <span className="inline-flex items-center px-3.5 py-1 rounded-full bg-[#EBF2FE] border border-[#0A4FE0]/20 font-mono text-[11px] font-semibold uppercase tracking-widest text-[#0A4FE0]">
                   {pill}
                 </span>
               </motion.div>
             )}
+
             {status && (
               <motion.div
                 initial={{ opacity: 0, y: 14 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.45, delay: 0.02, ease: EASE }}
-                className="flex justify-center"
+                className="flex justify-start lg:justify-center"
               >
                 <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-700 font-mono text-[11px] font-semibold uppercase tracking-wider">
                   <span className="w-1.5 h-1.5 rounded-full bg-amber-500" />
@@ -83,7 +80,7 @@ export function PageHero({
               initial={{ opacity: 0.01, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.04, ease: EASE }}
-              className="text-balance text-[2.125rem] sm:text-[2.75rem] md:text-[3.25rem] lg:text-[3.5rem] font-bold tracking-tight leading-[1.12] text-[#0A4FE0]"
+              className="text-balance text-[2rem] sm:text-[2.75rem] md:text-[3.15rem] lg:text-[3.4rem] font-bold tracking-tight leading-[1.12] text-[#0A4FE0]"
             >
               {title}
             </motion.h1>
@@ -92,7 +89,7 @@ export function PageHero({
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, delay: 0.14, ease: EASE }}
-              className="text-base sm:text-lg text-[#64748B] leading-relaxed max-w-2xl mx-auto"
+              className="text-base sm:text-lg text-[#64748B] leading-relaxed max-w-2xl lg:mx-auto"
             >
               {description}
             </motion.p>
@@ -102,7 +99,7 @@ export function PageHero({
                 initial={{ opacity: 0, y: 14 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: 0.24, ease: EASE }}
-                className="pt-2 flex flex-wrap items-center justify-center gap-3.5"
+                className="pt-2 flex flex-wrap items-center justify-start lg:justify-center gap-3.5"
               >
                 {primaryCta && (
                   <Link

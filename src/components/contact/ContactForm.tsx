@@ -1,12 +1,12 @@
 'use client';
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { useSearchParams } from "next/navigation";
-import { Send, CheckCircle2, AlertCircle, Loader2, ArrowUpRight } from "lucide-react";
+import { Send, CheckCircle2, AlertCircle, Loader2, X } from "lucide-react";
 import { siteConfig } from "@/data/site";
 import { getProductBySlug } from "@/data/products";
 
-const RECEIVING_EMAIL = "entelixtech@gmail.com";
+const RECEIVING_EMAIL = siteConfig.email;
 
 const BUDGETS = [
   "Under KSh 50,000",
@@ -46,7 +46,15 @@ export default function ContactForm() {
       : "",
   }));
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
-  const [whatsappUrl, setWhatsappUrl] = useState<string>("");
+
+  useEffect(() => {
+    if (status !== "success") return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setStatus("idle");
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [status]);
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>
@@ -59,29 +67,8 @@ export default function ContactForm() {
     e.preventDefault();
     setStatus("submitting");
 
-    const message = [
-      "New Project Inquiry — Entelix Technologies",
-      "",
-      `Name: ${form.fullName}`,
-      `Email: ${form.email}`,
-      selectedProduct ? `Product Interest: ${selectedProduct.name}` : null,
-      form.phone ? `Phone / WhatsApp: ${form.phone}` : null,
-      form.company ? `Company / Organization: ${form.company}` : null,
-      form.budget ? `Estimated Budget: ${form.budget}` : null,
-      form.timeline ? `Timeline: ${form.timeline}` : null,
-      "",
-      "Project Overview:",
-      form.description,
-    ]
-      .filter((line): line is string => line !== null)
-      .join("\n");
-
-    const url = siteConfig.socials.whatsapp(message);
-    setWhatsappUrl(url);
-    window.open(url, "_blank", "noopener,noreferrer");
-
     try {
-      await fetch(`https://formsubmit.co/ajax/${RECEIVING_EMAIL}`, {
+      const res = await fetch(`https://formsubmit.co/ajax/${RECEIVING_EMAIL}`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -89,69 +76,98 @@ export default function ContactForm() {
         },
         body: JSON.stringify({
           _subject: `New Project Inquiry from ${form.fullName} (${form.company || "Individual"})`,
+          ...(selectedProduct ? { productInterest: selectedProduct.name } : {}),
           ...form,
         }),
       });
+      if (!res.ok) throw new Error("Submission failed");
+      setStatus("success");
+      setForm({
+        ...initialForm,
+        description: selectedProduct
+          ? `I would like to request a demo of ${selectedProduct.name} for our business.`
+          : "",
+      });
     } catch {
-      // Email backup is best-effort; WhatsApp handoff already succeeded.
+      setStatus("error");
     }
-
-    setStatus("success");
-    setForm(initialForm);
   };
 
   const inputClasses =
-    "w-full px-4 py-3.5 rounded-2xl border border-white/10 bg-[#101926] text-white text-sm placeholder:text-white/20 outline-none transition-all duration-200 focus:border-[#0A4FE0] focus:ring-4 focus:ring-[#0A4FE0]/20";
+    "w-full px-4 py-3.5 rounded-2xl border border-[#E5E7EB] bg-white text-[#101926] text-sm placeholder:text-[#101926]/25 outline-none transition-all duration-200 focus:border-[#0A4FE0] focus:ring-4 focus:ring-[#0A4FE0]/10";
 
   return (
-    <div className="rounded-[2rem] border border-white/10 bg-[#141E2E]/90 p-7 sm:p-10">
-      <div className="mb-7 pb-5 border-b border-white/10 flex flex-wrap items-center justify-between gap-3">
+    <div className="rounded-[2rem] border border-[#E5E7EB] bg-[#F5F7FA]/80 p-7 sm:p-10 shadow-[0_12px_36px_-14px_rgba(16,25,38,0.08)]">
+      <div className="mb-7 pb-5 border-b border-[#E5E7EB] flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 className="text-xl sm:text-2xl font-bold text-white tracking-tight">
+          <h2 className="text-xl sm:text-2xl font-bold text-[#101926] tracking-tight">
             Send a Project Brief
           </h2>
-          <p className="text-xs sm:text-sm text-slate-400 mt-1">
+          <p className="text-xs sm:text-sm text-[#64748B] mt-1">
             Typical response within 24 hours.
           </p>
         </div>
         {selectedProduct && (
-          <span className="inline-flex items-center rounded-full border border-[#0A4FE0]/40 bg-[#0A4FE0]/15 px-3 py-1 text-xs font-medium text-[#60A5FA]">
+          <span className="inline-flex items-center rounded-full border border-[#0A4FE0]/25 bg-[#EBF2FE] px-3 py-1 text-xs font-medium text-[#0A4FE0]">
             Demo Request: {selectedProduct.name}
           </span>
         )}
       </div>
 
       {status === "success" && (
-        <div className="mb-6 p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 flex items-start gap-3">
-          <CheckCircle2 className="w-5 h-5 text-emerald-400 flex-shrink-0 mt-0.5" />
-          <div className="text-sm space-y-2">
-            <div>
-              <p className="font-semibold text-white">Inquiry prepared for WhatsApp.</p>
-              <p className="text-emerald-200/80 mt-0.5">
-                Your project details have been formatted and opened in WhatsApp. If it didn&apos;t open automatically, click below.
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="inquiry-success-title"
+          onClick={() => setStatus("idle")}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#101926]/55 backdrop-blur-sm p-4"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="relative w-full max-w-md rounded-[2rem] bg-white border border-[#E5E7EB] p-7 sm:p-9 text-center shadow-[0_24px_60px_-12px_rgba(16,25,38,0.28)] space-y-5"
+          >
+            <button
+              type="button"
+              onClick={() => setStatus("idle")}
+              aria-label="Close confirmation"
+              className="absolute top-5 right-5 w-8 h-8 rounded-full bg-[#F5F7FA] hover:bg-[#E5E7EB] text-[#64748B] hover:text-[#101926] flex items-center justify-center transition-colors cursor-pointer"
+            >
+              <X className="w-4 h-4" />
+            </button>
+
+            <div className="mx-auto w-12 h-12 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-600 flex items-center justify-center">
+              <CheckCircle2 className="w-6 h-6" />
+            </div>
+
+            <div className="space-y-2">
+              <h3
+                id="inquiry-success-title"
+                className="text-xl font-bold text-[#101926] tracking-tight"
+              >
+                Inquiry Received
+              </h3>
+              <p className="text-sm text-[#64748B] leading-relaxed">
+                We&apos;ve received your project details. A member of our team will reach out to you within 24 hours. Thank you.
               </p>
             </div>
-            {whatsappUrl && (
-              <a
-                href={whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-xs font-semibold text-white underline underline-offset-4 hover:text-emerald-200 transition-colors"
-              >
-                <span>Open in WhatsApp</span>
-                <ArrowUpRight className="w-3.5 h-3.5" />
-              </a>
-            )}
+
+            <button
+              type="button"
+              onClick={() => setStatus("idle")}
+              className="inline-flex items-center justify-center px-7 py-2.5 rounded-full bg-[#101926] hover:bg-[#1E293B] text-white text-sm font-semibold transition-colors cursor-pointer"
+            >
+              Done
+            </button>
           </div>
         </div>
       )}
 
       {status === "error" && (
-        <div className="mb-6 p-4 rounded-2xl bg-red-500/10 border border-red-500/30 text-red-300 flex items-start gap-3">
-          <AlertCircle className="w-5 h-5 text-red-400 flex-shrink-0 mt-0.5" />
+        <div className="mb-6 p-4 rounded-2xl bg-red-50 border border-red-200 text-red-900 flex items-start gap-3">
+          <AlertCircle className="w-5 h-5 text-red-600 flex-shrink-0 mt-0.5" />
           <div className="text-sm">
-            <p className="font-semibold text-white">Unable to submit form</p>
-            <p className="text-red-200/80 mt-0.5">
+            <p className="font-semibold text-red-950">Unable to submit form</p>
+            <p className="text-red-800 mt-0.5">
               Please reach out directly at info@entelix.co.ke or via WhatsApp.
             </p>
           </div>
@@ -163,7 +179,7 @@ export default function ContactForm() {
           <div>
             <label
               htmlFor="fullName"
-              className="block font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-2"
+              className="block font-mono text-[11px] font-semibold uppercase tracking-wider text-[#475569] mb-2"
             >
               Full Name
             </label>
@@ -182,7 +198,7 @@ export default function ContactForm() {
           <div>
             <label
               htmlFor="email"
-              className="block font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-2"
+              className="block font-mono text-[11px] font-semibold uppercase tracking-wider text-[#475569] mb-2"
             >
               Email Address
             </label>
@@ -203,7 +219,7 @@ export default function ContactForm() {
           <div>
             <label
               htmlFor="phone"
-              className="block font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-2"
+              className="block font-mono text-[11px] font-semibold uppercase tracking-wider text-[#475569] mb-2"
             >
               Phone Number
             </label>
@@ -222,7 +238,7 @@ export default function ContactForm() {
           <div>
             <label
               htmlFor="company"
-              className="block font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-2"
+              className="block font-mono text-[11px] font-semibold uppercase tracking-wider text-[#475569] mb-2"
             >
               Company
             </label>
@@ -242,7 +258,7 @@ export default function ContactForm() {
           <div>
             <label
               htmlFor="budget"
-              className="block font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-2"
+              className="block font-mono text-[11px] font-semibold uppercase tracking-wider text-[#475569] mb-2"
             >
               Estimated Budget
             </label>
@@ -251,13 +267,13 @@ export default function ContactForm() {
               name="budget"
               value={form.budget}
               onChange={handleChange}
-              className={`${inputClasses} ${form.budget ? "text-white" : "text-white/20"}`}
+              className={`${inputClasses} ${form.budget ? "text-[#101926]" : "text-[#101926]/25"}`}
             >
-              <option value="" className="bg-[#101926]">
+              <option value="">
                 Select range
               </option>
               {BUDGETS.map((b) => (
-                <option key={b} value={b} className="bg-[#101926]">
+                <option key={b} value={b} className="text-[#101926]">
                   {b}
                 </option>
               ))}
@@ -267,7 +283,7 @@ export default function ContactForm() {
           <div>
             <label
               htmlFor="timeline"
-              className="block font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-2"
+              className="block font-mono text-[11px] font-semibold uppercase tracking-wider text-[#475569] mb-2"
             >
               Timeline
             </label>
@@ -276,13 +292,13 @@ export default function ContactForm() {
               name="timeline"
               value={form.timeline}
               onChange={handleChange}
-              className={`${inputClasses} ${form.timeline ? "text-white" : "text-white/20"}`}
+              className={`${inputClasses} ${form.timeline ? "text-[#101926]" : "text-[#101926]/25"}`}
             >
-              <option value="" className="bg-[#101926]">
+              <option value="">
                 Select timeline
               </option>
               {TIMELINES.map((t) => (
-                <option key={t} value={t} className="bg-[#101926]">
+                <option key={t} value={t} className="text-[#101926]">
                   {t}
                 </option>
               ))}
@@ -293,7 +309,7 @@ export default function ContactForm() {
         <div>
           <label
             htmlFor="description"
-            className="block font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-2"
+            className="block font-mono text-[11px] font-semibold uppercase tracking-wider text-[#475569] mb-2"
           >
             Project Overview
           </label>
@@ -304,7 +320,7 @@ export default function ContactForm() {
             required
             value={form.description}
             onChange={handleChange}
-            placeholder="Briefly describe what you'd like to build or improve..."
+            placeholder="Tell us what you want the software to do, who will use it, and what you want to achieve..."
             className={`${inputClasses} resize-none`}
           />
         </div>
@@ -313,12 +329,12 @@ export default function ContactForm() {
           <button
             type="submit"
             disabled={status === "submitting"}
-            className="group/btn inline-flex items-center justify-between gap-6 w-full pl-7 pr-2.5 py-3 rounded-full bg-white hover:bg-gray-100 text-[#101926] text-sm font-semibold transition-all duration-200 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed active:scale-[0.98]"
+            className="group/btn inline-flex items-center justify-between gap-6 w-full pl-7 pr-2.5 py-3 rounded-full bg-[#101926] hover:bg-[#1E293B] text-white text-sm font-semibold shadow-sm transition-all duration-200 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed active:scale-[0.98]"
           >
             <span>
               {status === "submitting" ? "Sending Inquiry..." : "Send Inquiry"}
             </span>
-            <span className="w-8 h-8 rounded-full bg-black text-white flex items-center justify-center group-hover/btn:translate-x-0.5 transition-transform">
+            <span className="w-8 h-8 rounded-full bg-white text-[#101926] flex items-center justify-center group-hover/btn:translate-x-0.5 transition-transform">
               {status === "submitting" ? (
                 <Loader2 className="w-4 h-4 animate-spin" />
               ) : (
