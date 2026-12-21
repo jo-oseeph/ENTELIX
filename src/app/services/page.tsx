@@ -7,8 +7,7 @@ import {
   Cpu,
   CheckCircle2,
 } from "lucide-react";
-import { Container, Reveal } from "@/components/ui";
-import ServicesHero from "@/components/services/ServicesHero";
+import { Container, Reveal, PageHero } from "@/components/ui";
 import OurApproach from "@/components/home/OurApproach";
 import TechStackSection from "@/components/home/TechStackSection";
 import ContactCTA from "@/components/home/ContactCTA";
@@ -51,7 +50,17 @@ export default function ServicesPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }}
       />
 
-      <ServicesHero />
+      <PageHero
+        title={
+          <>
+            Custom Software Built{" "}
+            <span className="sm:block">Around Your Business.</span>
+          </>
+        }
+        description="From internal operations systems to customer-facing web and mobile apps, we engineer reliable software that eliminates manual bottlenecks and scales with your team."
+        primaryCta={{ label: "Start a Project", href: "/contact" }}
+        secondaryCta={{ label: "View Our Portfolio", href: "/portfolio" }}
+      />
 
       {/* Complete Service Cards (No Per-Card CTAs) */}
       <section className="py-16 md:py-24 bg-white border-b border-[#E5E7EB]">
