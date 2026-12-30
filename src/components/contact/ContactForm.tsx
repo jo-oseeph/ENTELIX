@@ -67,20 +67,39 @@ export default function ContactForm() {
     e.preventDefault();
     setStatus("submitting");
 
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 10000);
+
     try {
       const res = await fetch(`https://formsubmit.co/ajax/${RECEIVING_EMAIL}`, {
         method: "POST",
+        signal: controller.signal,
         headers: {
           "Content-Type": "application/json",
           Accept: "application/json",
         },
         body: JSON.stringify({
-          _subject: `New Project Inquiry from ${form.fullName} (${form.company || "Individual"})`,
-          ...(selectedProduct ? { productInterest: selectedProduct.name } : {}),
-          ...form,
+          _subject: `New Project Inquiry — ${form.fullName}${form.company ? ` (${form.company})` : ""}`,
+          _template: "table",
+          _replyto: form.email,
+          _autoresponse:
+            "Thank you for contacting Entelix Technologies. We have received your project inquiry and a member of our team will reach out to you within 24 hours.",
+          "Client Name": form.fullName,
+          "Email Address": form.email,
+          "Phone Number": form.phone,
+          "Company / Organization": form.company || "Not specified",
+          ...(selectedProduct
+            ? { "Product Interest": selectedProduct.name }
+            : {}),
+          "Estimated Budget": form.budget || "Not specified",
+          "Target Timeline": form.timeline || "Not specified",
+          "Project Overview": form.description,
         }),
       });
-      if (!res.ok) throw new Error("Submission failed");
+      const data = await res.json().catch(() => null);
+      if (!res.ok || data?.success === "false" || data?.success === false) {
+        throw new Error("Submission failed");
+      }
       setStatus("success");
       setForm({
         ...initialForm,
@@ -90,6 +109,8 @@ export default function ContactForm() {
       });
     } catch {
       setStatus("error");
+    } finally {
+      clearTimeout(timeoutId);
     }
   };
 
@@ -168,7 +189,14 @@ export default function ContactForm() {
           <div className="text-sm">
             <p className="font-semibold text-red-950">Unable to submit form</p>
             <p className="text-red-800 mt-0.5">
-              Please reach out directly at info@entelix.co.ke or via WhatsApp.
+              The submission timed out or could not be delivered. Please email us directly at{" "}
+              <a
+                href={`mailto:${siteConfig.email}`}
+                className="font-semibold underline underline-offset-2"
+              >
+                {siteConfig.email}
+              </a>
+              .
             </p>
           </div>
         </div>

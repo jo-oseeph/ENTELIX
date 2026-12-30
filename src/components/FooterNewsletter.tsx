@@ -13,25 +13,36 @@ export default function FooterNewsletter() {
     if (!email.trim()) return;
     setStatus("submitting");
 
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 10000);
+
     try {
       const res = await fetch(`https://formsubmit.co/ajax/${siteConfig.email}`, {
         method: "POST",
+        signal: controller.signal,
         headers: {
           "Content-Type": "application/json",
           Accept: "application/json",
         },
         body: JSON.stringify({
           _subject: "New Product Updates Subscription — Entelix Technologies",
-          email: email.trim(),
-          source: "Footer Newsletter",
+          _template: "table",
+          _replyto: email.trim(),
+          "Subscriber Email": email.trim(),
+          Source: "Footer Product Updates",
         }),
       });
 
-      if (!res.ok) throw new Error("Failed");
+      const data = await res.json().catch(() => null);
+      if (!res.ok || data?.success === "false" || data?.success === false) {
+        throw new Error("Failed");
+      }
       setStatus("success");
       setEmail("");
     } catch {
       setStatus("error");
+    } finally {
+      clearTimeout(timeoutId);
     }
   };
 

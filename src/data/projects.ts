@@ -61,7 +61,7 @@ export const projects: ProjectData[] = [
     domain: "calwiz-tech.vercel.app",
     description:
       "Product catalogue management platform with an administrative dashboard for real-time inventory updates, dynamic categorization, and automated WhatsApp customer orders.",
-    image: "/projects/calwiz.webp",
+    image: "/projects/cal.jpeg",
     link: "https://calwiz-tech.vercel.app/",
     technologies: ["Next.js", "Admin Dashboard", "Inventory Engine", "Commerce"],
     highlights: [

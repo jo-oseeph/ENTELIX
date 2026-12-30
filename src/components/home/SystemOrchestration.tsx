@@ -1,75 +1,66 @@
-'use client';
-
 import React from "react";
 import Image from "next/image";
 import {
   Code2,
-  Globe,
   Smartphone,
+  Globe,
   Cpu,
-  Cloud,
+  Workflow,
 } from "lucide-react";
-import { motion } from "framer-motion";
 
 const orchestrationNodes = [
   {
-    label: "Cloud Infrastructure",
-    icon: Cloud,
-    position: "top-5 left-1/2 -translate-x-1/2",
-    delay: 0.08,
-  },
-  {
     label: "Custom Software",
+    sub: "Core Systems",
     icon: Code2,
-    position: "top-[24%] left-3 sm:left-6",
-    delay: 0.16,
+    position: "top-4 left-1/2 -translate-x-1/2",
   },
   {
-    label: "Web Platforms",
-    icon: Globe,
-    position: "top-[24%] right-3 sm:right-6",
-    delay: 0.24,
-  },
-  {
-    label: "Mobile Applications",
+    label: "Mobile Apps",
+    sub: "iOS & Android",
     icon: Smartphone,
-    position: "bottom-5 left-3 sm:left-6",
-    delay: 0.32,
+    position: "top-[24%] left-3 sm:left-5",
   },
   {
-    label: "AI Integrations",
+    label: "Web Applications",
+    sub: "Portals & SaaS",
+    icon: Globe,
+    position: "top-[24%] right-3 sm:right-5",
+  },
+  {
+    label: "AI & Automation",
+    sub: "Smart Workflows",
     icon: Cpu,
-    position: "bottom-5 right-3 sm:right-6",
-    delay: 0.4,
+    position: "bottom-4 left-3 sm:left-5",
+  },
+  {
+    label: "Integrations",
+    sub: "M-Pesa & APIs",
+    icon: Workflow,
+    position: "bottom-4 right-3 sm:right-5",
   },
 ];
 
 export default function SystemOrchestration() {
   return (
-    <div className="relative h-[380px] sm:h-[420px] rounded-[2rem] bg-[#101926] border border-white/10 shadow-[0_24px_60px_-15px_rgba(16,25,38,0.28)] overflow-hidden">
-      {/* Architectural Grid */}
+    <div className="relative h-[360px] sm:h-[400px] lg:h-[420px] w-full rounded-[2rem] bg-[#101926] border border-white/10 shadow-[0_24px_60px_-15px_rgba(16,25,38,0.32)] overflow-hidden">
+      {/* Subtle dot texture */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(rgba(96,165,250,0.16)_1px,transparent_1px)] [background-size:24px_24px]"
-      />
-
-      {/* Ambient Center Glow */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute left-1/2 top-[57%] h-48 w-48 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#0A4FE0]/25 blur-3xl"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(rgba(96,165,250,0.18)_1px,transparent_1px)] [background-size:20px_20px]"
       />
 
       {/* Concentric Orbit Rings */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute left-1/2 top-[57%] h-48 w-48 sm:h-56 sm:w-56 -translate-x-1/2 -translate-y-1/2 rounded-full border border-white/10"
+        className="pointer-events-none absolute left-1/2 top-[56%] h-44 w-44 sm:h-52 sm:w-52 -translate-x-1/2 -translate-y-1/2 rounded-full border border-white/15"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute left-1/2 top-[57%] h-72 w-72 sm:h-80 sm:w-80 -translate-x-1/2 -translate-y-1/2 rounded-full border border-dashed border-white/10"
+        className="pointer-events-none absolute left-1/2 top-[56%] h-72 w-72 sm:h-80 sm:w-80 -translate-x-1/2 -translate-y-1/2 rounded-full border border-dashed border-white/15"
       />
 
-      {/* Connector Lines SVG */}
+      {/* Static SVG Connector Lines */}
       <svg
         aria-hidden="true"
         viewBox="0 0 100 100"
@@ -79,88 +70,85 @@ export default function SystemOrchestration() {
       >
         <line
           x1="50"
-          y1="57"
+          y1="56"
           x2="50"
-          y2="11"
-          stroke="rgba(96,165,250,0.38)"
-          strokeWidth="0.45"
-          strokeDasharray="1.5 1.5"
+          y2="12"
+          stroke="rgba(96,165,250,0.48)"
+          strokeWidth="0.65"
+          strokeDasharray="1.6 1.6"
         />
         <line
           x1="50"
-          y1="57"
+          y1="56"
           x2="20"
           y2="30"
-          stroke="rgba(96,165,250,0.38)"
-          strokeWidth="0.45"
-          strokeDasharray="1.5 1.5"
+          stroke="rgba(96,165,250,0.48)"
+          strokeWidth="0.65"
+          strokeDasharray="1.6 1.6"
         />
         <line
           x1="50"
-          y1="57"
+          y1="56"
           x2="80"
           y2="30"
-          stroke="rgba(96,165,250,0.38)"
-          strokeWidth="0.45"
-          strokeDasharray="1.5 1.5"
+          stroke="rgba(96,165,250,0.48)"
+          strokeWidth="0.65"
+          strokeDasharray="1.6 1.6"
         />
         <line
           x1="50"
-          y1="57"
+          y1="56"
           x2="22"
           y2="87"
-          stroke="rgba(96,165,250,0.38)"
-          strokeWidth="0.45"
-          strokeDasharray="1.5 1.5"
+          stroke="rgba(96,165,250,0.48)"
+          strokeWidth="0.65"
+          strokeDasharray="1.6 1.6"
         />
         <line
           x1="50"
-          y1="57"
+          y1="56"
           x2="78"
           y2="87"
-          stroke="rgba(96,165,250,0.38)"
-          strokeWidth="0.45"
-          strokeDasharray="1.5 1.5"
+          stroke="rgba(96,165,250,0.48)"
+          strokeWidth="0.65"
+          strokeDasharray="1.6 1.6"
         />
       </svg>
 
-      {/* Center Entelix Hub */}
-      <div className="absolute left-1/2 top-[57%] -translate-x-1/2 -translate-y-1/2 z-20">
-        <motion.div
-          animate={{ scale: [1, 1.12, 1], opacity: [0.45, 0.15, 0.45] }}
-          transition={{ duration: 3.2, repeat: Infinity, ease: "easeInOut" }}
-          className="absolute -inset-3 rounded-3xl border border-[#60A5FA]/40"
-        />
-        <div className="relative flex h-[76px] w-[76px] sm:h-[88px] sm:w-[88px] items-center justify-center rounded-3xl bg-white shadow-[0_12px_36px_rgba(10,79,224,0.45)] border-2 border-[#0A4FE0]/30 p-3.5">
+      {/* Center Entelix Logo Hub */}
+      <div className="absolute left-1/2 top-[56%] -translate-x-1/2 -translate-y-1/2 z-20">
+        <div className="relative flex h-[76px] w-[76px] sm:h-[88px] sm:w-[88px] items-center justify-center rounded-3xl bg-white shadow-[0_12px_32px_rgba(0,0,0,0.35)] border-2 border-[#60A5FA]/50 p-3.5">
           <Image
             src="/logo-blue.png"
-            alt="Entelix Technologies Core"
+            alt="Entelix Technologies"
             width={64}
             height={64}
+            priority
             className="h-full w-full object-contain"
           />
         </div>
       </div>
 
-      {/* Connected Capability Nodes */}
+      {/* 5 Connected Capability Nodes */}
       {orchestrationNodes.map((node) => {
         const Icon = node.icon;
         return (
-          <motion.div
+          <div
             key={node.label}
-            initial={{ opacity: 0, scale: 0.92 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.45, delay: node.delay }}
-            className={`absolute ${node.position} z-10 flex items-center gap-2 rounded-xl border border-white/15 bg-[#141E2E]/95 backdrop-blur-md px-3 py-2 shadow-[0_10px_24px_rgba(0,0,0,0.3)]`}
+            className={`absolute ${node.position} z-10 flex items-center gap-2.5 rounded-2xl border border-white/15 bg-[#141E2E] px-2.5 py-2 sm:px-3.5 sm:py-2.5 shadow-[0_8px_20px_rgba(0,0,0,0.35)]`}
           >
-            <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#0A4FE0]/20 border border-[#0A4FE0]/40 text-[#60A5FA] flex-shrink-0">
-              <Icon className="w-3.5 h-3.5" />
+            <div className="flex h-7 w-7 sm:h-8 sm:w-8 items-center justify-center rounded-xl bg-[#0A4FE0]/25 border border-[#60A5FA]/35 text-[#60A5FA] flex-shrink-0">
+              <Icon className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
             </div>
-            <span className="text-xs sm:text-[13px] font-semibold text-white whitespace-nowrap">
-              {node.label}
-            </span>
-          </motion.div>
+            <div className="leading-tight">
+              <p className="text-[11px] sm:text-xs font-bold text-white whitespace-nowrap">
+                {node.label}
+              </p>
+              <p className="text-[9px] sm:text-[10px] font-medium text-slate-400 whitespace-nowrap">
+                {node.sub}
+              </p>
+            </div>
+          </div>
         );
       })}
     </div>

@@ -11,9 +11,10 @@ export default function AboutSection() {
         <div className="max-w-6xl mx-auto grid lg:grid-cols-12 gap-10 lg:gap-14 items-center">
           {/* Left Column: Title + Description */}
           <Reveal className="lg:col-span-6 space-y-6">
-            <div className="inline-flex items-center px-3.5 py-1 rounded-full bg-[#EBF2FE] border border-[#0A4FE0]/20">
-              <span className="font-mono text-[11px] font-semibold uppercase tracking-widest text-[#0A4FE0]">
-                About Us
+            <div className="flex items-center gap-2.5">
+              <span className="w-6 h-[2px] rounded-full bg-[#0A4FE0]" />
+              <span className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-[#0A4FE0]">
+                Who We Are
               </span>
             </div>
 
