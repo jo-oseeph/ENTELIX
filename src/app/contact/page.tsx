@@ -84,9 +84,12 @@ export default function ContactPage() {
             {/* Left Column: Direct Contact Details (5 cols) */}
             <Reveal className="lg:col-span-5 space-y-6">
               <div className="space-y-2">
-                <p className="font-mono text-xs font-semibold uppercase tracking-widest text-[#0A4FE0]">
-                  Reach Us Directly
-                </p>
+                <div className="inline-flex flex-col items-start">
+                  <p className="font-mono text-xs font-semibold uppercase tracking-widest text-[#0A4FE0]">
+                    Reach Us Directly
+                  </p>
+                  <span className="mt-1.5 h-[2px] w-8 rounded-full bg-[#0A4FE0]" />
+                </div>
                 <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#101926]">
                   Contact Information
                 </h2>

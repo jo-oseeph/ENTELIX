@@ -47,12 +47,12 @@ export const products: ProductData[] = [
     cardDescription:
       "Manage sales, inventory, payments and multiple branches from one retail POS system.",
     cardFeatures: [
-      "Fast checkout with offline selling",
-      "M-Pesa and cash payments",
-      "Multi-branch stock management",
-      "Barcode scanning and flexible unit selling",
-      "Customer records and sales history",
-      "Cashier shifts and sales reconciliation",
+      "Fast barcode checkout & instant search",
+      "Multi-branch sales & stock visibility",
+      "Automatic stock updates on every sale",
+      "Low-stock alerts for fast-moving items",
+      "Daily sales & shift cash reporting",
+      "Role-based access for managers & cashiers",
     ],
     overview:
       "Running a retail business means keeping sales, stock, staff and finances in order. When these operations are handled separately, mistakes become harder to trace and business performance becomes difficult to measure. Entelix POS brings these activities into one system, giving retailers a clear view of what is being sold, what is in stock, how each branch is performing and how money moves through the business. Whether you operate a single shop or multiple branches, you can manage daily retail operations with greater accuracy and control.",

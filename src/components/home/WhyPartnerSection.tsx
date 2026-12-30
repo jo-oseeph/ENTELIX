@@ -48,9 +48,12 @@ export default function WhyPartnerSection() {
           transition={{ duration: 0.6, ease: EASE }}
           className="mb-12 md:mb-14 text-center max-w-2xl mx-auto"
         >
-          <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] mb-3 text-[#60A5FA]">
-            Why Entelix
-          </p>
+          <div className="mb-3 inline-flex flex-col items-center">
+            <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[#60A5FA]">
+              Why Entelix
+            </p>
+            <span className="mt-1.5 h-[2px] w-8 rounded-full bg-[#60A5FA]" />
+          </div>
           <h2 className="text-3xl sm:text-4xl md:text-[2.5rem] font-bold tracking-tight leading-tight text-white">
             You&apos;re in the Right Place.
           </h2>

@@ -43,7 +43,7 @@ const orchestrationNodes = [
 
 export default function SystemOrchestration() {
   return (
-    <div className="relative h-[360px] sm:h-[400px] lg:h-[420px] w-full rounded-[2rem] bg-[#101926] border border-white/10 shadow-[0_24px_60px_-15px_rgba(16,25,38,0.32)] overflow-hidden">
+    <div className="relative h-[320px] sm:h-[350px] lg:h-[370px] w-full rounded-[2rem] bg-[#101926] border border-white/10 shadow-[0_24px_60px_-15px_rgba(16,25,38,0.32)] overflow-hidden">
       {/* Subtle dot texture */}
       <div
         aria-hidden="true"
@@ -53,11 +53,11 @@ export default function SystemOrchestration() {
       {/* Concentric Orbit Rings */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute left-1/2 top-[56%] h-44 w-44 sm:h-52 sm:w-52 -translate-x-1/2 -translate-y-1/2 rounded-full border border-white/15"
+        className="pointer-events-none absolute left-1/2 top-[56%] h-36 w-36 sm:h-44 sm:w-44 -translate-x-1/2 -translate-y-1/2 rounded-full border border-white/15"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute left-1/2 top-[56%] h-72 w-72 sm:h-80 sm:w-80 -translate-x-1/2 -translate-y-1/2 rounded-full border border-dashed border-white/15"
+        className="pointer-events-none absolute left-1/2 top-[56%] h-60 w-60 sm:h-72 sm:w-72 -translate-x-1/2 -translate-y-1/2 rounded-full border border-dashed border-white/15"
       />
 
       {/* Static SVG Connector Lines */}

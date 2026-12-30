@@ -62,27 +62,42 @@ export default function AboutPage() {
           </>
         }
         description="We build business software, web platforms, and mobile apps that streamline operations and connect your business systems, integrating AI and third-party services for organizations in Kenya and global markets."
-        primaryCta={{ label: "Start a Project", href: "/contact" }}
+        primaryCta={{ label: "Talk to Us", href: "/contact" }}
         secondaryCta={{ label: "Explore Products", href: "/products" }}
       />
+
+      {/* Our Craft Statement */}
+      <section className="py-14 sm:py-16 md:py-20 bg-white border-b border-[#E5E7EB]">
+        <Container>
+          <Reveal className="max-w-3xl lg:mx-auto text-left lg:text-center space-y-4">
+            <p className="text-lg sm:text-xl md:text-[1.35rem] font-medium text-[#101926] leading-relaxed tracking-tight">
+              Good software starts with understanding how people actually work. We study the problem, design with purpose, and keep refining until the product feels simple to use. Our name is on it long after launch, so we build it properly.
+            </p>
+            <p className="text-lg sm:text-xl md:text-[1.35rem] font-bold text-[#0A4FE0] tracking-tight">
+              This is our craft.
+            </p>
+          </Reveal>
+        </Container>
+      </section>
 
       {/* Who We Are (Left) + System Orchestration (Right) */}
       <section className="py-16 sm:py-20 md:py-24 bg-white border-b border-[#E5E7EB]">
         <Container>
           <div className="max-w-6xl mx-auto grid lg:grid-cols-12 gap-10 lg:gap-14 items-center">
             <Reveal className="lg:col-span-6 space-y-5">
-              <div className="inline-flex items-center px-3.5 py-1 rounded-full bg-[#EBF2FE] border border-[#0A4FE0]/20">
-                <span className="font-mono text-[11px] font-semibold uppercase tracking-widest text-[#0A4FE0]">
+              <div className="inline-flex flex-col items-start">
+                <span className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-[#0A4FE0]">
                   Who We Are
                 </span>
+                <span className="mt-1.5 h-[2px] w-8 rounded-full bg-[#0A4FE0]" />
               </div>
 
               <h2 className="text-balance text-3xl sm:text-4xl lg:text-[2.5rem] font-bold text-[#101926] tracking-tight leading-[1.15]">
-                A Software Company Built for Long-Term Operational Reliability.
+                Technology With Purpose.
               </h2>
 
               <p className="text-base sm:text-lg text-[#64748B] leading-relaxed">
-                We design, engineer, and maintain production software for organizations that rely on dependable systems every day. Across custom software, mobile applications, web platforms, AI integrations, and cloud infrastructure, we focus on engineering practical solutions that simplify operations and scale with your business.
+                We believe technology is most valuable when it solves real problems. At Entelix, we combine engineering, creativity and business understanding to build solutions that simplify operations, address emerging needs and create new opportunities.
               </p>
             </Reveal>
 
@@ -98,10 +113,11 @@ export default function AboutPage() {
         <Container>
           <div className="max-w-6xl mx-auto grid lg:grid-cols-12 gap-10 lg:gap-14 items-center">
             <Reveal className="lg:col-span-5 space-y-5">
-              <div className="inline-flex items-center px-3.5 py-1 rounded-full bg-white border border-[#E5E7EB]">
-                <span className="font-mono text-[11px] font-semibold uppercase tracking-widest text-[#0A4FE0]">
+              <div className="inline-flex flex-col items-start">
+                <span className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-[#0A4FE0]">
                   Why We Exist
                 </span>
+                <span className="mt-1.5 h-[2px] w-8 rounded-full bg-[#0A4FE0]" />
               </div>
 
               <h2 className="text-balance text-3xl sm:text-4xl font-bold text-[#101926] tracking-tight leading-[1.15]">

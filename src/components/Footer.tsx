@@ -128,7 +128,12 @@ export default function Footer() {
               </h3>
               <ul className="space-y-2.5 text-sm">
                 {siteConfig.navLinks
-                  .filter((item) => item.href !== "/")
+                  .filter(
+                    (item) =>
+                      !["/", "/products", "/portfolio", "/contact"].includes(
+                        item.href
+                      )
+                  )
                   .map((item) => (
                     <li key={item.name}>
                       <Link

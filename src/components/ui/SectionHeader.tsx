@@ -30,13 +30,24 @@ export const SectionHeader: React.FC<SectionHeaderProps> = ({
       } ${className}`}
     >
       {badge && (
-        <p
-          className={`text-xs font-bold uppercase tracking-widest mb-3.5 ${
-            isDark ? "text-[#60A5FA]" : "text-[#0A4FE0]"
+        <div
+          className={`mb-3.5 inline-flex flex-col ${
+            isCenter ? "items-center" : "items-start"
           }`}
         >
-          {badge}
-        </p>
+          <p
+            className={`text-xs font-bold uppercase tracking-widest ${
+              isDark ? "text-[#60A5FA]" : "text-[#0A4FE0]"
+            }`}
+          >
+            {badge}
+          </p>
+          <span
+            className={`mt-1.5 h-[2px] w-8 rounded-full ${
+              isDark ? "bg-[#60A5FA]" : "bg-[#0A4FE0]"
+            }`}
+          />
+        </div>
       )}
 
       <h2

@@ -11,19 +11,19 @@ export default function AboutSection() {
         <div className="max-w-6xl mx-auto grid lg:grid-cols-12 gap-10 lg:gap-14 items-center">
           {/* Left Column: Title + Description */}
           <Reveal className="lg:col-span-6 space-y-6">
-            <div className="flex items-center gap-2.5">
-              <span className="w-6 h-[2px] rounded-full bg-[#0A4FE0]" />
+            <div className="inline-flex flex-col items-start">
               <span className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-[#0A4FE0]">
                 Who We Are
               </span>
+              <span className="mt-1.5 h-[2px] w-8 rounded-full bg-[#0A4FE0]" />
             </div>
 
             <h2 className="text-balance text-3xl sm:text-4xl lg:text-[2.65rem] font-bold text-[#101926] tracking-tight leading-[1.15]">
-              A Software Company Built for Long-Term Operational Reliability.
+              Technology With Purpose.
             </h2>
 
             <p className="text-base sm:text-lg text-[#64748B] leading-relaxed">
-              Entelix Technologies designs, engineers, and maintains production software for organizations that rely on dependable systems every day. Across custom software, mobile applications, web platforms, AI integrations, and cloud infrastructure, we focus on engineering practical solutions that simplify operations and scale with your business.
+              We believe technology is most valuable when it solves real problems. At Entelix, we combine engineering, creativity and business understanding to build solutions that simplify operations, address emerging needs and create new opportunities.
             </p>
 
             <div className="pt-1">

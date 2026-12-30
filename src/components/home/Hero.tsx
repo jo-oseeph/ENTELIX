@@ -27,8 +27,8 @@ export default function Hero() {
               transition={{ duration: 0.65, delay: 0.05, ease: EASE }}
               className="text-balance text-[2rem] font-bold leading-[1.15] tracking-tight text-[#101926] sm:text-[2.5rem] md:text-[2.75rem] lg:text-[3.25rem]"
             >
-              <span className="text-[#0A4FE0]">Software for Better</span>{" "}
-              Business Operations.
+              <span className="text-[#0A4FE0]">Technology That Drives</span>{" "}
+              Better Business Operations.
             </motion.h1>
 
             <motion.p
@@ -37,7 +37,7 @@ export default function Hero() {
               transition={{ duration: 0.55, delay: 0.12, ease: EASE }}
               className="mt-5 max-w-xl text-[15px] leading-relaxed text-[#64748B] sm:mt-6 sm:text-lg"
             >
-              We build business software, web platforms and mobile apps that connect your systems and simplify daily operations, for organisations in Kenya and beyond.
+              We engineer business software, web platforms and mobile applications that streamline operations, connect business systems and help organisations work more efficiently in Kenya and beyond.
             </motion.p>
 
             {/* CTAs */}

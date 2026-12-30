@@ -54,11 +54,12 @@ export function PageHero({
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.4, delay: 0.02, ease: EASE }}
-                className="flex justify-start lg:justify-center"
+                className="flex flex-col items-start lg:items-center"
               >
-                <span className="inline-flex items-center px-3.5 py-1 rounded-full bg-[#EBF2FE] border border-[#0A4FE0]/20 font-mono text-[11px] font-semibold uppercase tracking-widest text-[#0A4FE0]">
+                <span className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-[#0A4FE0]">
                   {pill}
                 </span>
+                <span className="mt-1.5 h-[2px] w-8 rounded-full bg-[#0A4FE0]" />
               </motion.div>
             )}
 

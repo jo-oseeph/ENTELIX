@@ -31,13 +31,20 @@ export default function ContactCTA({
             }`}
           >
             <div className="max-w-2xl mx-auto space-y-5">
-              <p
-                className={`font-mono text-[11px] font-semibold uppercase tracking-[0.2em] ${
-                  isLight ? "text-[#0A4FE0]" : "text-[#60A5FA]"
-                }`}
-              >
-                Next Step
-              </p>
+              <div className="inline-flex flex-col items-center">
+                <p
+                  className={`font-mono text-[11px] font-semibold uppercase tracking-[0.2em] ${
+                    isLight ? "text-[#0A4FE0]" : "text-[#60A5FA]"
+                  }`}
+                >
+                  Next Step
+                </p>
+                <span
+                  className={`mt-1.5 h-[2px] w-8 rounded-full ${
+                    isLight ? "bg-[#0A4FE0]" : "bg-[#60A5FA]"
+                  }`}
+                />
+              </div>
 
               <h2
                 className={`text-balance text-[1.65rem] sm:text-3xl md:text-[2.25rem] font-bold tracking-tight leading-[1.18] ${
