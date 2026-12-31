@@ -89,14 +89,14 @@ export default function Navbar() {
             {/* Brand */}
             <Link
               href="/"
-              className="group flex items-center gap-2 sm:gap-3 rounded-xl py-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#005BFF]"
+              className="group flex items-center gap-2 sm:gap-2.5 rounded-xl py-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#005BFF]"
             >
-              <div className="relative flex h-8 w-8 sm:h-10 sm:w-10 flex-shrink-0 items-center justify-center transition-transform duration-300 group-hover:scale-105">
+              <div className="relative flex h-7 w-7 sm:h-9 sm:w-9 -translate-y-[0.5px] flex-shrink-0 items-center justify-center transition-transform duration-300 group-hover:scale-105">
                 <Image
                   src="/logo-blue.png"
                   alt="Entelix Technologies Limited"
-                  width={40}
-                  height={40}
+                  width={36}
+                  height={36}
                   className="h-full w-full object-contain"
                   priority
                 />
@@ -104,9 +104,9 @@ export default function Navbar() {
               <span className="sr-only">Entelix Technologies Limited</span>
               <div
                 aria-hidden="true"
-                className="inline-flex flex-col justify-center leading-none select-none"
+                className="inline-flex flex-col justify-center select-none"
               >
-                <span className="flex w-full items-center justify-between text-[0.98rem] sm:text-[1.24rem] font-black uppercase leading-none text-[#0B1220]">
+                <span className="flex w-full items-center justify-between text-[0.98rem] sm:text-[1.24rem] font-black uppercase leading-[0.88] text-[#0B1220]">
                   {"ENTELIX".split("").map((ch, idx, arr) => (
                     <span
                       key={idx}
@@ -122,7 +122,7 @@ export default function Navbar() {
                     </span>
                   ))}
                 </span>
-                <span className="mt-1 flex items-center justify-between gap-[2px] sm:gap-[3px] text-[8px] sm:text-[10px] font-bold uppercase leading-none text-[#005BFF]">
+                <span className="mt-[3px] flex items-center justify-between gap-[2px] sm:gap-[3px] text-[8px] sm:text-[10px] font-bold uppercase leading-[0.9] text-[#005BFF]">
                   {"TECHNOLOGIES".split("").map((ch, idx) => (
                     <span key={idx}>{ch}</span>
                   ))}

@@ -35,22 +35,22 @@ export default function Footer() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 pb-14 border-b border-white/10">
           {/* Brand Info (5 cols) */}
           <div className="lg:col-span-5 space-y-5">
-            <Link href="/" className="inline-flex items-center gap-3 group">
-              <div className="relative h-10 w-10 sm:h-11 sm:w-11 flex-shrink-0 flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
+            <Link href="/" className="inline-flex items-center gap-2.5 group">
+              <div className="relative h-8 w-8 sm:h-10 sm:w-10 -translate-y-[0.5px] flex-shrink-0 flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
                 <Image
                   src="/logo-white.png"
                   alt={siteConfig.name}
-                  width={44}
-                  height={44}
+                  width={40}
+                  height={40}
                   className="h-full w-full object-contain"
                 />
               </div>
               <span className="sr-only">{siteConfig.name}</span>
               <div
                 aria-hidden="true"
-                className="inline-flex flex-col justify-center leading-none select-none"
+                className="inline-flex flex-col justify-center select-none"
               >
-                <span className="flex w-full items-center justify-between text-[1.15rem] sm:text-[1.28rem] font-black uppercase leading-none text-white">
+                <span className="flex w-full items-center justify-between text-[1.15rem] sm:text-[1.28rem] font-black uppercase leading-[0.88] text-white">
                   {siteConfig.shortName.split("").map((ch, idx, arr) => (
                     <span
                       key={idx}
@@ -66,7 +66,7 @@ export default function Footer() {
                     </span>
                   ))}
                 </span>
-                <span className="mt-1 flex items-center justify-between gap-[2.75px] sm:gap-[3.25px] text-[9.5px] sm:text-[10.5px] font-bold uppercase leading-none text-[#60A5FA]">
+                <span className="mt-[3px] flex items-center justify-between gap-[2.75px] sm:gap-[3.25px] text-[9.5px] sm:text-[10.5px] font-bold uppercase leading-[0.9] text-[#60A5FA]">
                   {"TECHNOLOGIES".split("").map((ch, idx) => (
                     <span key={idx}>{ch}</span>
                   ))}
