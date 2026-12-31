@@ -126,5 +126,3 @@ export const projects: ProjectData[] = [
     ],
   },
 ];
-
-export const featuredProjects = projects.filter((p) => p.featured);
