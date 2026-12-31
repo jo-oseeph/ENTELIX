@@ -22,6 +22,13 @@ export function generateStaticParams() {
   return products.map((p) => ({ slug: p.slug }));
 }
 
+const seoDescriptions: Record<string, string> = {
+  "entelix-pos":
+    "Entelix POS keeps sales, stock and multi-branch inventory in one accurate record. Point of sale software for retail businesses in Kenya.",
+  entelwork:
+    "Entelwork manages employee leave, approvals and team availability in one place. Leave management software for organisations in Kenya.",
+};
+
 export async function generateMetadata({
   params,
 }: {
@@ -33,7 +40,7 @@ export async function generateMetadata({
 
   return buildMetadata({
     title: `${product.name} - ${product.category}`,
-    description: product.overview,
+    description: seoDescriptions[product.slug] ?? product.cardDescription,
     path: `/products/${product.slug}`,
   });
 }
