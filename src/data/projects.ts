@@ -72,44 +72,6 @@ export const projects: ProjectData[] = [
     featured: true,
   },
   {
-    id: "jengasafi",
-    title: "Green Construction Monitor",
-    company: "JengaSafi",
-    category: "Sustainability & AI",
-    filterGroup: "saas",
-    domain: "jengasafi-local.vercel.app",
-    description:
-      "An environmental analytics platform for the construction industry that tracks carbon footprints, recommends sustainable building materials, and generates compliance audits.",
-    image: "/projects/jengasafi.webp",
-    link: "https://jengasafi-local.vercel.app/",
-    technologies: ["AI Analytics", "React", "Cloud Database", "Reporting API"],
-    highlights: [
-      "Carbon footprint computation",
-      "Green material engine",
-      "Automated compliance reports",
-    ],
-    featured: true,
-  },
-  {
-    id: "electrify",
-    title: "Instant Commerce Storefront",
-    company: "Electrify",
-    category: "Digital Commerce",
-    filterGroup: "commerce",
-    domain: "electrify.lovable.app",
-    description:
-      "A modern digital storefront offering automated instant product fulfillment, secure mobile money checkout, and optimized mobile user flows.",
-    image: "/projects/electrify.webp",
-    link: "https://electrify.lovable.app/",
-    technologies: ["E-Commerce Architecture", "Payment Automation", "Instant Delivery"],
-    highlights: [
-      "Instant automated fulfillment",
-      "Secure M-Pesa integration",
-      "High-conversion checkout",
-    ],
-    featured: true,
-  },
-  {
     id: "ecycle",
     title: "E-Waste Logistics Platform",
     company: "E-Cycle",
@@ -147,23 +109,6 @@ export const projects: ProjectData[] = [
     ],
   },
   {
-    id: "store",
-    title: "Online Fashion Storefront",
-    company: "Chris Store",
-    category: "E-Commerce",
-    filterGroup: "commerce",
-    description:
-      "A digital fashion storefront offering categorized catalog browsing, customer cart management, and streamlined order placement.",
-    image: "/projects/store.webp",
-    link: "https://66631ddce57e8.site123.me/",
-    technologies: ["E-Commerce Platform", "Catalogue Management", "Mobile Friendly"],
-    highlights: [
-      "Product categorization",
-      "Order placement flows",
-      "Clean design",
-    ],
-  },
-  {
     id: "realestate",
     title: "Property Marketplace Platform",
     company: "Emali Adur Real Estate",
@@ -178,22 +123,6 @@ export const projects: ProjectData[] = [
       "Detailed property sheets",
       "Inquiry collection",
       "Location filtering",
-    ],
-  },
-  {
-    id: "iot",
-    title: "Offline IoT Water Monitor",
-    company: "Entelix R&D",
-    category: "IoT & Hardware",
-    filterGroup: "hardware",
-    description:
-      "A low-cost, real-time water quality monitoring solution operating offline using an ESP32 micro-controller and local Wi-Fi dashboard to measure TDS and temperature.",
-    image: "/projects/iot.webp",
-    technologies: ["ESP32 Firmware", "Local Wi-Fi Server", "Sensor Analytics", "Hardware"],
-    highlights: [
-      "Offline-first telemetry",
-      "Real-time TDS monitoring",
-      "Hardware-software integration",
     ],
   },
 ];

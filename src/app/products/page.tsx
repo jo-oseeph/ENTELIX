@@ -6,10 +6,11 @@ import ContactCTA from "@/components/home/ContactCTA";
 import { buildMetadata, breadcrumbJsonLd, collectionPageJsonLd } from "@/lib/seo";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Business Software Solutions Kenya",
+  title: "Business Software & Digital Products | Entelix Technologies",
   description:
-    "Explore business software solutions in Kenya by Entelix Technologies, including retail software (Entelix POS) and workforce management software (Entelwork).",
+    "Discover business software and digital products developed by Entelix Technologies",
   path: "/products",
+  absoluteTitle: true,
 });
 
 export default function ProductsPage() {

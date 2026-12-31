@@ -66,10 +66,11 @@ import {
 } from "@/lib/seo";
 
 export const metadata: Metadata = buildMetadata({
-  title: "About Us — Kenyan Business Software & Digital Systems Company",
+  title: "About Entelix Technologies | Our Company & Expertise",
   description:
-    "We are a Kenyan software company building business software, digital platforms and integrated systems for organisations in Kenya and beyond.",
+    "Learn about Entelix Technologies Limited, a technology company delivering software engineering, digital platforms and integrated solutions for organisations in Kenya and globally.",
   path: "/about",
+  absoluteTitle: true,
 });
 
 export default function AboutPage() {

@@ -11,10 +11,11 @@ import {
 } from "@/lib/seo";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Custom Software Development Projects & Case Studies",
+  title: "Our Projects & Case Studies | Entelix Technologies Limited",
   description:
-    "Explore custom software development projects, web application projects, and software development case studies built by Entelix Technologies.",
+    "Explore projects showcasing our work in software development, web platforms, mobile applications and business technology solutions.",
   path: "/portfolio",
+  absoluteTitle: true,
 });
 
 export default function PortfolioPage() {

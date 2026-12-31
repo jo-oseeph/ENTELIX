@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Hero from "@/components/home/Hero";
 import ProductsSection from "@/components/home/ProductsSection";
 import AboutSection from "@/components/home/AboutSection";
-import PortfolioSection from "@/components/home/PortfolioSection";
 import ServicesSection from "@/components/home/ServicesSection";
 import WhyPartnerSection from "@/components/home/WhyPartnerSection";
 import OurApproach from "@/components/home/OurApproach";
@@ -13,9 +12,9 @@ import { homeFaqs } from "@/data/faqs";
 import { buildMetadata } from "@/lib/seo";
  
 export const metadata: Metadata = buildMetadata({
-  title: "Entelix Technologies | Software Development Company in Kenya",
+  title: "Software Development Company in Kenya | Entelix Technologies Limited",
   description:
-    "Software development company in Kenya building custom software, web applications, mobile apps, and practical technology solutions for businesses.",
+    "Entelix Technologies Limited engineers custom software, web platforms and mobile applications, delivering integrated technology solutions for businesses in Kenya and beyond.",
   path: "/",
   absoluteTitle: true,
 });
@@ -43,7 +42,6 @@ export default function HomePage() {
       <Hero />
       <ProductsSection />
       <AboutSection />
-      <PortfolioSection />
       <ServicesSection />
       <WhyPartnerSection />
       <OurApproach />

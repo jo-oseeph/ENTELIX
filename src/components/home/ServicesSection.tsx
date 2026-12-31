@@ -29,7 +29,7 @@ export default function ServicesSection() {
           <SectionHeader
             badge="What We Build"
             title="Software Solutions Built for Business Operations"
-            description="From internal management systems and web platforms to mobile applications and workflow automation."
+            description="We design and develop business software, web platforms and mobile applications tailored to your needs."
             className="mb-10 md:mb-12"
           />
         </Reveal>

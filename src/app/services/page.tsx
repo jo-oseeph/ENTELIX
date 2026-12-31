@@ -19,10 +19,11 @@ import {
 } from "@/lib/seo";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Software Development Services Kenya",
+  title: "Software Development & IT Solutions | Entelix Technologies",
   description:
-    "Custom software development services in Kenya: web development services, mobile app development, and practical AI integration services for businesses.",
+    "Explore our software development, web design, mobile application development, e-commerce, AI integration and business technology services.",
   path: "/services",
+  absoluteTitle: true,
 });
 
 const iconMap = {
@@ -57,7 +58,7 @@ export default function ServicesPage() {
             <span className="sm:block">Around Your Business.</span>
           </>
         }
-        description="We design and develop business software, web platforms and mobile applications tailored to your needs."
+        description="From custom business software and enterprise systems to mobile apps, corporate websites and e-commerce platforms, we build systems that streamline operations and solve business challenges."
         primaryCta={{ label: "Start a Project", href: "/contact" }}
         secondaryCta={{ label: "See Our Work", href: "/portfolio" }}
       />
