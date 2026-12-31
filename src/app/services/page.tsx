@@ -53,13 +53,13 @@ export default function ServicesPage() {
       <PageHero
         title={
           <>
-            Custom Software Built{" "}
+            Technology Solutions Built{" "}
             <span className="sm:block">Around Your Business.</span>
           </>
         }
-        description="From internal operations systems to customer-facing web and mobile apps, we engineer reliable software that eliminates manual bottlenecks and scales with your team."
+        description="We design and develop business software, web platforms and mobile applications tailored to your needs."
         primaryCta={{ label: "Start a Project", href: "/contact" }}
-        secondaryCta={{ label: "View Our Portfolio", href: "/portfolio" }}
+        secondaryCta={{ label: "See Our Work", href: "/portfolio" }}
       />
 
       {/* Complete Service Cards (No Per-Card CTAs) */}

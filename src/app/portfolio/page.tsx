@@ -20,7 +20,7 @@ export const metadata: Metadata = buildMetadata({
 export default function PortfolioPage() {
   const breadcrumb = breadcrumbJsonLd([
     { name: "Home", path: "/" },
-    { name: "Portfolio", path: "/portfolio" },
+    { name: "Our Work", path: "/portfolio" },
   ]);
   const collection = collectionPageJsonLd({
     name: "Entelix Technologies Portfolio",
@@ -42,7 +42,7 @@ export default function PortfolioPage() {
 
       <PageHero
         title="Projects Built for Real Businesses."
-        description="Explore our verified portfolio of web applications, digital platforms, and custom systems deployed in production."
+        description="Explore a selection of our recent work, featuring web applications, digital platforms and custom software solutions developed for real-world business needs."
       />
 
       <PortfolioGrid projects={projects} />

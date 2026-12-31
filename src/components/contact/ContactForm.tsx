@@ -115,19 +115,14 @@ export default function ContactForm() {
   };
 
   const inputClasses =
-    "w-full px-4 py-3.5 rounded-2xl border border-[#E5E7EB] bg-white text-[#101926] text-sm placeholder:text-[#101926]/25 outline-none transition-all duration-200 focus:border-[#0A4FE0] focus:ring-4 focus:ring-[#0A4FE0]/10";
+    "w-full px-4 py-3 rounded-xl border border-[#CBD5E1] bg-[#F1F5F9]/80 text-[#101926] text-sm placeholder:text-[#64748B]/75 shadow-[inset_0_1px_2px_rgba(16,25,38,0.04)] outline-none transition-all duration-200 hover:border-[#94A3B8] focus:bg-white focus:border-[#0A4FE0] focus:ring-4 focus:ring-[#0A4FE0]/10 focus:shadow-none";
 
   return (
-    <div className="rounded-[2rem] border border-[#E5E7EB] bg-[#F5F7FA]/80 p-7 sm:p-10 shadow-[0_12px_36px_-14px_rgba(16,25,38,0.08)]">
-      <div className="mb-7 pb-5 border-b border-[#E5E7EB] flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h2 className="text-xl sm:text-2xl font-bold text-[#101926] tracking-tight">
-            Send a Project Brief
-          </h2>
-          <p className="text-xs sm:text-sm text-[#64748B] mt-1">
-            Typical response within 24 hours.
-          </p>
-        </div>
+    <div className="rounded-3xl border border-[#E2E8F0] bg-white p-6 sm:p-9 shadow-[0_24px_60px_-15px_rgba(16,25,38,0.14),0_8px_20px_-6px_rgba(16,25,38,0.08)] ring-1 ring-[#101926]/[0.03]">
+      <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
+        <h2 className="text-xl font-bold text-[#101926] tracking-tight">
+          Send a Project Brief
+        </h2>
         {selectedProduct && (
           <span className="inline-flex items-center rounded-full border border-[#0A4FE0]/25 bg-[#EBF2FE] px-3 py-1 text-xs font-medium text-[#0A4FE0]">
             Demo Request: {selectedProduct.name}
@@ -207,7 +202,7 @@ export default function ContactForm() {
           <div>
             <label
               htmlFor="fullName"
-              className="block font-mono text-[11px] font-semibold uppercase tracking-wider text-[#475569] mb-2"
+              className="block text-xs font-medium text-[#334155] mb-1.5"
             >
               Full Name
             </label>
@@ -226,7 +221,7 @@ export default function ContactForm() {
           <div>
             <label
               htmlFor="email"
-              className="block font-mono text-[11px] font-semibold uppercase tracking-wider text-[#475569] mb-2"
+              className="block text-xs font-medium text-[#334155] mb-1.5"
             >
               Email Address
             </label>
@@ -247,7 +242,7 @@ export default function ContactForm() {
           <div>
             <label
               htmlFor="phone"
-              className="block font-mono text-[11px] font-semibold uppercase tracking-wider text-[#475569] mb-2"
+              className="block text-xs font-medium text-[#334155] mb-1.5"
             >
               Phone Number
             </label>
@@ -266,7 +261,7 @@ export default function ContactForm() {
           <div>
             <label
               htmlFor="company"
-              className="block font-mono text-[11px] font-semibold uppercase tracking-wider text-[#475569] mb-2"
+              className="block text-xs font-medium text-[#334155] mb-1.5"
             >
               Company
             </label>
@@ -286,7 +281,7 @@ export default function ContactForm() {
           <div>
             <label
               htmlFor="budget"
-              className="block font-mono text-[11px] font-semibold uppercase tracking-wider text-[#475569] mb-2"
+              className="block text-xs font-medium text-[#334155] mb-1.5"
             >
               Estimated Budget
             </label>
@@ -295,7 +290,7 @@ export default function ContactForm() {
               name="budget"
               value={form.budget}
               onChange={handleChange}
-              className={`${inputClasses} ${form.budget ? "text-[#101926]" : "text-[#101926]/25"}`}
+              className={`${inputClasses} ${form.budget ? "text-[#101926]" : "text-[#64748B]"}`}
             >
               <option value="">
                 Select range
@@ -311,7 +306,7 @@ export default function ContactForm() {
           <div>
             <label
               htmlFor="timeline"
-              className="block font-mono text-[11px] font-semibold uppercase tracking-wider text-[#475569] mb-2"
+              className="block text-xs font-medium text-[#334155] mb-1.5"
             >
               Timeline
             </label>
@@ -320,7 +315,7 @@ export default function ContactForm() {
               name="timeline"
               value={form.timeline}
               onChange={handleChange}
-              className={`${inputClasses} ${form.timeline ? "text-[#101926]" : "text-[#101926]/25"}`}
+              className={`${inputClasses} ${form.timeline ? "text-[#101926]" : "text-[#64748B]"}`}
             >
               <option value="">
                 Select timeline
@@ -337,7 +332,7 @@ export default function ContactForm() {
         <div>
           <label
             htmlFor="description"
-            className="block font-mono text-[11px] font-semibold uppercase tracking-wider text-[#475569] mb-2"
+            className="block text-xs font-medium text-[#334155] mb-1.5"
           >
             Project Overview
           </label>

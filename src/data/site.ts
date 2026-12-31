@@ -20,9 +20,9 @@ export const siteConfig = {
   navLinks: [
     { name: "Home", href: "/" },
     { name: "Products", href: "/products" },
-    { name: "Portfolio", href: "/portfolio" },
+    { name: "Our Work", href: "/portfolio" },
     { name: "Services", href: "/services" },
-    { name: "About", href: "/about" },
+    { name: "About Us", href: "/about" },
     { name: "Contact", href: "/contact" },
   ],
 } as const;

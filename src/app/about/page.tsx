@@ -1,8 +1,61 @@
 import React from "react";
 import type { Metadata } from "next";
-import { Target, Eye } from "lucide-react";
-import { Container, Reveal, PageHero } from "@/components/ui";
+import {
+  Compass,
+  Code2,
+  ShieldCheck,
+  Sparkles,
+  Handshake,
+  TrendingUp,
+} from "lucide-react";
+import { Container, Reveal, PageHero, SectionHeader } from "@/components/ui";
 import SystemOrchestration from "@/components/home/SystemOrchestration";
+import PurposeCards from "@/components/home/PurposeCards";
+
+const coreValues = [
+  {
+    number: "01",
+    icon: Compass,
+    title: "Purpose-Driven Thinking",
+    description:
+      "We first understand what needs to be solved. We build with a clear reason, focusing on solutions that make a meaningful difference.",
+  },
+  {
+    number: "02",
+    icon: Code2,
+    title: "Engineering Excellence",
+    description:
+      "We believe in doing things well. We focus on quality, careful planning and building solutions that work as intended.",
+  },
+  {
+    number: "03",
+    icon: ShieldCheck,
+    title: "Reliability and Accountability",
+    description:
+      "We take ownership of our work, honour our commitments and build solutions people can depend on.",
+  },
+  {
+    number: "04",
+    icon: Sparkles,
+    title: "Research and Innovation",
+    description:
+      "We stay curious about what is changing in technology. We study new ideas, explore emerging tools and test better approaches, turning what we learn into useful solutions.",
+  },
+  {
+    number: "05",
+    icon: Handshake,
+    title: "Integrity and Trust",
+    description:
+      "We value transparency, honest communication and responsible relationships with our clients and partners.",
+  },
+  {
+    number: "06",
+    icon: TrendingUp,
+    title: "Lasting Impact",
+    description:
+      "We measure our work by the value it creates and the difference it makes beyond delivery.",
+  },
+];
 import ServicesSection from "@/components/home/ServicesSection";
 import WhyPartnerSection from "@/components/home/WhyPartnerSection";
 import ContactCTA from "@/components/home/ContactCTA";
@@ -13,31 +66,16 @@ import {
 } from "@/lib/seo";
 
 export const metadata: Metadata = buildMetadata({
-  title: "About Entelix Technologies Kenya",
+  title: "About Us — Kenyan Business Software & Digital Systems Company",
   description:
-    "Learn about Entelix Technologies in Kenya—our mission, why we exist, and how we build custom web, mobile, and business software.",
+    "We are a Kenyan software company building business software, digital platforms and integrated systems for organisations in Kenya and beyond.",
   path: "/about",
 });
-
-const purposeCards = [
-  {
-    icon: Target,
-    title: "Our Mission",
-    description:
-      "To build practical, reliable software that helps businesses operate better and grow with confidence.",
-  },
-  {
-    icon: Eye,
-    title: "Our Vision",
-    description:
-      "To be the technology partner businesses turn to for solutions that actually work.",
-  },
-];
 
 export default function AboutPage() {
   const breadcrumb = breadcrumbJsonLd([
     { name: "Home", path: "/" },
-    { name: "About", path: "/about" },
+    { name: "About Us", path: "/about" },
   ]);
   const aboutSchema = aboutPageJsonLd();
 
@@ -55,15 +93,9 @@ export default function AboutPage() {
       <PageHero
         pill="About Us"
         compact
-        title={
-          <>
-            Software for{" "}
-            <span className="sm:block">Better Business Operations.</span>
-          </>
-        }
-        description="We build business software, web platforms, and mobile apps that streamline operations and connect your business systems, integrating AI and third-party services for organizations in Kenya and global markets."
+        title="Building the Systems Behind Everyday Business."
+        description="We are a Kenyan software company building business software, digital platforms and integrated systems. We bring together technical expertise and business understanding to solve real-world challenges and deliver lasting value to organisations in Kenya and beyond."
         primaryCta={{ label: "Talk to Us", href: "/contact" }}
-        secondaryCta={{ label: "Explore Products", href: "/products" }}
       />
 
       {/* Our Craft Statement */}
@@ -121,37 +153,66 @@ export default function AboutPage() {
               </div>
 
               <h2 className="text-balance text-3xl sm:text-4xl font-bold text-[#101926] tracking-tight leading-[1.15]">
-                Built to Bridge Business Operations and Technology.
+                Bridging the Gap Between Business Needs and Technology.
               </h2>
 
               <p className="text-sm sm:text-base text-[#64748B] leading-relaxed">
-                Too many organizations struggle with software that is rigid, disconnected, or poorly suited to how their teams actually work. Entelix was started to engineer practical, reliable systems around real operational needs—supporting long-term efficiency and growth.
+                Businesses need technology that works around their operations, not systems that force them to change how they work. We exist to engineer practical, reliable solutions that address real challenges, simplify complex processes and support long-term business performance.
               </p>
             </Reveal>
 
-            <Reveal delay={0.1} className="lg:col-span-7 space-y-4">
-              {purposeCards.map((item) => {
-                const Icon = item.icon;
-                return (
-                  <div
-                    key={item.title}
-                    className="rounded-[1.75rem] bg-white border border-[#E5E7EB] p-7 sm:p-8 flex items-start gap-5 shadow-[0_4px_16px_-6px_rgba(16,25,38,0.05)] hover:shadow-[0_16px_36px_-12px_rgba(16,25,38,0.12)] transition-shadow duration-300"
-                  >
-                    <div className="w-11 h-11 rounded-2xl bg-[#101926] text-white flex items-center justify-center flex-shrink-0 mt-0.5">
-                      <Icon className="w-5 h-5" />
-                    </div>
-                    <div className="space-y-1.5">
-                      <h3 className="text-lg sm:text-xl font-bold text-[#101926] tracking-tight">
-                        {item.title}
+            <Reveal delay={0.1} className="lg:col-span-7">
+              <PurposeCards surface="white" />
+            </Reveal>
+          </div>
+        </Container>
+      </section>
+
+      {/* Our Values */}
+      <section className="py-16 sm:py-20 md:py-24 bg-white border-b border-[#E5E7EB]">
+        <Container>
+          <Reveal>
+            <SectionHeader
+              badge="Our Values"
+              title="The Principles Behind Every Build"
+              description="The principles that guide how we think, build and work."
+              className="mb-12 md:mb-14"
+            />
+          </Reveal>
+
+          <div className="max-w-6xl mx-auto grid sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-7 items-stretch">
+            {coreValues.map((value, idx) => {
+              const Icon = value.icon;
+              return (
+                <Reveal
+                  key={value.number}
+                  delay={(idx % 3) * 0.06}
+                  y={20}
+                  className="flex"
+                >
+                  <article className="w-full rounded-[1.75rem] bg-[#F5F7FA]/80 hover:bg-white border border-[#E5E7EB] p-7 sm:p-8 flex flex-col justify-between shadow-[0_4px_16px_-6px_rgba(16,25,38,0.05)] hover:shadow-[0_18px_40px_-12px_rgba(16,25,38,0.12)] hover:-translate-y-1 transition-all duration-300">
+                    <div>
+                      <div className="flex items-center justify-between gap-3 mb-6">
+                        <div className="w-11 h-11 rounded-2xl bg-[#101926] text-white flex items-center justify-center shadow-sm">
+                          <Icon className="w-5 h-5" />
+                        </div>
+                        <span className="font-mono text-xs font-semibold text-[#0A4FE0]">
+                          {value.number}
+                        </span>
+                      </div>
+
+                      <h3 className="text-lg sm:text-xl font-bold text-[#101926] tracking-tight mb-2.5">
+                        {value.title}
                       </h3>
-                      <p className="text-sm sm:text-base text-[#64748B] leading-relaxed">
-                        {item.description}
+
+                      <p className="text-sm text-[#64748B] leading-relaxed">
+                        {value.description}
                       </p>
                     </div>
-                  </div>
-                );
-              })}
-            </Reveal>
+                  </article>
+                </Reveal>
+              );
+            })}
           </div>
         </Container>
       </section>

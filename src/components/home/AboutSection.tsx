@@ -2,7 +2,7 @@ import React from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Container, Reveal } from "@/components/ui";
-import SystemOrchestration from "@/components/home/SystemOrchestration";
+import PurposeCards from "@/components/home/PurposeCards";
 
 export default function AboutSection() {
   return (
@@ -39,9 +39,9 @@ export default function AboutSection() {
             </div>
           </Reveal>
 
-          {/* Right Column: System Orchestration */}
+          {/* Right Column: Mission & Vision Cards */}
           <Reveal delay={0.12} className="lg:col-span-6">
-            <SystemOrchestration />
+            <PurposeCards surface="light" />
           </Reveal>
         </div>
       </Container>

@@ -36,8 +36,8 @@ export default function ProductsPage() {
       />
 
       <PageHero
-        title="Proprietary Software Built for Modern Operations."
-        description="Proprietary business platforms engineered for multi-branch retail inventory control, counter checkout, and streamlined workforce governance."
+        title="Software Built for Modern Business Needs"
+        description="We build innovative software products designed to solve real-world problems, simplify processes and create lasting value across industries."
       />
 
       <ProductsSection hideHeader />
