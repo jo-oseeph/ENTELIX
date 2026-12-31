@@ -7,9 +7,14 @@ import { siteConfig } from "@/data/site";
 export default function FooterNewsletter() {
   const [email, setEmail] = useState("");
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
+  const [honey, setHoney] = useState("");
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (honey.trim()) {
+      setStatus("error");
+      return;
+    }
     if (!email.trim()) return;
     setStatus("submitting");
 
@@ -28,6 +33,7 @@ export default function FooterNewsletter() {
           _subject: "New Product Updates Subscription — Entelix Technologies",
           _template: "table",
           _replyto: email.trim(),
+          _honey: honey,
           "Subscriber Email": email.trim(),
           Source: "Footer Product Updates",
         }),
@@ -38,6 +44,7 @@ export default function FooterNewsletter() {
         throw new Error("Failed");
       }
       setStatus("success");
+      setHoney("");
       setEmail("");
     } catch {
       setStatus("error");
@@ -63,6 +70,16 @@ export default function FooterNewsletter() {
             onSubmit={handleSubmit}
             className="flex items-center rounded-full border border-white/15 bg-white/[0.05] p-1 focus-within:border-[#60A5FA] transition-colors"
           >
+            <input
+              type="text"
+              name="_honey"
+              value={honey}
+              onChange={(e) => setHoney(e.target.value)}
+              tabIndex={-1}
+              autoComplete="off"
+              aria-hidden="true"
+              className="hidden"
+            />
             <label htmlFor="footer-newsletter-email" className="sr-only">
               Email address
             </label>

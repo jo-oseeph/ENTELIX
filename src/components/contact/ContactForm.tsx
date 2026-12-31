@@ -46,6 +46,7 @@ export default function ContactForm() {
       : "",
   }));
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
+  const [honey, setHoney] = useState("");
 
   useEffect(() => {
     if (status !== "success") return;
@@ -65,6 +66,10 @@ export default function ContactForm() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (honey.trim()) {
+      setStatus("error");
+      return;
+    }
     setStatus("submitting");
 
     const controller = new AbortController();
@@ -82,6 +87,7 @@ export default function ContactForm() {
           _subject: `New Project Inquiry — ${form.fullName}${form.company ? ` (${form.company})` : ""}`,
           _template: "table",
           _replyto: form.email,
+          _honey: honey,
           _autoresponse:
             "Thank you for contacting Entelix Technologies. We have received your project inquiry and a member of our team will reach out to you within 24 hours.",
           "Client Name": form.fullName,
@@ -101,6 +107,7 @@ export default function ContactForm() {
         throw new Error("Submission failed");
       }
       setStatus("success");
+      setHoney("");
       setForm({
         ...initialForm,
         description: selectedProduct
@@ -198,13 +205,23 @@ export default function ContactForm() {
       )}
 
       <form onSubmit={handleSubmit} className="space-y-5">
+        <input
+          type="text"
+          name="_honey"
+          value={honey}
+          onChange={(e) => setHoney(e.target.value)}
+          tabIndex={-1}
+          autoComplete="off"
+          aria-hidden="true"
+          className="hidden"
+        />
         <div className="grid sm:grid-cols-2 gap-4">
           <div>
             <label
               htmlFor="fullName"
               className="block text-xs font-medium text-[#334155] mb-1.5"
             >
-              Full Name
+              Full Name <span className="text-[#0A4FE0]" aria-hidden="true">*</span>
             </label>
             <input
               id="fullName"
@@ -223,7 +240,7 @@ export default function ContactForm() {
               htmlFor="email"
               className="block text-xs font-medium text-[#334155] mb-1.5"
             >
-              Email Address
+              Email Address <span className="text-[#0A4FE0]" aria-hidden="true">*</span>
             </label>
             <input
               id="email"
@@ -244,7 +261,7 @@ export default function ContactForm() {
               htmlFor="phone"
               className="block text-xs font-medium text-[#334155] mb-1.5"
             >
-              Phone Number
+              Phone Number <span className="text-[#0A4FE0]" aria-hidden="true">*</span>
             </label>
             <input
               id="phone"
@@ -334,7 +351,7 @@ export default function ContactForm() {
             htmlFor="description"
             className="block text-xs font-medium text-[#334155] mb-1.5"
           >
-            Project Overview
+            Project Overview <span className="text-[#0A4FE0]" aria-hidden="true">*</span>
           </label>
           <textarea
             id="description"
