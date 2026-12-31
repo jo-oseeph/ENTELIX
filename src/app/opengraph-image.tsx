@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "Entelix Technologies - We Build High-Performance Digital Solutions";
+export const alt = "Entelix Technologies Limited - Software Development Company in Kenya";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 

@@ -89,7 +89,7 @@ export default function ContactForm() {
           _replyto: form.email,
           _honey: honey,
           _autoresponse:
-            "Thank you for contacting Entelix Technologies. We have received your project inquiry and a member of our team will reach out to you within 24 hours.",
+            "Thank you for contacting Entelix Technologies Limited. We have received your project inquiry and a member of our team will reach out to you within 24 hours.",
           "Client Name": form.fullName,
           "Email Address": form.email,
           "Phone Number": form.phone,

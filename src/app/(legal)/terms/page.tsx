@@ -16,7 +16,7 @@ import { buildMetadata, breadcrumbJsonLd } from "@/lib/seo";
 export const metadata: Metadata = buildMetadata({
   title: "Terms and Conditions",
   description:
-    "Official terms of service, payment milestones, project delivery scope, and contractual terms for Entelix Technologies clients.",
+    "Official terms of service, payment milestones, project delivery scope, and contractual terms for Entelix Technologies Limited clients.",
   path: "/terms",
 });
 
@@ -27,7 +27,7 @@ const termsSections = [
     title: "Services & Project Scope",
     content: (
       <p className="text-sm text-[#64748B] leading-relaxed">
-        Entelix Technologies provides custom software engineering, web application development, mobile development, and AI integration services. The precise scope, technical specifications, deliverables, and milestones for each engagement are defined separately in a written proposal or Service Level Agreement (SLA).
+        Entelix Technologies Limited provides custom software engineering, web application development, mobile development, and AI integration services. The precise scope, technical specifications, deliverables, and milestones for each engagement are defined separately in a written proposal or Service Level Agreement (SLA).
       </p>
     ),
   },
@@ -60,7 +60,7 @@ const termsSections = [
     title: "Domain, Hosting & Third-Party Infrastructure",
     content: (
       <p className="text-sm text-[#64748B] leading-relaxed">
-        Clients maintain primary ownership of their domain names, cloud hosting accounts, and third-party SaaS subscriptions unless explicitly contracted under a managed package. Entelix Technologies is not liable for service disruptions caused by external hosting providers, domain registrar expirations, or third-party API outages.
+        Clients maintain primary ownership of their domain names, cloud hosting accounts, and third-party SaaS subscriptions unless explicitly contracted under a managed package. Entelix Technologies Limited is not liable for service disruptions caused by external hosting providers, domain registrar expirations, or third-party API outages.
       </p>
     ),
   },
@@ -92,7 +92,7 @@ const termsSections = [
     title: "Intellectual Property Ownership",
     content: (
       <p className="text-sm text-[#64748B] leading-relaxed">
-        Upon full settlement of all outstanding invoices, full intellectual property rights for custom code, design assets, and deliverables are transferred to the client. Entelix Technologies retains ownership of proprietary internal boilerplates, open-source modules, and reusable utility libraries utilized across multiple engagements.
+        Upon full settlement of all outstanding invoices, full intellectual property rights for custom code, design assets, and deliverables are transferred to the client. Entelix Technologies Limited retains ownership of proprietary internal boilerplates, open-source modules, and reusable utility libraries utilized across multiple engagements.
       </p>
     ),
   },
@@ -112,7 +112,7 @@ const termsSections = [
     title: "Limitation of Liability",
     content: (
       <p className="text-sm text-[#64748B] leading-relaxed">
-        To the maximum extent permitted by applicable law, Entelix Technologies shall not be held liable for indirect, incidental, or consequential damages resulting from downtime, data loss, third-party platform alterations, or cyber events beyond our direct technical control.
+        To the maximum extent permitted by applicable law, Entelix Technologies Limited shall not be held liable for indirect, incidental, or consequential damages resulting from downtime, data loss, third-party platform alterations, or cyber events beyond our direct technical control.
       </p>
     ),
   },
@@ -122,7 +122,7 @@ const termsSections = [
     title: "Governing Law & Jurisdiction",
     content: (
       <p className="text-sm text-[#64748B] leading-relaxed">
-        These Terms and any contractual agreements entered into with Entelix Technologies are governed by and construed in accordance with the laws of the Republic of Kenya. Any dispute shall be resolved through good-faith mediation prior to formal court arbitration in Nairobi, Kenya.
+        These Terms and any contractual agreements entered into with Entelix Technologies Limited are governed by and construed in accordance with the laws of the Republic of Kenya. Any dispute shall be resolved through good-faith mediation prior to formal court arbitration in Nairobi, Kenya.
       </p>
     ),
   },

@@ -16,7 +16,7 @@ import { buildMetadata, breadcrumbJsonLd } from "@/lib/seo";
 export const metadata: Metadata = buildMetadata({
   title: "Privacy Policy",
   description:
-    "Entelix Technologies privacy policy detailing our data collection, security standards, and client confidentiality commitments.",
+    "Entelix Technologies Limited privacy policy detailing our data collection, security standards, and client confidentiality commitments.",
   path: "/privacy",
 });
 
@@ -155,7 +155,7 @@ const sections = [
     title: "Policy Updates",
     content: (
       <p className="text-sm text-[#64748B] leading-relaxed">
-        Entelix Technologies reserves the right to revise this Privacy Policy periodically to reflect service evolutions or statutory legal changes. The latest version is always accessible on this page.
+        Entelix Technologies Limited reserves the right to revise this Privacy Policy periodically to reflect service evolutions or statutory legal changes. The latest version is always accessible on this page.
       </p>
     ),
   },

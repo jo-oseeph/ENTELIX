@@ -10,6 +10,8 @@ import {
 } from "lucide-react";
 import { Container, Card, PageHero } from "@/components/ui";
 import HomeFAQ from "@/components/home/HomeFAQ";
+import EntelixPosLanding from "@/components/products/EntelixPosLanding";
+import EntelworkLanding from "@/components/products/EntelworkLanding";
 import { products, getProductBySlug } from "@/data/products";
 import {
   buildMetadata,
@@ -61,11 +63,52 @@ export default async function ProductDetailPage({
 
   const softwareSchema = softwareApplicationJsonLd({
     name: product.name,
-    description: product.overview,
+    description: seoDescriptions[product.slug] ?? product.cardDescription,
     slug: product.slug,
     liveUrl: product.liveUrl,
+    category: product.category,
   });
   const faqSchema = faqPageJsonLd(product.faqs);
+
+  if (product.slug === "entelix-pos") {
+    return (
+      <div className="bg-white">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(softwareSchema) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+        />
+        <EntelixPosLanding />
+      </div>
+    );
+  }
+
+  if (product.slug === "entelwork") {
+    return (
+      <div className="bg-white">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(softwareSchema) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+        />
+        <EntelworkLanding />
+      </div>
+    );
+  }
 
   return (
     <div className="bg-white">

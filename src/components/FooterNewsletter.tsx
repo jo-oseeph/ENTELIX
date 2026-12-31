@@ -30,7 +30,7 @@ export default function FooterNewsletter() {
           Accept: "application/json",
         },
         body: JSON.stringify({
-          _subject: "New Product Updates Subscription — Entelix Technologies",
+          _subject: "New Product Updates Subscription — Entelix Technologies Limited",
           _template: "table",
           _replyto: email.trim(),
           _honey: honey,

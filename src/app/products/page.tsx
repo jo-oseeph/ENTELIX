@@ -3,7 +3,13 @@ import type { Metadata } from "next";
 import { PageHero } from "@/components/ui";
 import ProductsSection from "@/components/home/ProductsSection";
 import ContactCTA from "@/components/home/ContactCTA";
-import { buildMetadata, breadcrumbJsonLd, collectionPageJsonLd } from "@/lib/seo";
+import {
+  buildMetadata,
+  breadcrumbJsonLd,
+  collectionPageJsonLd,
+  productListJsonLd,
+} from "@/lib/seo";
+import { products } from "@/data/products";
 
 export const metadata: Metadata = buildMetadata({
   title: "POS, Inventory & HR Software in Kenya",
@@ -23,6 +29,7 @@ export default function ProductsPage() {
       "Explore business software solutions in Kenya by Entelix Technologies, including retail software and workforce management software.",
     path: "/products",
   });
+  const productList = productListJsonLd(products);
 
   return (
     <div className="bg-white">
@@ -33,6 +40,10 @@ export default function ProductsPage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(collection) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(productList) }}
       />
 
       <PageHero

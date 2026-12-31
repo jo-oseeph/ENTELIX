@@ -12,7 +12,7 @@ import { homeFaqs } from "@/data/faqs";
 import { buildMetadata } from "@/lib/seo";
  
 export const metadata: Metadata = buildMetadata({
-  title: "Software Development Company in Kenya | Entelix Technologies Limited",
+  title: "Entelix Technologies Limited | Software Development Company in Kenya",
   description:
     "Entelix Technologies Limited engineers custom software, web platforms and mobile applications, delivering integrated technology solutions for businesses in Kenya and beyond.",
   path: "/",

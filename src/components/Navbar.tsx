@@ -94,14 +94,14 @@ export default function Navbar() {
               <div className="relative flex h-8 w-8 sm:h-10 sm:w-10 flex-shrink-0 items-center justify-center transition-transform duration-300 group-hover:scale-105">
                 <Image
                   src="/logo-blue.png"
-                  alt="Entelix Technologies"
+                  alt="Entelix Technologies Limited"
                   width={40}
                   height={40}
                   className="h-full w-full object-contain"
                   priority
                 />
               </div>
-              <span className="sr-only">Entelix Technologies</span>
+              <span className="sr-only">Entelix Technologies Limited</span>
               <div
                 aria-hidden="true"
                 className="inline-flex flex-col justify-center leading-none select-none"

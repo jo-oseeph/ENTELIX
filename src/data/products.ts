@@ -38,7 +38,7 @@ export const products: ProductData[] = [
   {
     slug: "entelix-pos",
     name: "Entelix POS",
-    status: "In Development",
+    status: "Early Access",
     liveUrl: "https://entelpos.entelix.co.ke",
     category: "Retail & Inventory Management",
     headline: "Entelix POS — Control Sales, Stock & Every Branch.",

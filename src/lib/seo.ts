@@ -50,7 +50,10 @@ export function organizationJsonLd() {
   return {
     "@context": "https://schema.org",
     "@type": "Organization",
+    "@id": `${siteConfig.domain}/#organization`,
     name: siteConfig.name,
+    legalName: "Entelix Technologies Limited",
+    alternateName: "Entelix Technologies",
     url: siteConfig.domain,
     logo: `${siteConfig.domain}/logo-blue.png`,
     email: siteConfig.email,
@@ -61,10 +64,33 @@ export function organizationJsonLd() {
     },
     founder: {
       "@type": "Person",
+      "@id": `${siteConfig.domain}/#founder`,
       name: "Joseph Situma",
       jobTitle: "Founder & Lead Engineer",
+      url: `${siteConfig.domain}/about`,
       sameAs: "https://www.linkedin.com/in/joseph-situma-2876ab391",
+      worksFor: {
+        "@type": "Organization",
+        "@id": `${siteConfig.domain}/#organization`,
+        name: "Entelix Technologies Limited",
+      },
     },
+    owns: [
+      {
+        "@type": "SoftwareApplication",
+        "@id": `${siteConfig.domain}/products/entelix-pos#software`,
+        name: "Entelix POS",
+        url: `${siteConfig.domain}/products/entelix-pos`,
+        sameAs: "https://entelpos.entelix.co.ke",
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": `${siteConfig.domain}/products/entelwork#software`,
+        name: "Entelwork",
+        url: `${siteConfig.domain}/products/entelwork`,
+        sameAs: "https://entelwork.entelix.co.ke",
+      },
+    ],
     sameAs: [
       siteConfig.socials.linkedin,
       siteConfig.socials.instagram,
@@ -136,20 +162,69 @@ export function softwareApplicationJsonLd(product: {
   description: string;
   slug: string;
   liveUrl?: string;
+  category?: string;
 }) {
+  const productPageUrl = `${siteConfig.domain}/products/${product.slug}`;
+  const orgRef = {
+    "@type": "Organization",
+    "@id": `${siteConfig.domain}/#organization`,
+    name: siteConfig.name,
+    url: siteConfig.domain,
+  };
+
   return {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
+    "@id": `${productPageUrl}#software`,
     name: product.name,
     description: product.description,
     applicationCategory: "BusinessApplication",
+    applicationSubCategory: product.category,
     operatingSystem: "Web, Windows, Android",
-    url: product.liveUrl || `${siteConfig.domain}/products/${product.slug}`,
-    publisher: {
-      "@type": "Organization",
+    url: productPageUrl,
+    mainEntityOfPage: productPageUrl,
+    ...(product.liveUrl ? { sameAs: product.liveUrl } : {}),
+    brand: {
+      "@type": "Brand",
+      name: siteConfig.name,
+    },
+    creator: orgRef,
+    publisher: orgRef,
+    isPartOf: {
+      "@type": "WebSite",
       name: siteConfig.name,
       url: siteConfig.domain,
     },
+  };
+}
+
+export function productListJsonLd(
+  items: { name: string; slug: string; cardDescription: string; liveUrl?: string; category?: string }[]
+) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: "Entelix Technologies Business Software Products",
+    itemListElement: items.map((item, idx) => ({
+      "@type": "ListItem",
+      position: idx + 1,
+      item: {
+        "@type": "SoftwareApplication",
+        "@id": `${siteConfig.domain}/products/${item.slug}#software`,
+        name: item.name,
+        description: item.cardDescription,
+        applicationCategory: "BusinessApplication",
+        applicationSubCategory: item.category,
+        url: `${siteConfig.domain}/products/${item.slug}`,
+        ...(item.liveUrl ? { sameAs: item.liveUrl } : {}),
+        publisher: {
+          "@type": "Organization",
+          "@id": `${siteConfig.domain}/#organization`,
+          name: siteConfig.name,
+          url: siteConfig.domain,
+        },
+      },
+    })),
   };
 }
 
@@ -209,9 +284,18 @@ export function aboutPageJsonLd() {
     url: `${siteConfig.domain}/about`,
     mainEntity: {
       "@type": "Organization",
+      "@id": `${siteConfig.domain}/#organization`,
       name: siteConfig.name,
+      legalName: "Entelix Technologies Limited",
       foundingDate: "2024",
       url: siteConfig.domain,
+      founder: {
+        "@type": "Person",
+        "@id": `${siteConfig.domain}/#founder`,
+        name: "Joseph Situma",
+        jobTitle: "Founder & Lead Engineer",
+        sameAs: "https://www.linkedin.com/in/joseph-situma-2876ab391",
+      },
     },
   };
 }

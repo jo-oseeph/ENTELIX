@@ -1,9 +1,9 @@
 export const siteConfig = {
-  name: "Entelix Technologies",
+  name: "Entelix Technologies Limited",
   shortName: "ENTELIX",
   tagline: "Software That Keeps Business Moving.",
   description:
-    "Entelix Technologies is a software development agency serving businesses and corporate organizations with custom software, web applications, mobile apps, and AI integrations.",
+    "Entelix Technologies Limited is a software development company serving businesses and corporate organizations with custom software, web applications, mobile apps, and AI integrations.",
   domain: "https://entelix.co.ke",
   email: "info@entelix.co.ke",
   phone: "+254 719 238 337",

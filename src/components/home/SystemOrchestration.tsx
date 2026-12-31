@@ -120,7 +120,7 @@ export default function SystemOrchestration() {
         <div className="relative flex h-[76px] w-[76px] sm:h-[88px] sm:w-[88px] items-center justify-center rounded-3xl bg-white shadow-[0_12px_32px_rgba(0,0,0,0.35)] border-2 border-[#60A5FA]/50 p-3.5">
           <Image
             src="/logo-blue.png"
-            alt="Entelix Technologies"
+            alt="Entelix Technologies Limited"
             width={64}
             height={64}
             priority
